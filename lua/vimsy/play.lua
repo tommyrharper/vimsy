@@ -544,13 +544,13 @@ function P.code(ch, cur)
             P.finish({ stars = shown and 1 or by_hints(cur.hints) })
           end
           if U.test or not drawing(r.out or '') then return go() end
-          local L, wide = { '' }, U.w(ch.name)
-          for _, l in ipairs(vim.split((r.out:gsub('%s+$', '')), '\n')) do
-            L[#L + 1] = { { '   ' .. l, 'VimsyGold' } }
-            wide = math.max(wide, U.w(l))
-          end
+          local rows, wide = vim.split((r.out:gsub('%s+$', '')), '\n'), 0
+          for _, l in ipairs(rows) do wide = math.max(wide, U.w(l)) end
+          local width = math.max(wide, U.w(ch.name)) + 6
+          local L = { '' }
+          for _, l in ipairs(rows) do L[#L + 1] = { { (' '):rep(math.floor((width - wide) / 2)) .. l, 'VimsyGold' } } end
           L[#L + 1] = ''
-          ui.panel(ch.name, L, { width = wide + 6, footer = 'Enter', done = go })
+          ui.panel(ch.name, L, { width = width, footer = 'Enter', done = go })
         end)
       end
     end))
