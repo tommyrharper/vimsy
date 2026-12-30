@@ -1,0 +1,4 @@
+# With no web server in front (the compose.yml one folder up): the gate on a port of this machine.
+services:
+  gate:
+    ports: ["127.0.0.1:${BOX_PORT:-8081}:8080"]

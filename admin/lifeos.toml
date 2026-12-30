@@ -1,0 +1,20 @@
+# The keeper's page of the server next door (../lifeos.toml), at an address of its own: nothing on the public one can reach it.
+contract = 1
+id   = "vimsy-admin"
+name = "Vimsy admin"
+description = "The keeper's desk of the game Vimsy: who plays, who is on the public scoreboard, who may log in to the Lighthouse, and adding or removing players."
+repo = "https://github.com/tommyrharper/vimsy"
+
+[run]
+image  = "python:3.13-alpine"
+start  = "python -m http.server $PORT"  # answers the health check: the page comes from `vimsy`
+memory = "64m"
+
+[ui]
+entry  = "/admin"
+design = "own"
+
+[[route]]
+path   = "/admin"
+auth   = "session"
+module = "vimsy"

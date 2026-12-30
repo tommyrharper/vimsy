@@ -1,0 +1,46 @@
+contract = 1
+id   = "vimsy"
+name = "Vimsy"
+description = "A game played in a terminal that teaches Neovim, the command line and programming from zero. This page shows a player's progress and treasure and hands out the installer; its public site lets anyone play."
+repo = "https://github.com/tommyrharper/vimsy"
+
+[run]
+image  = "python:3.13-alpine"
+build  = "[ ! -e server/test_server.py ] || PYTHONDONTWRITEBYTECODE=1 python server/test_server.py"
+start  = "python server/server.py"
+health = "/healthz"
+memory = "256m"
+
+[ui]
+entry  = "/play"
+design = "own"
+
+# In a guest's LifeOS the page relays to the one server that keeps the players.
+[net]
+egress = ["vimsy.lifeos.casa"]
+
+# The site anyone may see, and a player's own page, which the game opens with their key.
+[[route]]
+path = "/"
+auth = "public"
+
+[[route]]
+path = "/me"
+auth = "public"
+
+[[route]]
+path = "/site"
+auth = "public"
+
+# The game on a player's computer has no LifeOS login: these take a player's own key, or none.
+[[route]]
+path = "/api/v1"
+auth = "public"
+
+[[route]]
+path = "/i"
+auth = "public"
+
+[[route]]
+path = "/dl"
+auth = "public"

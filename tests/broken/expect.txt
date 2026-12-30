@@ -1,0 +1,10 @@
+wreck/zones/shape.lua: id must be lowercase letters and digits
+wreck/zones/syntax.lua: line 2: unexpected symbol near '<eof>'
+wreck/zones/thing.lua: thing.a: thing X is not as docs/zones.md has it
+lab: no challenges
+wreck.a: row 1: nothing leads to `2`
+wreck.a: row 1: nothing leads to `>`
+wreck.b: row 2 is 2 wide, row 1 is 6
+wreck.quiz q1: needs ask, options and answer
+wreck.trial: row 2 is 2 wide, row 1 is 6
+CHECK FAILED: 9 problems

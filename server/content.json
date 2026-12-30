@@ -1,0 +1,3964 @@
+{
+ "badges": [
+  {
+   "desc": "Found all four walking keys.",
+   "id": "steps",
+   "name": "First Steps"
+  },
+  {
+   "desc": "Saved with :w.",
+   "id": "saver",
+   "name": "Safe Keeping"
+  },
+  {
+   "desc": "Quit Vim with :q. Many never find the way out.",
+   "id": "escape",
+   "name": "Escape Artist"
+  },
+  {
+   "desc": "Ran your first program.",
+   "id": "hello",
+   "name": "Hello, World"
+  },
+  {
+   "desc": "Finished your first terminal mission.",
+   "id": "shelly",
+   "name": "Shell Shocked"
+  },
+  {
+   "desc": "Solved 10 code puzzles.",
+   "id": "coder10",
+   "name": "Ten Programs"
+  },
+  {
+   "desc": "Solved 40 code puzzles.",
+   "id": "coder40",
+   "name": "Forty Programs"
+  },
+  {
+   "desc": "Solved 10 code puzzles without a hint.",
+   "id": "nohint",
+   "name": "All By Myself"
+  },
+  {
+   "desc": "Finished 15 terminal missions.",
+   "id": "shell15",
+   "name": "Command Line Local"
+  },
+  {
+   "desc": "Earned 10 stars.",
+   "id": "star10",
+   "name": "Stargazer"
+  },
+  {
+   "desc": "Earned 50 stars.",
+   "id": "star50",
+   "name": "Constellation"
+  },
+  {
+   "desc": "Earned 150 stars.",
+   "id": "star150",
+   "name": "Galaxy"
+  },
+  {
+   "desc": "Earned 300 stars.",
+   "id": "star300",
+   "name": "Universe"
+  },
+  {
+   "desc": "Three stars on 10 challenges.",
+   "id": "perfect10",
+   "name": "Sharp"
+  },
+  {
+   "desc": "Three stars on 50 challenges.",
+   "id": "perfect50",
+   "name": "Flawless"
+  },
+  {
+   "desc": "Picked up 40 shards.",
+   "id": "shard40",
+   "name": "Shiny Things"
+  },
+  {
+   "desc": "Picked up 150 shards.",
+   "id": "shard150",
+   "name": "Magpie"
+  },
+  {
+   "desc": "20 gems in the chest.",
+   "id": "gem20",
+   "name": "Pocket Full"
+  },
+  {
+   "desc": "60 gems in the chest.",
+   "id": "gem60",
+   "name": "Treasure Hunter"
+  },
+  {
+   "desc": "150 gems in the chest.",
+   "id": "gem150",
+   "name": "Dragon Hoard"
+  },
+  {
+   "desc": "Three bytelings follow you.",
+   "id": "pets3",
+   "name": "Animal Friend"
+  },
+  {
+   "desc": "Ten bytelings follow you.",
+   "id": "pets10",
+   "name": "Zookeeper"
+  },
+  {
+   "desc": "Played 3 days in a row.",
+   "id": "streak3",
+   "name": "Warming Up"
+  },
+  {
+   "desc": "Played 7 days in a row.",
+   "id": "streak7",
+   "name": "On Fire"
+  },
+  {
+   "desc": "Played 30 days in a row.",
+   "id": "streak30",
+   "name": "Unstoppable"
+  },
+  {
+   "desc": "Reached level 5.",
+   "id": "lvl5",
+   "name": "Level 5"
+  },
+  {
+   "desc": "Reached level 10.",
+   "id": "lvl10",
+   "name": "Level 10"
+  },
+  {
+   "desc": "Reached level 15.",
+   "id": "lvl15",
+   "name": "Vim Wizard"
+  },
+  {
+   "desc": "Walked into 50 walls.",
+   "id": "bonk",
+   "name": "Hard Head"
+  },
+  {
+   "desc": "Did the daily drill 5 times.",
+   "id": "drill5",
+   "name": "Sharp Memory"
+  },
+  {
+   "desc": "Made 5 commits in your journal.",
+   "id": "commit5",
+   "name": "Good Habits"
+  },
+  {
+   "desc": "Made 25 commits in your journal.",
+   "id": "commit25",
+   "name": "Paper Trail"
+  },
+  {
+   "desc": "Made 60 commits in your journal.",
+   "id": "commit60",
+   "name": "Small Commits, Often"
+  },
+  {
+   "desc": "Played after midnight.",
+   "id": "owl",
+   "name": "Night Owl"
+  },
+  {
+   "desc": "Logged in to another computer with ssh.",
+   "id": "remote",
+   "name": "Remote Control",
+   "zone": "lighthouse"
+  },
+  {
+   "desc": "Put your own page on the internet.",
+   "id": "liftoff",
+   "name": "We Have Liftoff",
+   "zone": "lighthouse"
+  },
+  {
+   "desc": "Opened LazyVim, ready for the real thing.",
+   "id": "graduate",
+   "name": "Graduate"
+  },
+  {
+   "desc": "Finished everything in Bit Bog.",
+   "id": "zone:bog",
+   "name": "Bit Bog",
+   "zone": "bog"
+  },
+  {
+   "desc": "Finished everything in Echo Caves.",
+   "id": "zone:caves",
+   "name": "Echo Whisperer",
+   "zone": "caves"
+  },
+  {
+   "desc": "Finished everything in Pebble Cove.",
+   "id": "zone:cove",
+   "name": "Pebble Cove",
+   "zone": "cove"
+  },
+  {
+   "desc": "Finished everything in Function Forest.",
+   "id": "zone:forest",
+   "name": "Spell Weaver",
+   "zone": "forest"
+  },
+  {
+   "desc": "Finished everything in Git Grove.",
+   "id": "zone:grove",
+   "name": "Branch Manager",
+   "zone": "grove"
+  },
+  {
+   "desc": "Finished everything in Network Harbour.",
+   "id": "zone:harbor",
+   "name": "Network Harbour",
+   "zone": "harbor"
+  },
+  {
+   "desc": "Finished everything in Loop Lagoon.",
+   "id": "zone:lagoon",
+   "name": "Loop Lagoon",
+   "zone": "lagoon"
+  },
+  {
+   "desc": "Finished everything in The Lighthouse.",
+   "id": "zone:lighthouse",
+   "name": "Lamplighter",
+   "zone": "lighthouse"
+  },
+  {
+   "desc": "Finished everything in Stack Mountain.",
+   "id": "zone:mountain",
+   "name": "Line Climber",
+   "zone": "mountain"
+  },
+  {
+   "desc": "Finished everything in Algorithm Peaks.",
+   "id": "zone:peaks",
+   "name": "Summiteer",
+   "zone": "peaks"
+  },
+  {
+   "desc": "Finished everything in Word River.",
+   "id": "zone:river",
+   "name": "Word Hopper",
+   "zone": "river"
+  },
+  {
+   "desc": "Finished everything in Terminal Town.",
+   "id": "zone:town",
+   "name": "Honorary Citizen",
+   "zone": "town"
+  },
+  {
+   "desc": "Finished everything in The Workshop.",
+   "id": "zone:workshop",
+   "name": "Maker",
+   "zone": "workshop"
+  },
+  {
+   "desc": "Finished everything in The Boatyard.",
+   "id": "zone:yard",
+   "name": "Shipwright",
+   "zone": "yard"
+  },
+  {
+   "desc": "Finished everything in Kata Atoll.",
+   "id": "zone:kata",
+   "name": "Kata Atoll",
+   "zone": "kata"
+  }
+ ],
+ "gems": [
+  {
+   "a": "`h` left, `j` down, `k` up, `l` right.",
+   "cat": "vim",
+   "id": "cove.hjkl",
+   "q": "Which four keys move the cursor in Vim?",
+   "t": "h j k l",
+   "zone": "cove"
+  },
+  {
+   "a": "A window where you talk to the computer by typing commands instead of clicking.",
+   "cat": "terminal",
+   "id": "cove.terminal",
+   "q": "What is a terminal?",
+   "t": "The terminal",
+   "zone": "cove"
+  },
+  {
+   "a": "The smallest piece of information: a single 0 or 1.",
+   "cat": "cs",
+   "id": "cove.bit",
+   "q": "What is a bit?",
+   "t": "A bit",
+   "zone": "cove"
+  },
+  {
+   "a": "Text editors that run in the terminal and are driven entirely from the keyboard. Neovim is the modern Vim.",
+   "cat": "vim",
+   "id": "cove.vim",
+   "q": "What are Vim and Neovim?",
+   "t": "Vim and Neovim",
+   "zone": "cove"
+  },
+  {
+   "a": "The mode Vim starts in. Keys are commands (move, delete, copy) instead of typing letters.",
+   "cat": "vim",
+   "id": "cove.normal",
+   "q": "In Vim, what is *Normal mode*?",
+   "t": "Normal mode",
+   "zone": "cove"
+  },
+  {
+   "a": "It repeats the key: `5j` moves five lines down.",
+   "cat": "vim",
+   "id": "cove.count",
+   "q": "In Vim, what does a number before a key do, like `5j`?",
+   "t": "Counts",
+   "zone": "cove"
+  },
+  {
+   "a": "`:w` then Enter. w is for write.",
+   "cat": "vim",
+   "id": "cove.w",
+   "q": "How do you save a file in Vim?",
+   "t": ":w",
+   "zone": "cove"
+  },
+  {
+   "a": "`:q` then Enter. `:wq` saves and quits. `:q!` quits and throws your changes away.",
+   "cat": "vim",
+   "id": "cove.q",
+   "q": "How do you quit Vim?",
+   "t": ":q",
+   "zone": "cove"
+  },
+  {
+   "a": "It opens the command line at the bottom of the screen, for commands like `:w` and `:q`.",
+   "cat": "vim",
+   "id": "cove.colon",
+   "q": "What does `:` do in Vim?",
+   "t": "The : key",
+   "zone": "cove"
+  },
+  {
+   "a": "Hops to the start of the next word.",
+   "cat": "vim",
+   "id": "river.w",
+   "q": "In Vim, what does `w` do?",
+   "t": "w",
+   "zone": "river"
+  },
+  {
+   "a": "Hops back to the start of the word.",
+   "cat": "vim",
+   "id": "river.b",
+   "q": "In Vim, what does `b` do?",
+   "t": "b",
+   "zone": "river"
+  },
+  {
+   "a": "Hops to the end of the word.",
+   "cat": "vim",
+   "id": "river.e",
+   "q": "In Vim, what does `e` do?",
+   "t": "e",
+   "zone": "river"
+  },
+  {
+   "a": "One key moves a whole word: `w` forward, `b` back, `e` to the end. With a count, `3w` hops three words.",
+   "cat": "vim",
+   "id": "river.word",
+   "q": "Why hop by words in Vim instead of walking letter by letter?",
+   "t": "Word hops",
+   "zone": "river"
+  },
+  {
+   "a": "Deletes the letter under the cursor.",
+   "cat": "vim",
+   "id": "river.x",
+   "q": "In Vim, what does `x` do in Normal mode?",
+   "t": "x",
+   "zone": "river"
+  },
+  {
+   "a": "Switches to Insert mode: what you type goes in just before the cursor.",
+   "cat": "vim",
+   "id": "river.insert",
+   "q": "In Vim, what does `i` do?",
+   "t": "i",
+   "zone": "river"
+  },
+  {
+   "a": "`Esc`. It always brings you back to Normal mode.",
+   "cat": "vim",
+   "id": "river.esc",
+   "q": "How do you leave Insert mode in Vim?",
+   "t": "Esc",
+   "zone": "river"
+  },
+  {
+   "a": "*Normal mode*: keys are commands. *Insert mode*: keys type text. `i` goes in, `Esc` comes back.",
+   "cat": "vim",
+   "id": "river.modes",
+   "q": "What are the two main modes of Vim?",
+   "t": "Modes",
+   "zone": "river"
+  },
+  {
+   "a": "A list of instructions for a computer, written as text.",
+   "cat": "cs",
+   "id": "river.program",
+   "q": "What is a program?",
+   "t": "A program",
+   "zone": "river"
+  },
+  {
+   "a": "A programming language: words and rules a computer understands. It is known for being easy to read.",
+   "cat": "python",
+   "id": "river.python",
+   "q": "What is Python?",
+   "t": "Python",
+   "zone": "river"
+  },
+  {
+   "a": "It shows `Hi` on the screen.",
+   "cat": "python",
+   "id": "river.print",
+   "q": "What does `print(\"Hi\")` do in Python?",
+   "t": "print()",
+   "zone": "river"
+  },
+  {
+   "a": "Text in quotes, like `\"hello\"`. Python shows it exactly as written.",
+   "cat": "python",
+   "id": "river.string",
+   "q": "In Python, what is a *string*?",
+   "t": "Strings",
+   "zone": "river"
+  },
+  {
+   "a": "The first shows `5`: numbers are added up. The second shows `2 + 3`: text in quotes is left as it is.",
+   "cat": "python",
+   "id": "river.number",
+   "q": "What do `print(2 + 3)` and `print(\"2 + 3\")` show?",
+   "t": "Numbers and quotes",
+   "zone": "river"
+  },
+  {
+   "a": "`+`, `-`, `*` and `/`.",
+   "cat": "python",
+   "id": "river.ops",
+   "q": "Which signs does Python use for plus, minus, times and divided by?",
+   "t": "Sums",
+   "zone": "river"
+  },
+  {
+   "a": "From the top line to the bottom, one line at a time.",
+   "cat": "python",
+   "id": "river.order",
+   "q": "In what order does Python run a program?",
+   "t": "Top to bottom",
+   "zone": "river"
+  },
+  {
+   "a": "A line that starts with `#`. It is a note for people, and Python skips it.",
+   "cat": "python",
+   "id": "river.comment",
+   "q": "What is a comment in Python?",
+   "t": "Comments",
+   "zone": "river"
+  },
+  {
+   "a": "A mistake in a program. Finding and fixing bugs is called *debugging*.",
+   "cat": "cs",
+   "id": "river.bug",
+   "q": "What is a *bug*?",
+   "t": "Bugs",
+   "zone": "river"
+  },
+  {
+   "a": "Python could not read a line, often because a quote or a bracket is missing. The message names the line.",
+   "cat": "python",
+   "id": "river.syntax",
+   "q": "What does a `SyntaxError` mean in Python?",
+   "t": "SyntaxError",
+   "zone": "river"
+  },
+  {
+   "a": "A line of things waiting their turn: the first one in is the first one out.",
+   "cat": "cs",
+   "id": "river.queue",
+   "q": "In computing, what is a *queue*?",
+   "t": "A queue",
+   "zone": "river"
+  },
+  {
+   "a": "The traditional first program in any language: all it does is show the words Hello, World!",
+   "cat": "cs",
+   "id": "river.helloworld",
+   "q": "What is a \"Hello, World!\" program?",
+   "t": "Hello, World!",
+   "zone": "river"
+  },
+  {
+   "a": "Jumps to the end of the line.",
+   "cat": "vim",
+   "id": "caves.dollar",
+   "q": "In Vim, what does `$` do?",
+   "t": "$",
+   "zone": "caves"
+  },
+  {
+   "a": "`0` jumps to the very start of the line. `^` jumps to the first letter on it, skipping any spaces in front.",
+   "cat": "vim",
+   "id": "caves.zero",
+   "q": "In Vim, what is the difference between `0` and `^`?",
+   "t": "0 and ^",
+   "zone": "caves"
+  },
+  {
+   "a": "A name that remembers a value, like `shout = \"Yoohoo\"`. Use the name and Python fetches the value.",
+   "cat": "python",
+   "id": "caves.variable",
+   "q": "What is a *variable*?",
+   "t": "Variables",
+   "zone": "caves"
+  },
+  {
+   "a": "It makes a variable called `bats` that holds 40. Name on the left, value on the right: read `=` as *becomes*.",
+   "cat": "python",
+   "id": "caves.assign",
+   "q": "In Python, what does `bats = 40` do?",
+   "t": "=",
+   "zone": "caves"
+  },
+  {
+   "a": "Both start Insert mode. `i` types before the cursor, `a` types after it: a for append.",
+   "cat": "vim",
+   "id": "caves.append",
+   "q": "In Vim, how does `a` differ from `i`?",
+   "t": "a",
+   "zone": "caves"
+  },
+  {
+   "a": "`A` starts typing at the end of the line. `I` starts typing at its first letter.",
+   "cat": "vim",
+   "id": "caves.ai",
+   "q": "In Vim, what do capital `A` and capital `I` do?",
+   "t": "A and I",
+   "zone": "caves"
+  },
+  {
+   "a": "It holds the new value and the old one is forgotten. A variable holds one value at a time.",
+   "cat": "python",
+   "id": "caves.reassign",
+   "q": "What happens to a variable when you give it a new value?",
+   "t": "A new value",
+   "zone": "caves"
+  },
+  {
+   "a": "It waits until somebody types a line, then keeps that line in `name` as a string.",
+   "cat": "python",
+   "id": "caves.input",
+   "q": "What does `name = input()` do in Python?",
+   "t": "input()",
+   "zone": "caves"
+  },
+  {
+   "a": "`f` and a letter leaps to the next one of that letter on the line: `fo`. Capital `F` leaps backwards.",
+   "cat": "vim",
+   "id": "caves.find",
+   "q": "In Vim, what do `f` and `F` do?",
+   "t": "f and F",
+   "zone": "caves"
+  },
+  {
+   "a": "`;` repeats the last `f` or `t` leap. `,` repeats it in the opposite direction.",
+   "cat": "vim",
+   "id": "caves.repeat",
+   "q": "In Vim, what do `;` and `,` do after a find?",
+   "t": "; and ,",
+   "zone": "caves"
+  },
+  {
+   "a": "Replaces the letter under the cursor with the next one you type: `ro` makes it an o. You stay in Normal mode.",
+   "cat": "vim",
+   "id": "caves.replace",
+   "q": "In Vim, what does `r` do?",
+   "t": "r",
+   "zone": "caves"
+  },
+  {
+   "a": "Python met a name it does not know. Usually the name is misspelt, or the variable was never made.",
+   "cat": "python",
+   "id": "caves.nameerror",
+   "q": "What does a `NameError` mean in Python?",
+   "t": "NameError",
+   "zone": "caves"
+  },
+  {
+   "a": "The string `\"Yoohoo\"`. Between two strings, `+` glues them together.",
+   "cat": "python",
+   "id": "caves.concat",
+   "q": "What does `\"Yoo\" + \"hoo\"` make in Python?",
+   "t": "Gluing strings",
+   "zone": "caves"
+  },
+  {
+   "a": "Something was done with the wrong type of value, like gluing a string to a number with `+`.",
+   "cat": "python",
+   "id": "caves.typeerror",
+   "q": "What does a `TypeError` mean in Python?",
+   "t": "TypeError",
+   "zone": "caves"
+  },
+  {
+   "a": "Turns the number 6 into the string `\"6\"`, so that `+` can glue it to other strings.",
+   "cat": "python",
+   "id": "caves.str",
+   "q": "What does `str(6)` do in Python?",
+   "t": "str()",
+   "zone": "caves"
+  },
+  {
+   "a": "4. `len` counts the letters in a string: it is short for length.",
+   "cat": "python",
+   "id": "caves.len",
+   "q": "What does `len(\"moth\")` give in Python?",
+   "t": "len()",
+   "zone": "caves"
+  },
+  {
+   "a": "Wrap it in `int()`: `nights = int(input())`. `int(\"99\")` is the number 99.",
+   "cat": "python",
+   "id": "caves.int",
+   "q": "`input()` always gives a string. How do you get a number to do sums with?",
+   "t": "int()",
+   "zone": "caves"
+  },
+  {
+   "a": "A string with an `f` before the quotes. Python swaps each `{name}` for the value: `f\"Hello, {name}!\"`.",
+   "cat": "python",
+   "id": "caves.fstring",
+   "q": "What is an f-string in Python?",
+   "t": "f-strings",
+   "zone": "caves"
+  },
+  {
+   "a": "`t` stops one step before the letter instead of on it: t for till. Capital `T` does the same backwards.",
+   "cat": "vim",
+   "id": "caves.till",
+   "q": "In Vim, how does `t` differ from `f`?",
+   "t": "t and T",
+   "zone": "caves"
+  },
+  {
+   "a": "A real moth, found stuck inside their computer. The note beside it: \"First actual case of bug being found.\"",
+   "cat": "cs",
+   "id": "caves.moth",
+   "q": "What did engineers at Harvard tape into their logbook in 1947?",
+   "t": "The first bug",
+   "zone": "caves"
+  },
+  {
+   "a": "`gg` jumps to the first line, `G` to the last.",
+   "cat": "vim",
+   "id": "mountain.gg",
+   "q": "In Vim, which keys jump to the first line of a file and to the last?",
+   "t": "Top and bottom",
+   "zone": "mountain"
+  },
+  {
+   "a": "It jumps to that line: `12G` goes to line 12.",
+   "cat": "vim",
+   "id": "mountain.count",
+   "q": "In Vim, what does a number before `G` do, like `12G`?",
+   "t": "A count with G",
+   "zone": "mountain"
+  },
+  {
+   "a": "`True` or `False`. These two values are called booleans.",
+   "cat": "python",
+   "id": "mountain.bool",
+   "q": "In Python, what are the only two answers a comparison like `3 < 8` can give?",
+   "t": "True and False",
+   "zone": "mountain"
+  },
+  {
+   "a": "`==` equal, `!=` not equal, `<` less, `>` more, `<=` less or equal, `>=` more or equal.",
+   "cat": "python",
+   "id": "mountain.cmp",
+   "q": "What are the six comparison operators in Python?",
+   "t": "Six comparisons",
+   "zone": "mountain"
+  },
+  {
+   "a": "`=` stores a value in a variable. `==` asks whether two values are equal.",
+   "cat": "python",
+   "id": "mountain.eqeq",
+   "q": "In Python, what is the difference between `=` and `==`?",
+   "t": "One = or two",
+   "zone": "mountain"
+  },
+  {
+   "a": "Alan Turing. The Turing machine is still the model of what computers can and cannot do.",
+   "cat": "cs",
+   "id": "mountain.turing",
+   "q": "Who described, in 1936, an imaginary machine that can work out anything a computer can?",
+   "t": "Alan Turing",
+   "zone": "mountain"
+  },
+  {
+   "a": "After George Boole, the 19th century mathematician who turned true and false into a kind of maths.",
+   "cat": "cs",
+   "id": "mountain.boole",
+   "q": "Why are `True` and `False` called booleans?",
+   "t": "Booleans",
+   "zone": "mountain"
+  },
+  {
+   "a": "`o` opens a new line below the cursor, `O` one above. Both start Insert mode.",
+   "cat": "vim",
+   "id": "mountain.o",
+   "q": "In Vim, what do `o` and `O` do?",
+   "t": "Open a line",
+   "zone": "mountain"
+  },
+  {
+   "a": "It runs the indented lines below it only when its condition is `True`.",
+   "cat": "python",
+   "id": "mountain.if",
+   "q": "In Python, what does `if` do?",
+   "t": "if",
+   "zone": "mountain"
+  },
+  {
+   "a": "By their indentation: they sit 4 spaces in, under the line that ends with `:`.",
+   "cat": "python",
+   "id": "mountain.indent",
+   "q": "How does Python know which lines belong to an `if`?",
+   "t": "Indentation",
+   "zone": "mountain"
+  },
+  {
+   "a": "`dd` deletes the current line. `3dd` deletes three lines.",
+   "cat": "vim",
+   "id": "mountain.dd",
+   "q": "In Vim, what do `dd` and `3dd` do?",
+   "t": "Delete a line",
+   "zone": "mountain"
+  },
+  {
+   "a": "`u` undoes. `Ctrl-r` redoes.",
+   "cat": "vim",
+   "id": "mountain.undo",
+   "q": "In Vim, which keys undo the last change and redo it?",
+   "t": "Undo and redo",
+   "zone": "mountain"
+  },
+  {
+   "a": "Only when the `if` above it, and every `elif`, was `False`.",
+   "cat": "python",
+   "id": "mountain.else",
+   "q": "In Python, when do the lines under `else:` run?",
+   "t": "else",
+   "zone": "mountain"
+  },
+  {
+   "a": "`}` jumps forward to the next blank line, `{` back to the one before.",
+   "cat": "vim",
+   "id": "mountain.para",
+   "q": "In Vim, what do `{` and `}` do?",
+   "t": "Paragraph hops",
+   "zone": "mountain"
+  },
+  {
+   "a": "`and` is True when both sides are. `or` is True when at least one is. `not` flips True and False.",
+   "cat": "python",
+   "id": "mountain.logic",
+   "q": "In Python, what do `and`, `or` and `not` do?",
+   "t": "and, or, not",
+   "zone": "mountain"
+  },
+  {
+   "a": "`yy` copies (yanks) the line. `p` puts it below the cursor line, `P` above.",
+   "cat": "vim",
+   "id": "mountain.yank",
+   "q": "In Vim, how do you copy a line and paste it?",
+   "t": "Copy a line",
+   "zone": "mountain"
+  },
+  {
+   "a": "Else if: another condition, checked only when the ones above were `False`. The first `True` one wins.",
+   "cat": "python",
+   "id": "mountain.elif",
+   "q": "In Python, what does `elif` mean?",
+   "t": "elif",
+   "zone": "mountain"
+  },
+  {
+   "a": "Type `:5` and press Enter.",
+   "cat": "vim",
+   "id": "mountain.line",
+   "q": "In Vim, how do you jump straight to line 5?",
+   "t": "Go to a line",
+   "zone": "mountain"
+  },
+  {
+   "a": "The remainder after dividing: `7 % 2` is 1.",
+   "cat": "python",
+   "id": "mountain.mod",
+   "q": "In Python, what does `%` give, as in `7 % 2`?",
+   "t": "Leftovers",
+   "zone": "mountain"
+  },
+  {
+   "a": "`n % 2 == 0`: an even number leaves no remainder when divided by 2.",
+   "cat": "python",
+   "id": "mountain.even",
+   "q": "In Python, how do you test whether a number `n` is even?",
+   "t": "Even or odd",
+   "zone": "mountain"
+  },
+  {
+   "a": "A pile of items where the last one put on is the first one taken off.",
+   "cat": "cs",
+   "id": "mountain.stack",
+   "q": "In computing, what is a stack?",
+   "t": "A stack",
+   "zone": "mountain"
+  },
+  {
+   "a": "A classic first coding test: count upwards, but say Fizz for multiples of 3, Buzz for multiples of 5 and FizzBuzz for both.",
+   "cat": "cs",
+   "id": "mountain.fizz",
+   "q": "What is FizzBuzz?",
+   "t": "FizzBuzz",
+   "zone": "mountain"
+  },
+  {
+   "a": "The best-known question and answer website for programmers. It is named after an error: a stack that grew too tall.",
+   "cat": "cs",
+   "id": "mountain.overflow",
+   "q": "What is Stack Overflow?",
+   "t": "Stack Overflow",
+   "zone": "mountain"
+  },
+  {
+   "a": "A program that reads the commands you type, one line at a time, and runs them.",
+   "cat": "terminal",
+   "id": "town.shell",
+   "q": "What is a shell, on a computer?",
+   "t": "The shell",
+   "zone": "town"
+  },
+  {
+   "a": "The bit of text, often ending in `$`, that shows the shell is waiting for your next command.",
+   "cat": "terminal",
+   "id": "town.prompt",
+   "q": "In a terminal, what is the prompt?",
+   "t": "The prompt",
+   "zone": "town"
+  },
+  {
+   "a": "It prints `hello`: `echo` repeats whatever words follow it.",
+   "cat": "terminal",
+   "id": "town.echo",
+   "q": "What does the shell command `echo hello` do?",
+   "t": "echo",
+   "zone": "town"
+  },
+  {
+   "a": "It prints what is inside the file `notes.txt`.",
+   "cat": "terminal",
+   "id": "town.cat",
+   "q": "What does the shell command `cat notes.txt` do?",
+   "t": "cat",
+   "zone": "town"
+  },
+  {
+   "a": "It prints the folder you are standing in. The letters stand for *print working directory*.",
+   "cat": "terminal",
+   "id": "town.pwd",
+   "q": "What does the shell command `pwd` do?",
+   "t": "pwd",
+   "zone": "town"
+  },
+  {
+   "a": "It lists the files and folders in the folder you are standing in.",
+   "cat": "terminal",
+   "id": "town.ls",
+   "q": "What does the shell command `ls` do?",
+   "t": "ls",
+   "zone": "town"
+  },
+  {
+   "a": "It moves you into the folder `photos`. `cd` on its own takes you home.",
+   "cat": "terminal",
+   "id": "town.cd",
+   "q": "What does the shell command `cd photos` do?",
+   "t": "cd",
+   "zone": "town"
+  },
+  {
+   "a": "An absolute path starts with `/` and works from anywhere. A relative path starts from the folder you stand in.",
+   "cat": "terminal",
+   "id": "town.paths",
+   "q": "What is the difference between an absolute path and a relative path?",
+   "t": "Two kinds of path",
+   "zone": "town"
+  },
+  {
+   "a": "`.` is the folder you are in, and `..` is the folder above it.",
+   "cat": "terminal",
+   "id": "town.dots",
+   "q": "In a path, what do `.` and `..` mean?",
+   "t": "Dot and dot dot",
+   "zone": "town"
+  },
+  {
+   "a": "Your home folder.",
+   "cat": "terminal",
+   "id": "town.tilde",
+   "q": "In a shell, what does `~` stand for?",
+   "t": "Home",
+   "zone": "town"
+  },
+  {
+   "a": "`mkdir name` makes a folder. `touch name` makes an empty file.",
+   "cat": "terminal",
+   "id": "town.mkdir",
+   "q": "In a shell, how do you make a new folder, and a new empty file?",
+   "t": "mkdir and touch",
+   "zone": "town"
+  },
+  {
+   "a": "Both send what a command prints into a file. `>` replaces what was in it, `>>` adds to the end.",
+   "cat": "terminal",
+   "id": "town.redirect",
+   "q": "In a shell, what is the difference between `>` and `>>`?",
+   "t": "> and >>",
+   "zone": "town"
+  },
+  {
+   "a": "It brings back the last command you typed, ready to run again or change.",
+   "cat": "terminal",
+   "id": "town.up",
+   "q": "In a shell, what does the Up arrow do?",
+   "t": "The Up arrow",
+   "zone": "town"
+  },
+  {
+   "a": "It copies `a.txt` to a new file `b.txt`. The first one stays.",
+   "cat": "terminal",
+   "id": "town.cp",
+   "q": "What does the shell command `cp a.txt b.txt` do?",
+   "t": "cp",
+   "zone": "town"
+  },
+  {
+   "a": "It moves a file to another folder, and it renames a file.",
+   "cat": "terminal",
+   "id": "town.mv",
+   "q": "What two jobs does the shell command `mv` do?",
+   "t": "mv",
+   "zone": "town"
+  },
+  {
+   "a": "It is gone for good. There is no bin and no undo.",
+   "cat": "terminal",
+   "id": "town.rm",
+   "q": "What happens to a file you delete with `rm` in a shell?",
+   "t": "rm is for ever",
+   "zone": "town"
+  },
+  {
+   "a": "It finishes the file name or command you have started typing.",
+   "cat": "terminal",
+   "id": "town.tab",
+   "q": "In a shell, what does pressing Tab do?",
+   "t": "Tab",
+   "zone": "town"
+  },
+  {
+   "a": "It opens the manual page for `ls`. Press `q` to quit.",
+   "cat": "terminal",
+   "id": "town.man",
+   "q": "What does the shell command `man ls` do, and how do you leave it?",
+   "t": "man",
+   "zone": "town"
+  },
+  {
+   "a": "An option: a dash and a letter that changes what the command does.",
+   "cat": "terminal",
+   "id": "town.options",
+   "q": "In a shell command such as `ls -l`, what is the `-l`?",
+   "t": "Options",
+   "zone": "town"
+  },
+  {
+   "a": "A name that starts with a dot. `ls -a` lists them.",
+   "cat": "terminal",
+   "id": "town.hidden",
+   "q": "What makes a file hidden in a shell, and how do you list it?",
+   "t": "Hidden files",
+   "zone": "town"
+  },
+  {
+   "a": "Type `python3 hello.py`.",
+   "cat": "terminal",
+   "id": "town.python3",
+   "q": "How do you run the Python file `hello.py` from a shell?",
+   "t": "Running Python",
+   "zone": "town"
+  },
+  {
+   "a": "It runs that one command as `root`, the user who may do anything. It stands for *superuser do*.",
+   "cat": "terminal",
+   "id": "town.sudo",
+   "q": "What does `sudo` in front of a shell command do?",
+   "t": "sudo",
+   "zone": "town"
+  },
+  {
+   "a": "The root folder: the top of the folder tree, which holds everything else.",
+   "cat": "terminal",
+   "id": "town.slash",
+   "q": "Which folder is `/` on its own?",
+   "t": "The root folder",
+   "zone": "town"
+  },
+  {
+   "a": "That you are an ordinary user. For `root`, the user who may do anything, the prompt ends in `#`.",
+   "cat": "terminal",
+   "id": "town.hash",
+   "q": "What does the `$` at the end of a shell prompt tell you?",
+   "t": "$ or #",
+   "zone": "town"
+  },
+  {
+   "a": "`dw` deletes to the start of the next word. `D` deletes to the end of the line.",
+   "cat": "vim",
+   "id": "town.dw",
+   "q": "In Vim, what do `dw` and capital `D` delete?",
+   "t": "Delete a word",
+   "zone": "town"
+  },
+  {
+   "a": "It deletes to the end of the word and puts you in Insert mode to type a new one.",
+   "cat": "vim",
+   "id": "town.cw",
+   "q": "In Vim, what does `cw` do?",
+   "t": "Change a word",
+   "zone": "town"
+  },
+  {
+   "a": "`cc` clears the whole line for you to retype. `C` does the same from the cursor to the end of the line.",
+   "cat": "vim",
+   "id": "town.cc",
+   "q": "In Vim, what do `cc` and capital `C` do?",
+   "t": "Change a line",
+   "zone": "town"
+  },
+  {
+   "a": "It repeats your last change at the cursor.",
+   "cat": "vim",
+   "id": "town.dot",
+   "q": "In Vim, what does `.` do?",
+   "t": "The dot",
+   "zone": "town"
+  },
+  {
+   "a": "`:wq` writes and quits. `:q!` quits and throws your changes away.",
+   "cat": "vim",
+   "id": "town.quit",
+   "q": "In Vim, how do you leave a file with and without saving?",
+   "t": "Leaving Vim",
+   "zone": "town"
+  },
+  {
+   "a": "With a movement after them: `dw` deletes a word, `cw` changes a word.",
+   "cat": "vim",
+   "id": "town.verb",
+   "q": "In Vim, `d` deletes and `c` changes. How do you tell them how far?",
+   "t": "Verb, then move",
+   "zone": "town"
+  },
+  {
+   "a": "Put it back at the left edge, with no indent. Only the indented lines belong to the `if`.",
+   "cat": "python",
+   "id": "town.after",
+   "q": "In Python, how do you write a line that runs whatever the `if` above it decided?",
+   "t": "After the if",
+   "zone": "town"
+  },
+  {
+   "a": "`False`. Strings are equal only when every letter matches, capitals included.",
+   "cat": "python",
+   "id": "town.streq",
+   "q": "In Python, what is `\"Root\" == \"root\"`?",
+   "t": "Equal strings",
+   "zone": "town"
+  },
+  {
+   "a": "An operating system born in 1969. Its ideas, such as the shell and its small commands, live on in macOS and Linux.",
+   "cat": "cs",
+   "id": "town.unix",
+   "q": "What is Unix?",
+   "t": "Unix",
+   "zone": "town"
+  },
+  {
+   "a": "One of the most widely used shells. The name stands for *Bourne Again SHell*, a pun on the older Bourne shell.",
+   "cat": "cs",
+   "id": "town.bash",
+   "q": "What is Bash?",
+   "t": "Bash",
+   "zone": "town"
+  },
+  {
+   "a": "Read the (friendly) manual: look it up before you ask.",
+   "cat": "cs",
+   "id": "town.rtfm",
+   "q": "What do programmers mean by *RTFM*?",
+   "t": "RTFM",
+   "zone": "town"
+  },
+  {
+   "a": "Early computers were huge and shared. You reached one from a keyboard and screen at the end of a cable: a *terminal*.",
+   "cat": "cs",
+   "id": "town.terminal",
+   "q": "Why is the window you type commands into called a terminal?",
+   "t": "Why \"terminal\"",
+   "zone": "town"
+  },
+  {
+   "a": "`qa` starts recording your keys into register `a`. `q` stops.",
+   "cat": "vim",
+   "id": "grove.macro",
+   "q": "In Vim, how do you record a macro?",
+   "t": "Recording a macro",
+   "zone": "grove"
+  },
+  {
+   "a": "`@a` plays it once. `3@a` plays it three times.",
+   "cat": "vim",
+   "id": "grove.play",
+   "q": "In Vim, how do you play the macro you recorded with `qa`?",
+   "t": "Playing a macro",
+   "zone": "grove"
+  },
+  {
+   "a": "A folder that git watches, together with the whole history of saves made in it.",
+   "cat": "git",
+   "id": "grove.repo",
+   "q": "What is a git repository?",
+   "t": "A repository",
+   "zone": "grove"
+  },
+  {
+   "a": "A snapshot of your files at one moment, with a note: a save point you can always go back to.",
+   "cat": "git",
+   "id": "grove.commit",
+   "q": "In git, what is a commit?",
+   "t": "A commit",
+   "zone": "grove"
+  },
+  {
+   "a": "`git init`. It adds a hidden `.git` folder, where the history lives.",
+   "cat": "git",
+   "id": "grove.init",
+   "q": "Which command turns the folder you are in into a git repository?",
+   "t": "git init",
+   "zone": "grove"
+  },
+  {
+   "a": "Where things stand: which files have changed, which are ready to commit, and which git is not tracking yet.",
+   "cat": "git",
+   "id": "grove.status",
+   "q": "What does `git status` tell you?",
+   "t": "git status",
+   "zone": "grove"
+  },
+  {
+   "a": "It puts the file, as it is now, into the *staging area*: the basket of changes that the next commit will save.",
+   "cat": "git",
+   "id": "grove.add",
+   "q": "What does `git add notes.txt` do?",
+   "t": "git add",
+   "zone": "grove"
+  },
+  {
+   "a": "`git commit -m \"what changed\"`. It saves everything you put in with `git add`.",
+   "cat": "git",
+   "id": "grove.message",
+   "q": "How do you save a snapshot in git, with a note?",
+   "t": "git commit -m",
+   "zone": "grove"
+  },
+  {
+   "a": "The history: every commit, newest first, with its id, author, date and note. `git log --oneline` gives one line each.",
+   "cat": "git",
+   "id": "grove.log",
+   "q": "What does `git log` show?",
+   "t": "git log",
+   "zone": "grove"
+  },
+  {
+   "a": "`git config --global user.name \"Your Name\"`, and the same with `user.email`. Git writes both into every commit you make.",
+   "cat": "git",
+   "id": "grove.config",
+   "q": "How do you tell git who you are, on a new computer?",
+   "t": "Who you are",
+   "zone": "grove"
+  },
+  {
+   "a": "What has changed since the last commit: lines taken away start with `-`, lines added start with `+`.",
+   "cat": "git",
+   "id": "grove.diff",
+   "q": "What does `git diff` show?",
+   "t": "git diff",
+   "zone": "grove"
+  },
+  {
+   "a": "`git restore file.txt`. Careful: the changes you had not committed are gone for good.",
+   "cat": "git",
+   "id": "grove.restore",
+   "q": "In git, how do you throw away your changes to a file and get the last committed version back?",
+   "t": "git restore",
+   "zone": "grove"
+  },
+  {
+   "a": "Red: changed, but not staged yet, so `git add` it. Green: staged, so the next `git commit` will save it.",
+   "cat": "git",
+   "id": "grove.colours",
+   "q": "In `git status`, what do red and green file names mean?",
+   "t": "Red and green",
+   "zone": "grove"
+  },
+  {
+   "a": "Twice: once with `-`, as it was, and once with `+`, as it is now. To git, a change is one line out and one line in.",
+   "cat": "git",
+   "id": "grove.changed",
+   "q": "In a diff, how does a line that was changed show up?",
+   "t": "A changed line",
+   "zone": "grove"
+  },
+  {
+   "a": "A line of commits of its own. You can try things on a branch while `main` stays as it was.",
+   "cat": "git",
+   "id": "grove.branch",
+   "q": "In git, what is a branch?",
+   "t": "A branch",
+   "zone": "grove"
+  },
+  {
+   "a": "`git branch idea` makes it. `git switch idea` moves you there.",
+   "cat": "git",
+   "id": "grove.switch",
+   "q": "In git, how do you make a branch called `idea`, and how do you move onto it?",
+   "t": "Making and switching branches",
+   "zone": "grove"
+  },
+  {
+   "a": "It joins the commits of the branch `idea` into the branch you are on.",
+   "cat": "git",
+   "id": "grove.merge",
+   "q": "What does `git merge idea` do?",
+   "t": "git merge",
+   "zone": "grove"
+  },
+  {
+   "a": "Linus Torvalds, in 2005, to manage the code of Linux, which thousands of people work on at once.",
+   "cat": "cs",
+   "id": "grove.linus",
+   "q": "Who made git, and what for?",
+   "t": "Who made git",
+   "zone": "grove"
+  },
+  {
+   "a": "Write the note on the first line, then save and quit (`:wq` in Vim). Git makes the commit when the editor closes.",
+   "cat": "git",
+   "id": "grove.editor",
+   "q": "You typed `git commit` without `-m`, and an editor opened. What now?",
+   "t": "git commit without -m",
+   "zone": "grove"
+  },
+  {
+   "a": "This folder. Everything in it that is new or changed goes into the staging area at once.",
+   "cat": "git",
+   "id": "grove.addall",
+   "q": "What does the dot mean in `git add .`?",
+   "t": "git add .",
+   "zone": "grove"
+  },
+  {
+   "a": "It sets the name for every repository on this computer. Without it, only for the one you are in.",
+   "cat": "git",
+   "id": "grove.global",
+   "q": "What does `--global` do in `git config --global user.name \"...\"`?",
+   "t": "--global",
+   "zone": "grove"
+  },
+  {
+   "a": "Whenever something works. Small commits, often, each with a note that says what changed: then no mistake can cost you much.",
+   "cat": "git",
+   "id": "grove.often",
+   "q": "How often should you commit?",
+   "t": "When to commit",
+   "zone": "grove"
+  },
+  {
+   "a": "Press `q`. Space shows the next screenful first.",
+   "cat": "git",
+   "id": "grove.pager",
+   "q": "A long `git log` fills the screen and waits. How do you get your prompt back?",
+   "t": "A long git log",
+   "zone": "grove"
+  },
+  {
+   "a": "Search for it: `/word` and `Enter` looks onwards, `?word` looks backwards.",
+   "cat": "vim",
+   "id": "lagoon.search",
+   "q": "In Vim, how do you jump to a word you can see on the screen?",
+   "t": "/ and ?",
+   "zone": "lagoon"
+  },
+  {
+   "a": "It runs the indented lines below it once for each item. `for i in range(3):` runs them 3 times.",
+   "cat": "python",
+   "id": "lagoon.for",
+   "q": "In Python, what does a `for` loop do?",
+   "t": "for loop",
+   "zone": "lagoon"
+  },
+  {
+   "a": "`range(3)` gives 0, 1, 2. `range(2, 5)` gives 2, 3, 4: it stops just before the second number.",
+   "cat": "python",
+   "id": "lagoon.range",
+   "q": "In Python, which numbers do `range(3)` and `range(2, 5)` give?",
+   "t": "range",
+   "zone": "lagoon"
+  },
+  {
+   "a": "`>>` pushes the line right, `<<` pulls it left.",
+   "cat": "vim",
+   "id": "lagoon.shift",
+   "q": "In Vim, how do you push a line one indent to the right, and pull it back?",
+   "t": ">> and <<",
+   "zone": "lagoon"
+  },
+  {
+   "a": "It joins the line below onto the end of the line you are on.",
+   "cat": "vim",
+   "id": "lagoon.join",
+   "q": "In Vim, what does capital `J` do?",
+   "t": "J",
+   "zone": "lagoon"
+  },
+  {
+   "a": "`names[0]`. Counting starts at 0, so the second item is `names[1]`.",
+   "cat": "python",
+   "id": "lagoon.list",
+   "q": "In Python, how do you get the first item of a list called `names`?",
+   "t": "list",
+   "zone": "lagoon"
+  },
+  {
+   "a": "With `.append()`, like `names.append(\"Loop\")`.",
+   "cat": "python",
+   "id": "lagoon.append",
+   "q": "In Python, how do you add an item to the end of a list?",
+   "t": "append",
+   "zone": "lagoon"
+  },
+  {
+   "a": "It shows only the lines of `pond.txt` that contain *fly*.",
+   "cat": "terminal",
+   "id": "lagoon.grep",
+   "q": "In the terminal, what does `grep fly pond.txt` do?",
+   "t": "grep",
+   "zone": "lagoon"
+  },
+  {
+   "a": "`wc -l notes.txt`. `wc` is short for word count, and `-l` asks for lines.",
+   "cat": "terminal",
+   "id": "lagoon.wc",
+   "q": "In the terminal, how do you count the lines of a file?",
+   "t": "wc -l",
+   "zone": "lagoon"
+  },
+  {
+   "a": "`n` jumps to the next match, `N` to the one before.",
+   "cat": "vim",
+   "id": "lagoon.next",
+   "q": "In Vim, after a search, what do `n` and `N` do?",
+   "t": "n and N",
+   "zone": "lagoon"
+  },
+  {
+   "a": "They search for the word under the cursor: `*` jumps to its next copy, `#` to the one before.",
+   "cat": "vim",
+   "id": "lagoon.star",
+   "q": "In Vim, what do `*` and `#` do?",
+   "t": "Star and hash",
+   "zone": "lagoon"
+  },
+  {
+   "a": "`for name in names:` runs the indented lines once per item, with `name` holding each one in turn.",
+   "cat": "python",
+   "id": "lagoon.each",
+   "q": "In Python, how do you visit every item of a list called `names`?",
+   "t": "for each",
+   "zone": "lagoon"
+  },
+  {
+   "a": "Add 5 to `total`. It is short for `total = total + 5`.",
+   "cat": "python",
+   "id": "lagoon.total",
+   "q": "In Python, what does `total += 5` mean?",
+   "t": "+=",
+   "zone": "lagoon"
+  },
+  {
+   "a": "It feeds what the first one prints into the second, like `grep fly pond.txt | wc -l`.",
+   "cat": "terminal",
+   "id": "lagoon.pipe",
+   "q": "In the terminal, what does a pipe `|` between two commands do?",
+   "t": "pipe",
+   "zone": "lagoon"
+  },
+  {
+   "a": "It prints the lines of the file in order, A to Z.",
+   "cat": "terminal",
+   "id": "lagoon.sort",
+   "q": "In the terminal, what does `sort names.txt` do?",
+   "t": "sort",
+   "zone": "lagoon"
+  },
+  {
+   "a": "They start Visual mode: `v` selects letter by letter, `V` whole lines. Then `d`, `y` or `>` acts on the selection.",
+   "cat": "vim",
+   "id": "lagoon.visual",
+   "q": "In Vim, what do `v` and `V` do?",
+   "t": "v and V",
+   "zone": "lagoon"
+  },
+  {
+   "a": "When its question turns false: `while laps < 5:` repeats for as long as `laps` is below 5.",
+   "cat": "python",
+   "id": "lagoon.while",
+   "q": "In Python, when does a `while` loop stop?",
+   "t": "while",
+   "zone": "lagoon"
+  },
+  {
+   "a": "A loop whose question never turns false, like `while True:`. It never stops by itself.",
+   "cat": "cs",
+   "id": "lagoon.forever",
+   "q": "What is an infinite loop?",
+   "t": "infinite loop",
+   "zone": "lagoon"
+  },
+  {
+   "a": "The first 3 lines and the last 3 lines of a file, or of whatever is piped into them.",
+   "cat": "terminal",
+   "id": "lagoon.head",
+   "q": "In the terminal, what do `head -n 3` and `tail -n 3` show?",
+   "t": "head and tail",
+   "zone": "lagoon"
+  },
+  {
+   "a": "`True`. `in` asks whether one thing is inside another, and it works on lists too.",
+   "cat": "python",
+   "id": "lagoon.in",
+   "q": "In Python, what does `\"fly\" in \"firefly\"` give?",
+   "t": "in",
+   "zone": "lagoon"
+  },
+  {
+   "a": "They move by WORDs. Only a space ends a WORD, so they leap over dashes, dots and slashes in one go.",
+   "cat": "vim",
+   "id": "forest.bigword",
+   "q": "In Vim, how do capital `W`, `B` and `E` differ from `w`, `b` and `e`?",
+   "t": "W B E",
+   "zone": "forest"
+  },
+  {
+   "a": "`def greet(name):` and then its lines, pushed in. Calling `greet(\"Ada\")` runs them.",
+   "cat": "python",
+   "id": "forest.def",
+   "q": "In Python, how do you write a function called `greet` that takes a name?",
+   "t": "def",
+   "zone": "forest"
+  },
+  {
+   "a": "A name in the brackets of its `def` line. It holds whatever value the call hands in.",
+   "cat": "cs",
+   "id": "forest.param",
+   "q": "What is a function's *parameter*?",
+   "t": "parameter",
+   "zone": "forest"
+  },
+  {
+   "a": "*Change inner word*: it deletes the word under the cursor and puts you in Insert mode. `ci\"` does the same for everything inside the quotes.",
+   "cat": "vim",
+   "id": "forest.ciw",
+   "q": "In Vim, what does `ciw` do? And `ci\"`?",
+   "t": "ciw",
+   "zone": "forest"
+  },
+  {
+   "a": "`yw` yanks (copies) from the cursor to the next word. `P` pastes it before the cursor, `p` after.",
+   "cat": "vim",
+   "id": "forest.yw",
+   "q": "In Vim, how do you copy one word and paste it somewhere else?",
+   "t": "yw",
+   "zone": "forest"
+  },
+  {
+   "a": "`chmod +x tally.sh` gives it the `x` (execute) permission. A script is a file of commands.",
+   "cat": "terminal",
+   "id": "forest.chmod",
+   "q": "In the terminal, how do you let a script file run by its own name, like `./tally.sh`?",
+   "t": "chmod +x",
+   "zone": "forest"
+  },
+  {
+   "a": "It ends the function and hands a value back to the line that called it: after `x = double(4)`, `x` holds what `double` returned.",
+   "cat": "python",
+   "id": "forest.return",
+   "q": "In Python, what does `return` do inside a function?",
+   "t": "return",
+   "zone": "forest"
+  },
+  {
+   "a": "`None`, Python's word for nothing at all. `print` only shows a value: it does not hand it back.",
+   "cat": "python",
+   "id": "forest.none",
+   "q": "In Python, what does a function hand back when it has no `return`?",
+   "t": "None",
+   "zone": "forest"
+  },
+  {
+   "a": "It jumps to the matching bracket: `(` to `)`, `[` to `]`, `{` to `}`, and back again.",
+   "cat": "vim",
+   "id": "forest.match",
+   "q": "In Vim, what does `%` do when the cursor is on a bracket?",
+   "t": "Matching brackets",
+   "zone": "forest"
+  },
+  {
+   "a": "`ge` jumps back to the end of the word before. `g_` jumps to the last character of the line that is not a space.",
+   "cat": "vim",
+   "id": "forest.ge",
+   "q": "In Vim, what do `ge` and `g_` do?",
+   "t": "ge and g_",
+   "zone": "forest"
+  },
+  {
+   "a": "It is the *shebang*: it says which program reads the script when you run it by its own name. This one says *find python3*.",
+   "cat": "terminal",
+   "id": "forest.shebang",
+   "q": "What does a first line like `#!/usr/bin/env python3` do in a script?",
+   "t": "shebang",
+   "zone": "forest"
+  },
+  {
+   "a": "`\"m\"`, `\"ot\"` and `\"htom\"`: one letter, a slice that stops just before letter 3, and the whole word backwards.",
+   "cat": "python",
+   "id": "forest.slice",
+   "q": "In Python, what do `w[0]`, `w[1:3]` and `w[::-1]` give when `w = \"moth\"`?",
+   "t": "slice",
+   "zone": "forest"
+  },
+  {
+   "a": "`\"a b c\".split()` gives `[\"a\", \"b\", \"c\"]`. `\" \".join(words)` glues a list back together, with a space between.",
+   "cat": "python",
+   "id": "forest.split",
+   "q": "In Python, how do you cut `\"a b c\"` into a list of words, and glue a list back into text?",
+   "t": "split and join",
+   "zone": "forest"
+  },
+  {
+   "a": "It flips the case of the letter under the cursor, capital to small or back, and moves one step right.",
+   "cat": "vim",
+   "id": "forest.tilde",
+   "q": "In Vim, what does `~` do?",
+   "t": "Tilde",
+   "zone": "forest"
+  },
+  {
+   "a": "`:%s/cat/dog/g`. Without the `%` it works on the current line only, and without the `g` on the first match of a line only.",
+   "cat": "vim",
+   "id": "forest.sub",
+   "q": "In Vim, how do you swap every *cat* in a file for *dog*?",
+   "t": "Substitute",
+   "zone": "forest"
+  },
+  {
+   "a": "A collection of pairs, each a key and its value, like `{\"oak\": 12, \"elm\": 7}`. You look a value up by its key: `nuts[\"oak\"]`.",
+   "cat": "python",
+   "id": "forest.dict",
+   "q": "In Python, what is a dictionary?",
+   "t": "dictionary",
+   "zone": "forest"
+  },
+  {
+   "a": "`nuts[\"beech\"] = 9`. If the key is new it is added, and if it is already there its value is replaced.",
+   "cat": "python",
+   "id": "forest.dictset",
+   "q": "In Python, how do you add an entry to a dictionary called `nuts`, or change one?",
+   "t": "dict entry",
+   "zone": "forest"
+  },
+  {
+   "a": "The list of folders the shell searches for a command, separated by colons. `echo $PATH` shows it, and `which python3` shows where a command was found.",
+   "cat": "terminal",
+   "id": "forest.path",
+   "q": "In the terminal, what is `PATH`?",
+   "t": "PATH",
+   "zone": "forest"
+  },
+  {
+   "a": "`.strip()` drops the spaces at both ends, `.lower()` makes every letter small and `.upper()` makes every letter a capital. Each hands back a new text.",
+   "cat": "python",
+   "id": "forest.methods",
+   "q": "In Python, what do `.strip()`, `.lower()` and `.upper()` do to a text?",
+   "t": "string methods",
+   "zone": "forest"
+  },
+  {
+   "a": "`\"nut\"`: `.replace(old, new)` hands back the text with every *old* swapped for *new*.",
+   "cat": "python",
+   "id": "forest.replace",
+   "q": "In Python, what does `\"newt\".replace(\"ew\", \"u\")` give?",
+   "t": "replace",
+   "zone": "forest"
+  },
+  {
+   "a": "The smallest piece of information a computer keeps: one thing that is either on or off, written 1 or 0.",
+   "cat": "cs",
+   "id": "bog.bit",
+   "q": "What is a bit?",
+   "t": "A bit",
+   "zone": "bog"
+  },
+  {
+   "a": "From the right, the places are worth 1, 2, 4, 8: each double the one before. Add up the places that hold a 1. So 0110 is 4 + 2 = 6.",
+   "cat": "cs",
+   "id": "bog.binary",
+   "q": "How do you read a binary number such as 0110?",
+   "t": "Binary",
+   "zone": "bog"
+  },
+  {
+   "a": "Eight bits in a row. That gives 256 patterns: the numbers 0 to 255.",
+   "cat": "cs",
+   "id": "bog.byte",
+   "q": "What is a byte, and how high can it count?",
+   "t": "A byte",
+   "zone": "bog"
+  },
+  {
+   "a": "A nibble: four bits, enough to count from 0 to 15.",
+   "cat": "cs",
+   "id": "bog.nibble",
+   "q": "What is half a byte called?",
+   "t": "A nibble",
+   "zone": "bog"
+  },
+  {
+   "a": "They jump to the top (High), Middle and bottom (Low) line of what the window is showing right now.",
+   "cat": "vim",
+   "id": "bog.hml",
+   "q": "In Vim, what do `H`, `M` and `L` do?",
+   "t": "H, M and L",
+   "zone": "bog"
+  },
+  {
+   "a": "2 to the power of 5: five twos multiplied together, 2 * 2 * 2 * 2 * 2, which is 32.",
+   "cat": "python",
+   "id": "bog.power",
+   "q": "In Python, what does `2 ** 5` mean?",
+   "t": "To the power of",
+   "zone": "bog"
+  },
+  {
+   "a": "`Ctrl-d` goes down half a screen and `Ctrl-u` goes up.",
+   "cat": "vim",
+   "id": "bog.scroll",
+   "q": "In Vim, how do you move half a screen down or up?",
+   "t": "Ctrl-d and Ctrl-u",
+   "zone": "bog"
+  },
+  {
+   "a": "`bin(5)` gives the text \"0b101\". `int(\"101\", 2)` reads binary text back into the number 5.",
+   "cat": "python",
+   "id": "bog.bin",
+   "q": "In Python, how do you turn a number into binary, and binary back into a number?",
+   "t": "bin and int",
+   "zone": "bog"
+  },
+  {
+   "a": "It scrolls the view so that the line with the cursor sits in the middle of the window. The text itself does not change.",
+   "cat": "vim",
+   "id": "bog.zz",
+   "q": "In Vim, what does `zz` do?",
+   "t": "zz",
+   "zone": "bog"
+  },
+  {
+   "a": "A program that is running right now. In a terminal, `ps` lists yours.",
+   "cat": "terminal",
+   "id": "bog.process",
+   "q": "What is a process?",
+   "t": "A process",
+   "zone": "bog"
+  },
+  {
+   "a": "It runs the command in the background, so you get your prompt back at once. `jobs` lists what is running there, and `kill %1` stops job 1.",
+   "cat": "terminal",
+   "id": "bog.background",
+   "q": "In a shell, what does `&` at the end of a command do?",
+   "t": "Background jobs",
+   "zone": "bog"
+  },
+  {
+   "a": "`Ctrl-c`. It interrupts the program running in front of you.",
+   "cat": "terminal",
+   "id": "bog.ctrlc",
+   "q": "A command in the terminal will not stop. Which key gets you out?",
+   "t": "Ctrl-c",
+   "zone": "bog"
+  },
+  {
+   "a": "A program that runs quietly in the background and waits to be useful: serving web pages, watching the clock, keeping watch.",
+   "cat": "cs",
+   "id": "bog.daemon",
+   "q": "What do programmers call a daemon?",
+   "t": "A daemon",
+   "zone": "bog"
+  },
+  {
+   "a": "An old table that gives every letter and sign a number, so that text can be kept as bytes. `A` is 65 and `a` is 97.",
+   "cat": "cs",
+   "id": "bog.ascii",
+   "q": "What is ASCII?",
+   "t": "ASCII",
+   "zone": "bog"
+  },
+  {
+   "a": "`ord(\"A\")` gives the number of a letter: 65. `chr(65)` goes the other way and gives \"A\".",
+   "cat": "python",
+   "id": "bog.ord",
+   "q": "In Python, what do `ord` and `chr` do?",
+   "t": "ord and chr",
+   "zone": "bog"
+  },
+  {
+   "a": "The exit status of the last command: 0 means it went well, any other number means something went wrong.",
+   "cat": "terminal",
+   "id": "bog.status",
+   "q": "In a shell, what does `echo $?` show?",
+   "t": "Exit status",
+   "zone": "bog"
+  },
+  {
+   "a": "It runs `a`, and runs `b` only if `a` went well.",
+   "cat": "terminal",
+   "id": "bog.andand",
+   "q": "In a shell, what does `a && b` do?",
+   "t": "And then",
+   "zone": "bog"
+  },
+  {
+   "a": "`Ctrl-v` starts Visual *block* mode. Move to stretch the block across columns and lines, then a key such as `r`, `d` or `c` works on all of it.",
+   "cat": "vim",
+   "id": "bog.block",
+   "q": "In Vim, how do you select a rectangle of text?",
+   "t": "Ctrl-v",
+   "zone": "bog"
+  },
+  {
+   "a": "It puts the variable `NAME` into the environment, so every program started from that shell can read it. `$HOME` is one that is always there.",
+   "cat": "terminal",
+   "id": "bog.env",
+   "q": "In a shell, what does `export NAME` do?",
+   "t": "Environment variables",
+   "zone": "bog"
+  },
+  {
+   "a": "`7 / 2` is 3.5. `7 // 2` is 3: `//` divides and throws the remainder away.",
+   "cat": "python",
+   "id": "bog.floordiv",
+   "q": "In Python, what is the difference between `7 / 2` and `7 // 2`?",
+   "t": "Whole division",
+   "zone": "bog"
+  },
+  {
+   "a": "The address of a computer on a network: four numbers from 0 to 255 with dots between them, such as 192.168.1.20.",
+   "cat": "net",
+   "id": "harbor.ip",
+   "q": "What is an IP address?",
+   "t": "IP address",
+   "zone": "harbor"
+  },
+  {
+   "a": "The very computer you are using. What is sent there never leaves the machine.",
+   "cat": "net",
+   "id": "harbor.localhost",
+   "q": "Which computer do `localhost` and `127.0.0.1` name?",
+   "t": "localhost",
+   "zone": "harbor"
+  },
+  {
+   "a": "It is the phone book of the internet: it turns a name such as wikipedia.org into the IP address of a computer.",
+   "cat": "net",
+   "id": "harbor.dns",
+   "q": "What does DNS do?",
+   "t": "DNS",
+   "zone": "harbor"
+  },
+  {
+   "a": "A numbered door on a computer, so that many programs can listen at one address. Web pages use 80, secure web pages 443, ssh 22.",
+   "cat": "net",
+   "id": "harbor.port",
+   "q": "What is a port?",
+   "t": "Ports",
+   "zone": "harbor"
+  },
+  {
+   "a": "65535. A port number is kept in two bytes, and 16 bits count from 0 to 65535.",
+   "cat": "net",
+   "id": "harbor.portrange",
+   "q": "What is the highest port number, and why?",
+   "t": "How many ports",
+   "zone": "harbor"
+  },
+  {
+   "a": "The list `[\"a\", \"b\", \"c\"]`: the text cut at every dot. With empty brackets, `split()` cuts at the spaces.",
+   "cat": "python",
+   "id": "harbor.split",
+   "q": "In Python, what does `\"a.b.c\".split(\".\")` give?",
+   "t": "split at a sign",
+   "zone": "harbor"
+  },
+  {
+   "a": "A server is a program that waits at a port and hands out what it is asked for. A client is whoever asks: a browser, or `curl`.",
+   "cat": "net",
+   "id": "harbor.server",
+   "q": "What is a server, and what is a client?",
+   "t": "Client and server",
+   "zone": "harbor"
+  },
+  {
+   "a": "It asks the server at that address for a page and prints what comes back: `curl localhost:8123/tide.txt`.",
+   "cat": "terminal",
+   "id": "harbor.curl",
+   "q": "In a terminal, what does `curl` with an address do?",
+   "t": "curl",
+   "zone": "harbor"
+  },
+  {
+   "a": "How to ask (`http://`), which computer (`localhost`), which port (`:8123`) and what for (`/tide.txt`). Together they make a URL.",
+   "cat": "net",
+   "id": "harbor.url",
+   "q": "What are the parts of `http://localhost:8123/tide.txt`?",
+   "t": "A URL",
+   "zone": "harbor"
+  },
+  {
+   "a": "Select a column with `Ctrl-v` and `j`, press capital `I`, type the text, then `Esc`: it lands on every line of the block.",
+   "cat": "vim",
+   "id": "harbor.blockinsert",
+   "q": "In Vim, how do you type the same text in front of several lines at once?",
+   "t": "Block insert",
+   "zone": "harbor"
+  },
+  {
+   "a": "`:e name` edits that file. What you cut or copied comes along, so `p` can paste it there.",
+   "cat": "vim",
+   "id": "harbor.e",
+   "q": "In Vim, how do you open another file without leaving?",
+   "t": ":e",
+   "zone": "harbor"
+  },
+  {
+   "a": "The secure shell: a way to open a terminal on a far-away computer. You type here, and the commands run there.",
+   "cat": "net",
+   "id": "harbor.ssh",
+   "q": "What is `ssh`?",
+   "t": "ssh",
+   "zone": "harbor"
+  },
+  {
+   "a": "The public key: it works like a padlock, and anyone may have one. The private key opens what it locks, and never leaves your computer.",
+   "cat": "net",
+   "id": "harbor.keys",
+   "q": "`ssh` uses a pair of keys. Which one may you share?",
+   "t": "Public and private keys",
+   "zone": "harbor"
+  },
+  {
+   "a": "`:help` and the thing, such as `:help dd`. `:q` closes the manual again.",
+   "cat": "vim",
+   "id": "harbor.help",
+   "q": "In Vim, how do you look something up in the built-in manual?",
+   "t": ":help",
+   "zone": "harbor"
+  },
+  {
+   "a": "The language of the web: a client asks, for example `GET /tide.txt`, and the server answers with a status code and the page.",
+   "cat": "net",
+   "id": "harbor.http",
+   "q": "What is HTTP?",
+   "t": "HTTP",
+   "zone": "harbor"
+  },
+  {
+   "a": "DNS turns the name into an address. Your computer knocks at a port there (443 or 80), asks for the page with `GET`, and the answer comes back.",
+   "cat": "net",
+   "id": "harbor.visit",
+   "q": "What happens when you visit a web page?",
+   "t": "Visiting a web page",
+   "zone": "harbor"
+  },
+  {
+   "a": "2 means \"here you are\", 3 \"it has moved\", 4 \"you made a mistake\" and 5 \"the server made a mistake\".",
+   "cat": "net",
+   "id": "harbor.status",
+   "q": "What does the first digit of an HTTP status code tell you?",
+   "t": "Status codes",
+   "zone": "harbor"
+  },
+  {
+   "a": "Not found: the server is there and listening, but it has nothing by the name you asked for.",
+   "cat": "net",
+   "id": "harbor.404",
+   "q": "What does the status code `404` mean?",
+   "t": "404",
+   "zone": "harbor"
+  },
+  {
+   "a": "`/etc/hosts`. Its first entry is nearly always `127.0.0.1 localhost`.",
+   "cat": "net",
+   "id": "harbor.hosts",
+   "q": "Which file is a computer's own small name book?",
+   "t": "/etc/hosts",
+   "zone": "harbor"
+  },
+  {
+   "a": "A copy of a repository kept somewhere else, usually on another computer. Your own copy knows it by a short name and an address.",
+   "cat": "git",
+   "id": "yard.remote",
+   "q": "In git, what is a remote?",
+   "t": "A remote",
+   "zone": "yard"
+  },
+  {
+   "a": "The usual name of a repository's first remote: the place its commits are pushed to and pulled from. It is only a name, given by tradition.",
+   "cat": "git",
+   "id": "yard.origin",
+   "q": "What is `origin` in git?",
+   "t": "origin",
+   "zone": "yard"
+  },
+  {
+   "a": "It sends your new commits to the remote. Only commits travel: changes you have not committed stay behind.",
+   "cat": "git",
+   "id": "yard.push",
+   "q": "What does `git push` do?",
+   "t": "git push",
+   "zone": "yard"
+  },
+  {
+   "a": "`git remote add origin <address>`. The address can be a folder, or a URL on a server.",
+   "cat": "git",
+   "id": "yard.addremote",
+   "q": "How do you tell a repository about a remote called `origin`?",
+   "t": "git remote add",
+   "zone": "yard"
+  },
+  {
+   "a": "It remembers `origin` as the usual place for this branch. After that, a bare `git push` or `git pull` knows where to go.",
+   "cat": "git",
+   "id": "yard.upstream",
+   "q": "What does the `-u` do in `git push -u origin main`?",
+   "t": "git push -u",
+   "zone": "yard"
+  },
+  {
+   "a": "`git remote -v`. It shows each remote's name and the address used to fetch and to push.",
+   "cat": "git",
+   "id": "yard.remotev",
+   "q": "Which command lists a repository's remotes with their addresses?",
+   "t": "git remote -v",
+   "zone": "yard"
+  },
+  {
+   "a": "It makes a new folder with a full copy of the repository at that address: every file and the whole history. It also sets `origin` to where the copy came from.",
+   "cat": "git",
+   "id": "yard.clone",
+   "q": "What does `git clone <address>` do?",
+   "t": "git clone",
+   "zone": "yard"
+  },
+  {
+   "a": "An add-on is a program: it can do anything on your computer that you could. Install from people you trust, or read the code first.",
+   "cat": "cs",
+   "id": "yard.trust",
+   "q": "Why think twice before installing a stranger's add-on?",
+   "t": "Installing is trusting",
+   "zone": "yard"
+  },
+  {
+   "a": "The code of the program is published for anyone to read, copy and improve. Git, Neovim and Linux are all open source.",
+   "cat": "cs",
+   "id": "yard.opensource",
+   "q": "What does it mean for a program to be open source?",
+   "t": "Open source",
+   "zone": "yard"
+  },
+  {
+   "a": "It fetches the new commits from the remote and brings your copy up to date with them. A clone never updates by itself.",
+   "cat": "git",
+   "id": "yard.pull",
+   "q": "What does `git pull` do?",
+   "t": "git pull",
+   "zone": "yard"
+  },
+  {
+   "a": "You have made two commits that the remote does not have yet. `git push` sends them.",
+   "cat": "git",
+   "id": "yard.ahead",
+   "q": "`git status` says \"Your branch is ahead of 'origin/main' by 2 commits\". What does that mean?",
+   "t": "Ahead of origin",
+   "zone": "yard"
+  },
+  {
+   "a": "`rm -r folder`. Add `f`, as in `rm -rf`, and it never stops to ask. There is no bin to fish things out of: read the line twice before you press Enter.",
+   "cat": "terminal",
+   "id": "yard.rmrf",
+   "q": "How do you delete a folder and everything in it, in a shell?",
+   "t": "rm -r",
+   "zone": "yard"
+  },
+  {
+   "a": "At that line, and the one just above it: the mistake is often a little before the place where the computer noticed.",
+   "cat": "cs",
+   "id": "yard.errors",
+   "q": "An error message usually names a file and a line. Where do you look first?",
+   "t": "Reading an error message",
+   "zone": "yard"
+  },
+  {
+   "a": "Any editor can open them, a person can read them, and git can show exactly which lines changed. Code, settings, and Vimsy's own islands are all plain text.",
+   "cat": "cs",
+   "id": "yard.text",
+   "q": "Why do programmers keep nearly everything in plain text files?",
+   "t": "Plain text",
+   "zone": "yard"
+  },
+  {
+   "a": "A website that keeps git repositories on its servers: a remote that anyone on the internet can reach, if you let them. Most open code in the world is shared there.",
+   "cat": "git",
+   "id": "yard.github",
+   "q": "What is GitHub?",
+   "t": "GitHub",
+   "zone": "yard"
+  },
+  {
+   "a": "A recipe exact enough for a machine to follow: clear steps that turn an input into an answer. To find one, solve a small example by hand and write down what you did.",
+   "cat": "cs",
+   "id": "peaks.algorithm",
+   "q": "What is an algorithm?",
+   "t": "Algorithm",
+   "zone": "peaks"
+  },
+  {
+   "a": "Hold up the first one as the champion. Look at each number in turn: a bigger one takes the crown. Start from `nums[0]`, not from 0, or a list of negatives fools you.",
+   "cat": "cs",
+   "id": "peaks.best",
+   "q": "How do you find the largest number in a list, step by step?",
+   "t": "Best so far",
+   "zone": "peaks"
+  },
+  {
+   "a": "`sum(nums)`, `max(nums)` and `min(nums)`. For `[4, 9, 2]` they give 15, 9 and 2.",
+   "cat": "python",
+   "id": "peaks.sum",
+   "q": "Which three built-in functions add up a list, and find its largest and its smallest item?",
+   "t": "sum, max, min",
+   "zone": "peaks"
+  },
+  {
+   "a": "Running it by hand: you go line by line and keep track of what each variable holds. Slow, and the surest way to find out what code really does.",
+   "cat": "cs",
+   "id": "peaks.trace",
+   "q": "What is tracing a program?",
+   "t": "Tracing",
+   "zone": "peaks"
+  },
+  {
+   "a": "An unusual input at the edge of what a program expects: an empty list, a single item, all negative numbers. Bugs love to hide there, so good tests go looking.",
+   "cat": "cs",
+   "id": "peaks.edge",
+   "q": "What is an edge case?",
+   "t": "Edge cases",
+   "zone": "peaks"
+  },
+  {
+   "a": "It runs the loop once for each letter: `c` is \"y\", then \"a\", then \"k\". A string works like a list of its letters.",
+   "cat": "python",
+   "id": "peaks.forstr",
+   "q": "What does `for c in \"yak\":` do?",
+   "t": "Looping over a string",
+   "zone": "peaks"
+  },
+  {
+   "a": "`True`: `in` asks whether the left string can be found inside the right one. It works for longer pieces too: `\"oa\" in \"goat\"` is `True`.",
+   "cat": "python",
+   "id": "peaks.instr",
+   "q": "What does `\"a\" in \"aeiou\"` give?",
+   "t": "in, on strings",
+   "zone": "peaks"
+  },
+  {
+   "a": "The first puts each letter on the *front*, so the word comes out backwards. The second adds to the end and keeps the order.",
+   "cat": "python",
+   "id": "peaks.front",
+   "q": "In a loop over a word, what does `result = c + result` build? And `result = result + c`?",
+   "t": "Building a string",
+   "zone": "peaks"
+  },
+  {
+   "a": "A word or sentence that reads the same in both directions, like *kayak* or *taco cat*. Capitals and spaces do not count, so code tidies those away before it compares.",
+   "cat": "cs",
+   "id": "peaks.palindrome",
+   "q": "What is a palindrome?",
+   "t": "Palindrome",
+   "zone": "peaks"
+  },
+  {
+   "a": "Nothing: `return` leaves the function at once. So a row of `if ...: return ...` needs no `elif`, as long as the strictest test comes first.",
+   "cat": "python",
+   "id": "peaks.early",
+   "q": "What happens to the rest of a function once `return` runs?",
+   "t": "Early return",
+   "zone": "peaks"
+  },
+  {
+   "a": "It swaps two letters: `x` cuts the one under the cursor, and `p` puts it back after the next one. With the cursor on the `g`, `oxgyen` becomes `oxygen`.",
+   "cat": "vim",
+   "id": "peaks.xp",
+   "q": "In Vim, what does `xp` do?",
+   "t": "xp",
+   "zone": "peaks"
+  },
+  {
+   "a": "1, 1, 2, 3, 5, 8, 13... Each one is the sum of the two before it. They turn up in sunflowers, pine cones and a great many programming puzzles.",
+   "cat": "cs",
+   "id": "peaks.fib",
+   "q": "How do the Fibonacci numbers go?",
+   "t": "Fibonacci numbers",
+   "zone": "peaks"
+  },
+  {
+   "a": "It swaps the two. Python works out everything on the right first, then hands the values to the names on the left. So `a, b = b, a + b` moves two numbers along in one line.",
+   "cat": "python",
+   "id": "peaks.swap",
+   "q": "What does `a, b = b, a` do in Python?",
+   "t": "Two at once",
+   "zone": "peaks"
+  },
+  {
+   "a": "`True`. `not in` is the opposite of `in`: true when the thing is *missing*. Handy for \"add it only if it is new\".",
+   "cat": "python",
+   "id": "peaks.notin",
+   "q": "What does `5 not in [3, 4]` give?",
+   "t": "not in",
+   "zone": "peaks"
+  },
+  {
+   "a": "`{3, 5}`: a *set* keeps one of each thing and does not remember any order. Asking `x in a_set` is very fast, however big the set is.",
+   "cat": "python",
+   "id": "peaks.set",
+   "q": "What does `set([3, 5, 3])` give?",
+   "t": "A set",
+   "zone": "peaks"
+  },
+  {
+   "a": "So that it begins at the same place on every line and finishes on the next one. Then `5@a` can run it down five lines without you.",
+   "cat": "vim",
+   "id": "peaks.tape",
+   "q": "Why start a macro with `0` and end it with `j`?",
+   "t": "A macro that travels",
+   "zone": "peaks"
+  },
+  {
+   "a": "With a loop inside a loop: the outer one picks `i`, the inner one runs `j` over every place after it. Simple and sure, but slow on long lists: every item meets every other.",
+   "cat": "python",
+   "id": "peaks.nested",
+   "q": "How do you try every pair of items in a list?",
+   "t": "A loop in a loop",
+   "zone": "peaks"
+  },
+  {
+   "a": "A website with thousands of small programming puzzles, graded easy, medium and hard. Companies set puzzles like these in job interviews. Its number one is *Two Sum*.",
+   "cat": "cs",
+   "id": "peaks.leetcode",
+   "q": "What is LeetCode?",
+   "t": "LeetCode",
+   "zone": "peaks"
+  },
+  {
+   "a": "`[\"a\", \"g\", \"o\", \"t\"]`: a new list with everything in order. It works on lists as well, and leaves the original untouched.",
+   "cat": "python",
+   "id": "peaks.sorted",
+   "q": "What does `sorted(\"goat\")` give?",
+   "t": "sorted()",
+   "zone": "peaks"
+  },
+  {
+   "a": "With a dict as a tally: for each item, add 1 to its count if it is in the dict already, and set its count to 1 if it is new.",
+   "cat": "python",
+   "id": "peaks.tally",
+   "q": "How do you count how often each thing turns up in a list?",
+   "t": "A tally",
+   "zone": "peaks"
+  },
+  {
+   "a": "`.append(x)` puts `x` on top, and `.pop()` takes the top item off and hands it to you. Last in, first out.",
+   "cat": "python",
+   "id": "peaks.pop",
+   "q": "Which two list methods turn a Python list into a stack?",
+   "t": "A list as a stack",
+   "zone": "peaks"
+  },
+  {
+   "a": "About 20. Each guess halves what is left, and a million can only be halved 20 times. Doubling the pile costs just one more guess.",
+   "cat": "cs",
+   "id": "peaks.halving",
+   "q": "A number between 1 and a million, and every guess is answered \"higher\" or \"lower\". How many guesses do you need?",
+   "t": "Halving",
+   "zone": "peaks"
+  },
+  {
+   "a": "Look in the middle, throw away the half that cannot hold the answer, repeat. It needs the list to be *sorted*: only then does \"too small\" tell you which half to drop.",
+   "cat": "cs",
+   "id": "peaks.bsearch",
+   "q": "What is binary search, and what does it need?",
+   "t": "Binary search",
+   "zone": "peaks"
+  },
+  {
+   "a": "A finger on the front of each. Take the smaller of the two, move that finger on, repeat. When one list runs out, the rest of the other follows. It is the heart of *merge sort*.",
+   "cat": "cs",
+   "id": "peaks.merge",
+   "q": "How do you merge two sorted lists into one sorted list?",
+   "t": "Merging",
+   "zone": "peaks"
+  },
+  {
+   "a": "Small things get finished. A tiny app that works can grow; a huge plan mostly stays a plan.",
+   "cat": "cs",
+   "id": "workshop.small",
+   "q": "Why should a first app of your own be tiny?",
+   "t": "Start small",
+   "zone": "workshop"
+  },
+  {
+   "a": "Ask it to guide, not to write: hints, questions and explanations, while you type every line yourself.",
+   "cat": "cs",
+   "id": "workshop.mentor",
+   "q": "How do you use an AI helper so that you still learn to program?",
+   "t": "AI as a mentor",
+   "zone": "workshop"
+  },
+  {
+   "a": "What you ran, what you expected, and what happened instead, with the error message word for word.",
+   "cat": "cs",
+   "id": "workshop.report",
+   "q": "Which three things make a good question about a bug?",
+   "t": "Asking about a bug",
+   "zone": "workshop"
+  },
+  {
+   "a": "One hint, not the answer. The thinking stays yours, and you can always ask for another.",
+   "cat": "cs",
+   "id": "workshop.onehint",
+   "q": "When you are stuck on your own code, what is the most useful thing to ask a mentor for?",
+   "t": "One hint",
+   "zone": "workshop"
+  },
+  {
+   "a": "Explaining your code out loud, line by line, to a rubber duck (or anyone patient). Saying it often shows you the bug.",
+   "cat": "cs",
+   "id": "workshop.duck",
+   "q": "What is rubber duck debugging?",
+   "t": "Rubber duck debugging",
+   "zone": "workshop"
+  },
+  {
+   "a": "It leaves the loop it is in, at once.",
+   "cat": "python",
+   "id": "workshop.break",
+   "q": "In Python, what does `break` do?",
+   "t": "break",
+   "zone": "workshop"
+  },
+  {
+   "a": "`while True:`, read with `input()`, and `break` when the answer is `done`.",
+   "cat": "python",
+   "id": "workshop.forever",
+   "q": "How do you write a Python loop that keeps asking until the user types `done`?",
+   "t": "while True",
+   "zone": "workshop"
+  },
+  {
+   "a": "Put it under `try:` and add `except ValueError:` with what to do instead.",
+   "cat": "python",
+   "id": "workshop.except",
+   "q": "In Python, how do you keep `int(\"ten\")` from crashing the program?",
+   "t": "try and except",
+   "zone": "workshop"
+  },
+  {
+   "a": "`ValueError`: it was given a string, as it should be, but not one that can become a number.",
+   "cat": "python",
+   "id": "workshop.valueerror",
+   "q": "Which Python error does `int(\"ten\")` raise?",
+   "t": "ValueError",
+   "zone": "workshop"
+  },
+  {
+   "a": "`git config user.name`, with no value after it, prints the name it has. `git config --list` shows every setting.",
+   "cat": "git",
+   "id": "workshop.identity",
+   "q": "How do you ask git which name it signs your commits with?",
+   "t": "Asking git",
+   "zone": "workshop"
+  },
+  {
+   "a": "A repository on GitHub's servers. An address that starts with `https://` is fetched over the internet; a path like `../boathouse/x.git` comes from the same computer.",
+   "cat": "git",
+   "id": "workshop.clone",
+   "q": "What does the address in `git clone https://github.com/LazyVim/starter` point to?",
+   "t": "Cloning from the internet",
+   "zone": "workshop"
+  },
+  {
+   "a": "With the same name and a slash: `</p>`.",
+   "cat": "net",
+   "id": "workshop.tag",
+   "q": "In HTML, how is a tag such as `<p>` closed?",
+   "t": "Closing a tag",
+   "zone": "workshop"
+  },
+  {
+   "a": "`<h1>` for the main heading and `<p>` for a paragraph.",
+   "cat": "net",
+   "id": "workshop.h1",
+   "q": "Which HTML tags mark a main heading and a paragraph?",
+   "t": "h1 and p",
+   "zone": "workshop"
+  },
+  {
+   "a": "`index.html`",
+   "cat": "net",
+   "id": "workshop.index",
+   "q": "Which file does a web server hand out when you ask for a folder and name no file?",
+   "t": "index.html",
+   "zone": "workshop"
+  },
+  {
+   "a": "`python3 -m http.server 8000 --bind 127.0.0.1`",
+   "cat": "net",
+   "id": "workshop.httpserver",
+   "q": "How do you serve the current folder as a website with Python, for this computer only?",
+   "t": "A server in one line",
+   "zone": "workshop"
+  },
+  {
+   "a": "It always means *this computer*. A server bound to it cannot be reached from outside.",
+   "cat": "net",
+   "id": "workshop.localhost",
+   "q": "What is special about the address `127.0.0.1`?",
+   "t": "127.0.0.1",
+   "zone": "workshop"
+  },
+  {
+   "a": "In plain text files in a config folder, usually under `~/.config`. Neovim uses `~/.config/nvim`.",
+   "cat": "terminal",
+   "id": "workshop.config",
+   "q": "Where do most terminal programs keep their settings?",
+   "t": "Config folders",
+   "zone": "workshop"
+  },
+  {
+   "a": "A font with thousands of extra icons for terminal programs. Without one the icons show as little boxes, and everything still works.",
+   "cat": "terminal",
+   "id": "workshop.nerdfont",
+   "q": "What is a Nerd Font, and what happens without one?",
+   "t": "Nerd Fonts",
+   "zone": "workshop"
+  },
+  {
+   "a": "An add-on, usually written by someone else, that gives a program a new ability, such as a file tree in Neovim.",
+   "cat": "vim",
+   "id": "workshop.plugin",
+   "q": "What is a plugin?",
+   "t": "Plugins",
+   "zone": "workshop"
+  },
+  {
+   "a": "A ready-made configuration for Neovim: plugins and settings that turn it into a full code editor. The keys stay the same.",
+   "cat": "vim",
+   "id": "workshop.lazyvim",
+   "q": "What is LazyVim?",
+   "t": "LazyVim",
+   "zone": "workshop"
+  },
+  {
+   "a": "`:qa` quits them all at once.",
+   "cat": "vim",
+   "id": "workshop.qa",
+   "q": "In Vim, how do you quit when several windows are open?",
+   "t": ":qa",
+   "zone": "workshop"
+  },
+  {
+   "a": "`ssh-keygen -t ed25519`. It asks where to keep the pair and for a passphrase, and Enter accepts the usual answers. ed25519 is the kind of key: small, modern and strong.",
+   "cat": "net",
+   "id": "lighthouse.keygen",
+   "q": "Which command makes an ssh key pair?",
+   "t": "ssh-keygen",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "In the hidden folder `~/.ssh`. `id_ed25519` is the private key. `id_ed25519.pub` is the public key: the only one of the two you ever hand out.",
+   "cat": "net",
+   "id": "lighthouse.keyfiles",
+   "q": "Where does an ssh key pair live, and what are the two files called?",
+   "t": "The two key files",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "Make a new key pair on it and give the servers its public key. A private key is never copied or sent anywhere: each computer has one of its own.",
+   "cat": "net",
+   "id": "lighthouse.newpair",
+   "q": "You get a second computer. How should it get into the servers you use?",
+   "t": "One pair per computer",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "A password is sent to the server every time, and can be guessed or coaxed out of you. A private key never leaves your computer: it only proves to the server that you hold it.",
+   "cat": "net",
+   "id": "lighthouse.whykeys",
+   "q": "Why is an ssh key safer than a password?",
+   "t": "Keys beat passwords",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "The account keeps a list of public keys, one to a line, in the file `~/.ssh/authorized_keys`. Sites such as GitHub have a settings page where you paste yours.",
+   "cat": "net",
+   "id": "lighthouse.authorized",
+   "q": "How does a server know which keys may log in to an account?",
+   "t": "authorized_keys",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "`ssh name@address` logs you in: every line you type after that runs over there. `exit` ends the visit and you are home again.",
+   "cat": "net",
+   "id": "lighthouse.login",
+   "q": "Which command logs you in to another computer, and which one brings you back?",
+   "t": "ssh and exit",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "Whether this really is the computer you meant. Compare it with the fingerprint the server's owner gave you, and say `yes` only if they match. ssh then remembers it in `~/.ssh/known_hosts`, and warns you if it ever changes.",
+   "cat": "net",
+   "id": "lighthouse.fingerprint",
+   "q": "The first time you connect to a server, ssh shows a fingerprint and asks yes or no. What is it asking?",
+   "t": "The fingerprint",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "Short names for servers. Under a line like `Host lighthouse` it keeps the address, your user name there and which key to use, so that `ssh lighthouse` is enough.",
+   "cat": "net",
+   "id": "lighthouse.config",
+   "q": "What is the file `~/.ssh/config` for?",
+   "t": "~/.ssh/config",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "The ones you know: `ls`, `cd`, `cat`, `grep`, pipes, even Vim. A server is just another computer with a shell. Most have no screen or keyboard of their own.",
+   "cat": "terminal",
+   "id": "lighthouse.sameshell",
+   "q": "You are logged in to a Linux server over ssh. Which commands work there?",
+   "t": "A shell is a shell",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "The one called `README`. By tradition it says what everything in the folder is, and where to begin.",
+   "cat": "terminal",
+   "id": "lighthouse.readme",
+   "q": "You land in an unfamiliar folder full of files. Which one do you read first?",
+   "t": "README",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "Read the prompt. It shows `user@computer` before every command. Check it before you type anything drastic.",
+   "cat": "terminal",
+   "id": "lighthouse.prompt",
+   "q": "With ssh open you can be typing on two computers. How do you tell which one a terminal is talking to?",
+   "t": "Which computer?",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "*Secure*: everything that travels between the two computers is encrypted, scrambled so that nobody on the way can read it.",
+   "cat": "net",
+   "id": "lighthouse.encrypted",
+   "q": "What does the first s in `ssh` promise?",
+   "t": "The s in ssh",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "Put it after the name: `ssh lighthouse ls` runs `ls` over there, prints the result here and comes straight home.",
+   "cat": "terminal",
+   "id": "lighthouse.oneshot",
+   "q": "How do you run a single command on a server without staying logged in?",
+   "t": "One command over ssh",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "Yours. ssh hands back what `cat` printed over there, and the pipe feeds it to `wc` on your own computer.",
+   "cat": "terminal",
+   "id": "lighthouse.acrosspipe",
+   "q": "In `ssh lighthouse cat ships.txt | wc -l`, which computer runs `wc`?",
+   "t": "A pipe across the sea",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "`scp page.html server:folder/`. It works like `cp`, and a name before a colon says which computer. `scp server:notes.txt .` copies the other way.",
+   "cat": "net",
+   "id": "lighthouse.scp",
+   "q": "How do you copy a file to another computer over ssh?",
+   "t": "scp",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "A text file such as `index.html`, copied into the folder that a web server hands out, on a computer that is always on. Anyone who knows the address can then read it.",
+   "cat": "net",
+   "id": "lighthouse.publish",
+   "q": "What does it take to put a web page on the internet?",
+   "t": "A page on the internet",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "The ones that open a block: `for`, `while`, `if`, `else` and `def`. The indented lines below belong to them. Leave the `:` off and Python stops with a `SyntaxError`.",
+   "cat": "python",
+   "id": "lighthouse.colons",
+   "q": "In Python, which lines must end in a colon?",
+   "t": "Lines that end in :",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "Log in with ssh and open it in Vim right there. Vim runs inside the terminal, so it works over ssh, where no mouse or window can follow.",
+   "cat": "vim",
+   "id": "lighthouse.remotevim",
+   "q": "How do you edit a file that lives on a server?",
+   "t": "Vim over ssh",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "One: it stops at the first. Mend it, run again, read the next. Fixing one error at a time is how everybody does it.",
+   "cat": "python",
+   "id": "lighthouse.onebyone",
+   "q": "A program has several mistakes. How many does Python tell you about when you run it?",
+   "t": "One error at a time",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "`scp -r myapp server:`. The `-r` is for *recursive*: the folder and everything inside it.",
+   "cat": "net",
+   "id": "lighthouse.scpr",
+   "q": "How do you copy a whole folder to a server?",
+   "t": "scp -r",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "To copy it to a server and run it there, so that it keeps working when your own computer is asleep.",
+   "cat": "cs",
+   "id": "lighthouse.deployed",
+   "q": "What does it mean to *deploy* a program?",
+   "t": "Deploy",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "Tatu Ylönen, in Finland in 1995, after somebody was caught reading passwords off his university's network. He gave it away, and its descendants are on nearly every server in the world.",
+   "cat": "net",
+   "id": "lighthouse.tatu",
+   "q": "Who wrote ssh, and why?",
+   "t": "Who wrote ssh?",
+   "zone": "lighthouse"
+  },
+  {
+   "a": "A small exercise solved for the practice of it, often more than once. The word comes from martial arts: a set of moves repeated until they need no thought.",
+   "cat": "cs",
+   "id": "kata.kata",
+   "q": "What is a *kata* in programming?",
+   "t": "Kata",
+   "zone": "kata"
+  },
+  {
+   "a": "Add up 0 to `n`, take away the sum of the list. What is left is the missing number: `sum(range(n + 1)) - sum(nums)`.",
+   "cat": "cs",
+   "id": "kata.whole",
+   "q": "One number from 0 to `n` is missing from a list. How do you find it without searching?",
+   "t": "Whole minus part",
+   "zone": "kata"
+  },
+  {
+   "a": "Keep two counts. `run` grows while the run lasts and goes back to 0 when it breaks. `best` remembers the biggest `run` seen.",
+   "cat": "cs",
+   "id": "kata.reset",
+   "q": "How do you find the longest run of the same thing in a list?",
+   "t": "A count that starts again",
+   "zone": "kata"
+  },
+  {
+   "a": "One that walks the list a single time and remembers only what it needs as it goes, such as the lowest price so far. No loop inside a loop, so it stays fast on long lists.",
+   "cat": "cs",
+   "id": "kata.onepass",
+   "q": "What is a *one pass* solution?",
+   "t": "One pass",
+   "zone": "kata"
+  },
+  {
+   "a": "The last item of the list. Minus numbers count from the end: `[-1]` is the last, `[-2]` the one before it.",
+   "cat": "python",
+   "id": "kata.minus",
+   "q": "What is `words[-1]`?",
+   "t": "Counting from the end",
+   "zone": "kata"
+  },
+  {
+   "a": "Its keys, one at a time. `tally[k]` then gives the value that goes with each.",
+   "cat": "python",
+   "id": "kata.items",
+   "q": "What does `for k in tally:` walk through, when `tally` is a dict?",
+   "t": "Walking a dict",
+   "zone": "kata"
+  },
+  {
+   "a": "`[0, 0, 0]`: the list, repeated three times. It works on strings as well: `\"ab\" * 2` is `\"abab\"`.",
+   "cat": "python",
+   "id": "kata.times",
+   "q": "What is `[0] * 3`?",
+   "t": "A list times a number",
+   "zone": "kata"
+  },
+  {
+   "a": "Each 9 turns to 0 and the one is *carried* to the digit on its left, until a digit that is not 9 takes it: 200. Computers add in just this way, in binary.",
+   "cat": "cs",
+   "id": "kata.carry",
+   "q": "Adding one to 199 by hand: what happens to the nines?",
+   "t": "Carrying",
+   "zone": "kata"
+  },
+  {
+   "a": "`True`. `.startswith()` asks whether a string begins with another, and `.endswith()` asks about its end.",
+   "cat": "python",
+   "id": "kata.startswith",
+   "q": "What does `\"teapot\".startswith(\"tea\")` give?",
+   "t": "startswith",
+   "zone": "kata"
+  },
+  {
+   "a": "It walks the string from the back: `\"c\"`, then `\"b\"`, then `\"a\"`. It works on lists as well.",
+   "cat": "python",
+   "id": "kata.reversed",
+   "q": "What does `for ch in reversed(\"abc\"):` do?",
+   "t": "reversed()",
+   "zone": "kata"
+  },
+  {
+   "a": "A champion and its votes. The same item again adds a vote, a different one takes a vote away, and at no votes the next item becomes champion. What fills more than half always survives.",
+   "cat": "cs",
+   "id": "kata.vote",
+   "q": "How can you find the item that fills more than half of a list, remembering only two things?",
+   "t": "The majority vote",
+   "zone": "kata"
+  }
+ ],
+ "pets": [
+  {
+   "art": [
+    "  /\\_/\\  ",
+    " ( o.o ) ",
+    "  > ^ <  ",
+    "  (\") (\")"
+   ],
+   "fact": "The Tab key jumps ahead, and in a terminal it finishes a word you started typing.",
+   "glyph": "ö",
+   "how": "Stuck at the end of the pier in Pebble Cove.",
+   "id": "tab",
+   "name": "Tab the cat"
+  },
+  {
+   "art": [
+    "    __   ",
+    "  >(o )__",
+    "   ( ._> ",
+    "    `--' "
+   ],
+   "fact": "A queue is a line: the first one in is the first one out.",
+   "glyph": "õ",
+   "how": "Waiting in line somewhere along Word River.",
+   "id": "queue",
+   "name": "Queue the duckling"
+  },
+  {
+   "art": [
+    " /\\   /\\ ",
+    "/  \\o/  \\",
+    "\\/\\(\")/\\/",
+    "    \"\"   "
+   ],
+   "fact": "`echo` is the command that says back whatever you give it.",
+   "glyph": "ê",
+   "how": "Sleeps in the deepest Echo Cave.",
+   "id": "echo",
+   "name": "Echo the bat"
+  },
+  {
+   "art": [
+    "   ____  ",
+    "  /_|__\\ ",
+    " o(_____)",
+    "   \"   \" "
+   ],
+   "fact": "A stack is a pile: the last thing put on is the first taken off.",
+   "glyph": "ô",
+   "how": "Lives on top of Stack Mountain.",
+   "id": "stack",
+   "name": "Stack the turtle"
+  },
+  {
+   "art": [
+    "  .---.  ",
+    " ( o.o ) ",
+    " /(   )\\ ",
+    "~~~~~~~~~"
+   ],
+   "fact": "A pipe `|` sends the output of one command into the next one.",
+   "glyph": "ø",
+   "how": "Swims in Loop Lagoon.",
+   "id": "pipe",
+   "name": "Pipe the otter"
+  },
+  {
+   "art": [
+    "    .--. ",
+    " oo ( @ )",
+    "  \\\\_\\_/_",
+    "  ~~~~~~~"
+   ],
+   "fact": "A loop runs the same lines again and again.",
+   "glyph": "ò",
+   "how": "Goes round and round in Loop Lagoon.",
+   "id": "loop",
+   "name": "Loop the snail"
+  },
+  {
+   "art": [
+    "  (\\_/)  ",
+    "  (o.o) @",
+    "  (> <)/ ",
+    "   \" \"   "
+   ],
+   "fact": "A cache keeps things close by so the next fetch is fast.",
+   "glyph": "ç",
+   "how": "Hides nuts in Function Forest.",
+   "id": "cache",
+   "name": "Cache the squirrel"
+  },
+  {
+   "art": [
+    "  ,,,,,  ",
+    " /////\\  ",
+    "(/////o> ",
+    " \"   \"   "
+   ],
+   "fact": "A byte is 8 bits: a number from 0 to 255.",
+   "glyph": "ë",
+   "how": "Counts to 255 in the Bit Bog.",
+   "id": "byte",
+   "name": "Byte the hedgehog"
+  },
+  {
+   "art": [
+    "     __  ",
+    " ___/o \\_",
+    "<___    _",
+    "    \\__/ "
+   ],
+   "fact": "`ping` asks another computer \"are you there?\" and times the answer.",
+   "glyph": "û",
+   "how": "Answers calls at Network Harbour.",
+   "id": "ping",
+   "name": "Ping the dolphin"
+  },
+  {
+   "art": [
+    "  .---.  ",
+    " (o o )) ",
+    "  (_)_/  ",
+    "  /| |\\  "
+   ],
+   "fact": "A branch is your own copy of the work, safe to try things in.",
+   "glyph": "å",
+   "how": "Swings through Git Grove.",
+   "id": "branch",
+   "name": "Branch the monkey"
+  },
+  {
+   "art": [
+    "   ___   ",
+    "  (o.o)  ",
+    " /( \" )\\ ",
+    "^^     ^^"
+   ],
+   "fact": "`root` is the user who may do anything, and `/` is the root of all folders.",
+   "glyph": "ã",
+   "how": "Digs under Terminal Town.",
+   "id": "root",
+   "name": "Root the mole"
+  },
+  {
+   "art": [
+    "  ,___,  ",
+    "  (O,O)  ",
+    "  /)_)\\  ",
+    "   \" \"   "
+   ],
+   "fact": "A daemon is a program that runs quietly in the background, like a web server.",
+   "glyph": "î",
+   "how": "Watches the Bit Bog by night.",
+   "id": "daemon",
+   "name": "Daemon the owl"
+  },
+  {
+   "art": [
+    "    /\\   ",
+    " <_(..)_>",
+    "   /  \\  ",
+    "  /_/\\_\\ "
+   ],
+   "fact": "`git clone` makes a full copy of a repository: every file and the whole history.",
+   "glyph": "ä",
+   "how": "Clinging to something in the Boatyard.",
+   "id": "clone",
+   "name": "Clone the starfish",
+   "zone": "yard"
+  },
+  {
+   "art": [
+    " ((  ))  ",
+    "  \\(oo)  ",
+    "  /|__|~ ",
+    "  d  b   "
+   ],
+   "fact": "Sorting puts things in order, and it is the classic first algorithm.",
+   "glyph": "é",
+   "how": "Climbs the Algorithm Peaks.",
+   "id": "sort",
+   "name": "Sort the mountain goat"
+  },
+  {
+   "art": [
+    "  .---.  ",
+    " ( o o ) ",
+    " |  o  | ",
+    " '^v^v^' "
+   ],
+   "fact": "Null means \"nothing here\". Python calls it None.",
+   "glyph": "ï",
+   "how": "Appears to those who own 100 gems.",
+   "id": "null",
+   "name": "Null the ghost"
+  },
+  {
+   "art": [
+    " _______ ",
+    "( -   - )",
+    " ( 'o' ) ",
+    "  |\\_/|  "
+   ],
+   "fact": "LazyVim is Neovim dressed up with everything ready. Lazy loads things only when needed.",
+   "glyph": "ü",
+   "how": "Comes home with you after the Workshop.",
+   "id": "lazy",
+   "name": "Lazy the sloth"
+  },
+  {
+   "art": [
+    "   .-.   ",
+    "  (o )=> ",
+    "  /(  )  ",
+    "   ^ ^   "
+   ],
+   "fact": "A port is a numbered door on a computer: web pages knock on 443, ssh on 22.",
+   "glyph": "ù",
+   "how": "Nests at the very top of the Lighthouse.",
+   "id": "port",
+   "name": "Port the puffin",
+   "zone": "lighthouse"
+  }
+ ],
+ "titles": [
+  "Hatchling",
+  "Pebble Hopper",
+  "Key Finder",
+  "Word Skipper",
+  "Line Dancer",
+  "Shell Whisperer",
+  "Loop Tamer",
+  "Bug Catcher",
+  "Pipe Dreamer",
+  "Function Smith",
+  "Packet Pilot",
+  "Branch Climber",
+  "Algo Ranger",
+  "App Maker",
+  "Vim Wizard"
+ ],
+ "version": "0.4.0",
+ "zones": [
+  {
+   "challenges": [
+    {
+     "id": "cove.q1",
+     "name": "Three Quick Questions",
+     "type": "quiz"
+    },
+    {
+     "id": "cove.dash",
+     "name": "Pebble Dash",
+     "type": "trial"
+    },
+    {
+     "id": "cove.count",
+     "name": "The Sandbar",
+     "type": "trial"
+    },
+    {
+     "id": "cove.pier",
+     "name": "Rescue Tab",
+     "type": "trial"
+    },
+    {
+     "id": "cove.q2",
+     "name": "Harbour Quiz",
+     "type": "quiz"
+    }
+   ],
+   "id": "cove",
+   "n": 1,
+   "name": "Pebble Cove"
+  },
+  {
+   "challenges": [
+    {
+     "id": "river.hop",
+     "name": "Stepping Stones",
+     "type": "trial"
+    },
+    {
+     "id": "river.zigzag",
+     "name": "The Word Stairs",
+     "type": "trial"
+    },
+    {
+     "id": "river.x",
+     "name": "The First Stone",
+     "type": "edit"
+    },
+    {
+     "id": "river.insert",
+     "name": "The Second Stone",
+     "type": "edit"
+    },
+    {
+     "id": "river.modes",
+     "name": "Two Modes",
+     "type": "quiz"
+    },
+    {
+     "id": "river.hello",
+     "name": "Hello, World!",
+     "type": "code"
+    },
+    {
+     "id": "river.note",
+     "name": "Notes to Self",
+     "type": "edit"
+    },
+    {
+     "id": "river.lines",
+     "name": "Ready, Steady",
+     "type": "code"
+    },
+    {
+     "id": "river.quotes",
+     "name": "Quotes or No Quotes",
+     "type": "quiz"
+    },
+    {
+     "id": "river.sums",
+     "name": "Duck Sums",
+     "type": "code"
+    },
+    {
+     "id": "river.line",
+     "name": "The Back of the Line",
+     "type": "trial"
+    },
+    {
+     "id": "river.boss",
+     "name": "The Ticket Machine",
+     "type": "code"
+    }
+   ],
+   "id": "river",
+   "n": 2,
+   "name": "Word River"
+  },
+  {
+   "challenges": [
+    {
+     "id": "caves.ends",
+     "name": "Three Tunnels",
+     "type": "trial"
+    },
+    {
+     "id": "caves.var",
+     "name": "A Name for a Shout",
+     "type": "code"
+    },
+    {
+     "id": "caves.q1",
+     "name": "What Is in a Name?",
+     "type": "quiz"
+    },
+    {
+     "id": "caves.ways",
+     "name": "Three Ways In",
+     "type": "edit"
+    },
+    {
+     "id": "caves.input",
+     "name": "Ask the Cave",
+     "type": "code"
+    },
+    {
+     "id": "caves.leap",
+     "name": "Glow-worm Leaps",
+     "type": "trial"
+    },
+    {
+     "id": "caves.typo",
+     "name": "A Bug for the Collection",
+     "type": "edit"
+    },
+    {
+     "id": "caves.str",
+     "name": "Six Letters",
+     "type": "code"
+    },
+    {
+     "id": "caves.q2",
+     "name": "The Bug Collector's Quiz",
+     "type": "quiz"
+    },
+    {
+     "id": "caves.fstring",
+     "name": "Fill in the Blanks",
+     "type": "code"
+    },
+    {
+     "id": "caves.crystal",
+     "name": "Mind the Crystals",
+     "type": "trial"
+    },
+    {
+     "id": "caves.boss",
+     "name": "Good Morning, Echo",
+     "type": "code"
+    }
+   ],
+   "id": "caves",
+   "n": 3,
+   "name": "Echo Caves"
+  },
+  {
+   "challenges": [
+    {
+     "id": "mountain.face",
+     "name": "The Rock Face",
+     "type": "trial"
+    },
+    {
+     "id": "mountain.yesno",
+     "name": "Yes or No",
+     "type": "code"
+    },
+    {
+     "id": "mountain.toll",
+     "name": "The Toll",
+     "type": "quiz"
+    },
+    {
+     "id": "mountain.open",
+     "name": "The Packing List",
+     "type": "edit"
+    },
+    {
+     "id": "mountain.if",
+     "name": "Only If",
+     "type": "code"
+    },
+    {
+     "id": "mountain.knock",
+     "name": "Loose Ledges",
+     "type": "edit"
+    },
+    {
+     "id": "mountain.slide",
+     "name": "Rockslide",
+     "type": "edit"
+    },
+    {
+     "id": "mountain.else",
+     "name": "Or Else",
+     "type": "code"
+    },
+    {
+     "id": "mountain.hop",
+     "name": "Paragraph Hop",
+     "type": "edit"
+    },
+    {
+     "id": "mountain.logic",
+     "name": "Bridge Rules",
+     "type": "quiz"
+    },
+    {
+     "id": "mountain.copy",
+     "name": "Sign Painter",
+     "type": "edit"
+    },
+    {
+     "id": "mountain.elif",
+     "name": "Three Ways",
+     "type": "code"
+    },
+    {
+     "id": "mountain.five",
+     "name": "Line Five",
+     "type": "edit"
+    },
+    {
+     "id": "mountain.left",
+     "name": "Leftovers",
+     "type": "quiz"
+    },
+    {
+     "id": "mountain.summit",
+     "name": "Rescue Stack",
+     "type": "code"
+    }
+   ],
+   "id": "mountain",
+   "n": 4,
+   "name": "Stack Mountain"
+  },
+  {
+   "challenges": [
+    {
+     "id": "town.first",
+     "name": "First Words",
+     "type": "shell"
+    },
+    {
+     "id": "town.dw",
+     "name": "The Ferry Board",
+     "type": "edit"
+    },
+    {
+     "id": "town.walk",
+     "name": "Moving About",
+     "type": "shell"
+    },
+    {
+     "id": "town.paths",
+     "name": "Which Way?",
+     "type": "quiz"
+    },
+    {
+     "id": "town.cw",
+     "name": "Soup of the Day",
+     "type": "edit"
+    },
+    {
+     "id": "town.make",
+     "name": "A Stall of Your Own",
+     "type": "shell"
+    },
+    {
+     "id": "town.till",
+     "name": "The Till",
+     "type": "code"
+    },
+    {
+     "id": "town.tidy",
+     "name": "Copy, Move, Remove",
+     "type": "shell"
+    },
+    {
+     "id": "town.cc",
+     "name": "The Notice Board",
+     "type": "edit"
+    },
+    {
+     "id": "town.man",
+     "name": "The Manual",
+     "type": "shell"
+    },
+    {
+     "id": "town.dot",
+     "name": "The Rules Board",
+     "type": "edit"
+    },
+    {
+     "id": "town.vim",
+     "name": "Vim in the Wild",
+     "type": "shell"
+    },
+    {
+     "id": "town.sign",
+     "name": "Sudo's Sign",
+     "type": "edit"
+    },
+    {
+     "id": "town.guard",
+     "name": "The Door Program",
+     "type": "code"
+    },
+    {
+     "id": "town.sudo",
+     "name": "The Law of the Hall",
+     "type": "quiz"
+    },
+    {
+     "id": "town.hunt",
+     "name": "Root's Tunnels",
+     "type": "shell"
+    }
+   ],
+   "id": "town",
+   "n": 5,
+   "name": "Terminal Town"
+  },
+  {
+   "challenges": [
+    {
+     "id": "grove.tape",
+     "name": "The Tape Recorder",
+     "type": "edit"
+    },
+    {
+     "id": "grove.first",
+     "name": "The First Nut",
+     "type": "shell"
+    },
+    {
+     "id": "grove.who",
+     "name": "Who Goes There?",
+     "type": "shell"
+    },
+    {
+     "id": "grove.q1",
+     "name": "Twig's Three Questions",
+     "type": "quiz"
+    },
+    {
+     "id": "grove.diff",
+     "name": "The Magpie's Scribble",
+     "type": "shell"
+    },
+    {
+     "id": "grove.undo",
+     "name": "What Next?",
+     "type": "code"
+    },
+    {
+     "id": "grove.swing",
+     "name": "Vine Swing",
+     "type": "trial"
+    },
+    {
+     "id": "grove.branch",
+     "name": "A Branch of Your Own",
+     "type": "shell"
+    },
+    {
+     "id": "grove.hoard",
+     "name": "Tidy the Hoard",
+     "type": "edit"
+    },
+    {
+     "id": "grove.changed",
+     "name": "A Diff of Your Own",
+     "type": "code"
+    },
+    {
+     "id": "grove.q2",
+     "name": "Linus Asks",
+     "type": "quiz"
+    },
+    {
+     "id": "grove.merge",
+     "name": "Bring Branch Home",
+     "type": "shell"
+    },
+    {
+     "id": "grove.journal",
+     "name": "A Journal of Your Own",
+     "type": "shell"
+    }
+   ],
+   "id": "grove",
+   "n": 6,
+   "name": "Git Grove"
+  },
+  {
+   "challenges": [
+    {
+     "id": "lagoon.leap",
+     "name": "Lily Leap",
+     "type": "trial"
+    },
+    {
+     "id": "lagoon.lanterns",
+     "name": "Lantern Night",
+     "type": "code"
+    },
+    {
+     "id": "lagoon.row",
+     "name": "Row Your Boat",
+     "type": "edit"
+    },
+    {
+     "id": "lagoon.guests",
+     "name": "The Guest List",
+     "type": "code"
+    },
+    {
+     "id": "lagoon.grep",
+     "name": "Supper for Grep",
+     "type": "shell"
+    },
+    {
+     "id": "lagoon.echo",
+     "name": "Echo Pond",
+     "type": "trial"
+    },
+    {
+     "id": "lagoon.total",
+     "name": "The Catch",
+     "type": "code"
+    },
+    {
+     "id": "lagoon.pipe",
+     "name": "The Blocked Channel",
+     "type": "shell"
+    },
+    {
+     "id": "lagoon.select",
+     "name": "The Welcome Party",
+     "type": "edit"
+    },
+    {
+     "id": "lagoon.while",
+     "name": "Round and Round",
+     "type": "code"
+    },
+    {
+     "id": "lagoon.race",
+     "name": "The Boat Race",
+     "type": "shell"
+    },
+    {
+     "id": "lagoon.boss",
+     "name": "Count the Flies",
+     "type": "code"
+    }
+   ],
+   "id": "lagoon",
+   "n": 7,
+   "name": "Loop Lagoon"
+  },
+  {
+   "challenges": [
+    {
+     "id": "forest.bramble",
+     "name": "Bramble Hop",
+     "type": "trial"
+    },
+    {
+     "id": "forest.spell",
+     "name": "A Spell with a Name",
+     "type": "code"
+    },
+    {
+     "id": "forest.mend",
+     "name": "The Smudged Spell",
+     "type": "edit"
+    },
+    {
+     "id": "forest.script",
+     "name": "The Acorn Tally",
+     "type": "shell"
+    },
+    {
+     "id": "forest.return",
+     "name": "Something to Hand Back",
+     "type": "code"
+    },
+    {
+     "id": "forest.rope",
+     "name": "The Rope Bridge",
+     "type": "trial"
+    },
+    {
+     "id": "forest.shebang",
+     "name": "Who Reads This?",
+     "type": "shell"
+    },
+    {
+     "id": "forest.words",
+     "name": "Wing Words",
+     "type": "code"
+    },
+    {
+     "id": "forest.swap",
+     "name": "The Frost Notice",
+     "type": "edit"
+    },
+    {
+     "id": "forest.nuts",
+     "name": "The Nut Map",
+     "type": "code"
+    },
+    {
+     "id": "forest.path",
+     "name": "Where Commands Live",
+     "type": "shell"
+    },
+    {
+     "id": "forest.boss",
+     "name": "The Nut Count",
+     "type": "code"
+    }
+   ],
+   "id": "forest",
+   "n": 8,
+   "name": "Function Forest"
+  },
+  {
+   "challenges": [
+    {
+     "id": "bog.bits",
+     "name": "On and Off",
+     "type": "quiz"
+    },
+    {
+     "id": "bog.hop",
+     "name": "Tussock Hop",
+     "type": "trial"
+    },
+    {
+     "id": "bog.doubles",
+     "name": "Double, Double",
+     "type": "code"
+    },
+    {
+     "id": "bog.count",
+     "name": "The Long Count",
+     "type": "edit"
+    },
+    {
+     "id": "bog.tally",
+     "name": "The Last Entry",
+     "type": "code"
+    },
+    {
+     "id": "bog.nightlog",
+     "name": "The Night Log",
+     "type": "edit"
+    },
+    {
+     "id": "bog.wake",
+     "name": "Wake the Watch",
+     "type": "shell"
+    },
+    {
+     "id": "bog.owlcode",
+     "name": "Owl Code",
+     "type": "code"
+    },
+    {
+     "id": "bog.dawn",
+     "name": "A Quiet Failure",
+     "type": "shell"
+    },
+    {
+     "id": "bog.board",
+     "name": "The Lamp Board",
+     "type": "edit"
+    },
+    {
+     "id": "bog.lamp",
+     "name": "A Light for the Firefly",
+     "type": "shell"
+    },
+    {
+     "id": "bog.boss",
+     "name": "The Ninth Lamp",
+     "type": "code"
+    }
+   ],
+   "id": "bog",
+   "n": 9,
+   "name": "Bit Bog"
+  },
+  {
+   "challenges": [
+    {
+     "id": "harbor.address",
+     "name": "Where Is Here?",
+     "type": "quiz"
+    },
+    {
+     "id": "harbor.berths",
+     "name": "Berth Numbers",
+     "type": "trial"
+    },
+    {
+     "id": "harbor.plates",
+     "name": "Plate Check",
+     "type": "code"
+    },
+    {
+     "id": "harbor.serve",
+     "name": "Open the Harbour",
+     "type": "shell"
+    },
+    {
+     "id": "harbor.links",
+     "name": "Half a Link",
+     "type": "edit"
+    },
+    {
+     "id": "harbor.books",
+     "name": "The Harbour Books",
+     "type": "shell"
+    },
+    {
+     "id": "harbor.ssh",
+     "name": "Dry Boots",
+     "type": "quiz"
+    },
+    {
+     "id": "harbor.manual",
+     "name": "Where to Look",
+     "type": "shell"
+    },
+    {
+     "id": "harbor.journey",
+     "name": "The Logbook Page",
+     "type": "edit"
+    },
+    {
+     "id": "harbor.codes",
+     "name": "The First Digit",
+     "type": "code"
+    },
+    {
+     "id": "harbor.pong",
+     "name": "Answer the Dolphin",
+     "type": "shell"
+    }
+   ],
+   "id": "harbor",
+   "n": 10,
+   "name": "Network Harbour"
+  },
+  {
+   "challenges": [
+    {
+     "id": "yard.q1",
+     "name": "One Copy",
+     "type": "quiz"
+    },
+    {
+     "id": "yard.remote",
+     "name": "A Second Home",
+     "type": "shell"
+    },
+    {
+     "id": "yard.clone",
+     "name": "Island in a Crate",
+     "type": "shell"
+    },
+    {
+     "id": "yard.q2",
+     "name": "Whose Island?",
+     "type": "quiz"
+    },
+    {
+     "id": "yard.pull",
+     "name": "News from the Author",
+     "type": "shell"
+    },
+    {
+     "id": "yard.wreck",
+     "name": "Flotsam",
+     "type": "shell"
+    },
+    {
+     "id": "yard.paint",
+     "name": "Puffin Rock",
+     "type": "edit"
+    },
+    {
+     "id": "yard.make",
+     "name": "An Island of Your Own",
+     "type": "shell"
+    }
+   ],
+   "id": "yard",
+   "n": 11,
+   "name": "The Boatyard"
+  },
+  {
+   "challenges": [
+    {
+     "id": "peaks.total",
+     "name": "Add Them Up",
+     "type": "code"
+    },
+    {
+     "id": "peaks.largest",
+     "name": "King of the Hill",
+     "type": "code"
+    },
+    {
+     "id": "peaks.trace",
+     "name": "Turing's Toll",
+     "type": "quiz"
+    },
+    {
+     "id": "peaks.vowels",
+     "name": "Echo Valley",
+     "type": "code"
+    },
+    {
+     "id": "peaks.reverse",
+     "name": "Sdrawkcab",
+     "type": "code"
+    },
+    {
+     "id": "peaks.run",
+     "name": "Scree Run",
+     "type": "trial"
+    },
+    {
+     "id": "peaks.pal",
+     "name": "The Mirror Tarn",
+     "type": "code"
+    },
+    {
+     "id": "peaks.fizz",
+     "name": "Fizz Buzz Returns",
+     "type": "code"
+    },
+    {
+     "id": "peaks.bug",
+     "name": "Kit Check",
+     "type": "edit"
+    },
+    {
+     "id": "peaks.fib",
+     "name": "The Giant's Stair",
+     "type": "code"
+    },
+    {
+     "id": "peaks.unique",
+     "name": "No Repeats",
+     "type": "code"
+    },
+    {
+     "id": "peaks.rope",
+     "name": "Rope Up",
+     "type": "edit"
+    },
+    {
+     "id": "peaks.twosum",
+     "name": "Two Sum",
+     "type": "code"
+    },
+    {
+     "id": "peaks.anagram",
+     "name": "Listen, Silent",
+     "type": "code"
+    },
+    {
+     "id": "peaks.climb",
+     "name": "Chimney Climb",
+     "type": "trial"
+    },
+    {
+     "id": "peaks.common",
+     "name": "Head Count",
+     "type": "code"
+    },
+    {
+     "id": "peaks.valid",
+     "name": "Matching Pairs",
+     "type": "code"
+    },
+    {
+     "id": "peaks.halve",
+     "name": "Twenty Questions",
+     "type": "quiz"
+    },
+    {
+     "id": "peaks.search",
+     "name": "Higher or Lower",
+     "type": "code"
+    },
+    {
+     "id": "peaks.merge",
+     "name": "One Line of Goats",
+     "type": "code"
+    }
+   ],
+   "id": "peaks",
+   "n": 12,
+   "name": "Algorithm Peaks"
+  },
+  {
+   "challenges": [
+    {
+     "id": "workshop.ask",
+     "name": "How to Ask",
+     "type": "quiz"
+    },
+    {
+     "id": "workshop.bench",
+     "name": "A Bench of Your Own",
+     "type": "shell"
+    },
+    {
+     "id": "workshop.loop",
+     "name": "The Loop That Listens",
+     "type": "code"
+    },
+    {
+     "id": "workshop.try",
+     "name": "Catch It",
+     "type": "code"
+    },
+    {
+     "id": "workshop.lap",
+     "name": "Lap of Honour",
+     "type": "trial"
+    },
+    {
+     "id": "workshop.app",
+     "name": "A Whole Little App",
+     "type": "code"
+    },
+    {
+     "id": "workshop.commit",
+     "name": "First Commit",
+     "type": "shell"
+    },
+    {
+     "id": "workshop.tags",
+     "name": "Open and Close",
+     "type": "edit"
+    },
+    {
+     "id": "workshop.web",
+     "name": "A Page of Your Own",
+     "type": "shell"
+    },
+    {
+     "id": "workshop.kit",
+     "name": "What Is in the Kit",
+     "type": "quiz"
+    },
+    {
+     "id": "workshop.lazy",
+     "name": "Graduation",
+     "type": "shell"
+    },
+    {
+     "id": "workshop.finale",
+     "name": "The Last Word",
+     "type": "quiz"
+    }
+   ],
+   "id": "workshop",
+   "n": 13,
+   "name": "The Workshop"
+  },
+  {
+   "challenges": [
+    {
+     "id": "lighthouse.pair",
+     "name": "A Key of Your Own",
+     "type": "shell"
+    },
+    {
+     "id": "lighthouse.keys",
+     "name": "Which Half?",
+     "type": "quiz"
+    },
+    {
+     "id": "lighthouse.knock",
+     "name": "Over the Wire",
+     "type": "shell"
+    },
+    {
+     "id": "lighthouse.rounds",
+     "name": "The Keeper's Rounds",
+     "type": "shell"
+    },
+    {
+     "id": "lighthouse.where",
+     "name": "Here or There?",
+     "type": "quiz"
+    },
+    {
+     "id": "lighthouse.remote",
+     "name": "One Line, Two Computers",
+     "type": "shell"
+    },
+    {
+     "id": "lighthouse.stair",
+     "name": "The Winding Stair",
+     "type": "trial"
+    },
+    {
+     "id": "lighthouse.send",
+     "name": "A Postcard to the World",
+     "type": "shell"
+    },
+    {
+     "id": "lighthouse.gear",
+     "name": "A Cog Out of Place",
+     "type": "edit"
+    },
+    {
+     "id": "lighthouse.lamp",
+     "name": "The Lamp Turns Again",
+     "type": "shell"
+    },
+    {
+     "id": "lighthouse.launch",
+     "name": "Launch Day",
+     "type": "shell"
+    }
+   ],
+   "id": "lighthouse",
+   "n": 14,
+   "name": "The Lighthouse",
+   "optional": true
+  },
+  {
+   "challenges": [
+    {
+     "id": "kata.missing",
+     "name": "The Missing Number",
+     "type": "code"
+    },
+    {
+     "id": "kata.run",
+     "name": "The Longest Run",
+     "type": "code"
+    },
+    {
+     "id": "kata.profit",
+     "name": "Buy Low, Sell High",
+     "type": "code"
+    },
+    {
+     "id": "kata.last",
+     "name": "The Last Word",
+     "type": "code"
+    },
+    {
+     "id": "kata.single",
+     "name": "The Odd Sock",
+     "type": "code"
+    },
+    {
+     "id": "kata.zeroes",
+     "name": "Zeroes to the Back",
+     "type": "code"
+    },
+    {
+     "id": "kata.plus",
+     "name": "Plus One",
+     "type": "code"
+    },
+    {
+     "id": "kata.start",
+     "name": "The Same Start",
+     "type": "code"
+    },
+    {
+     "id": "kata.roman",
+     "name": "Roman Numbers",
+     "type": "code"
+    },
+    {
+     "id": "kata.vote",
+     "name": "The Majority",
+     "type": "code"
+    }
+   ],
+   "id": "kata",
+   "island": true,
+   "n": 101,
+   "name": "Kata Atoll"
+  }
+ ]
+}

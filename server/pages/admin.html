@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1a1b26">
+<title>Vimsy keeper</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%231a1b26'/%3E%3Cpath fill='%23ff757f' d='M1 1h2v3H1zM5 1h2v3H5zM2 4h1v2H2zM5 4h1v2H5zM3 5h2v2H3z'/%3E%3C/svg%3E">
+<!--base-->
+<style>
+main { max-width: 1040px; }
+input:not([type=checkbox]), select { font: inherit; min-width: 0; min-height: 38px; padding: 6px 12px; border: 0; border-radius: 0; background: var(--black); color: var(--text); box-shadow: inset 0 0 0 2px var(--edge); }
+input::placeholder { color: var(--dim); opacity: 1; }
+input:not([type=checkbox]):focus, select:focus { outline: none; box-shadow: inset 0 0 0 2px var(--cyan); }
+select { appearance: none; -webkit-appearance: none; padding-right: 30px; background: var(--black) linear-gradient(45deg, transparent 50%, var(--dim) 50%) no-repeat right 15px center / 7px 7px; }
+
+/* ---- a switch */
+.switch { display: inline-flex; align-items: center; gap: 9px; min-height: 38px; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.switch input { appearance: none; -webkit-appearance: none; flex: none; width: 38px; height: 20px; margin: 0; cursor: pointer; background: linear-gradient(var(--dim), var(--dim)) no-repeat 4px 4px / 12px 12px var(--black); box-shadow: inset 0 0 0 2px var(--edge); transition: background-position .12s steps(3); }
+.switch input:checked { background-image: linear-gradient(var(--black), var(--black)); background-position: 22px 4px; background-color: var(--green); box-shadow: none; }
+
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+.line a { overflow-wrap: anywhere; }
+.line > :last-child { margin-left: auto; }
+#invite form { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+#invite input[name=name] { flex: 1 1 200px; }
+.fresh { margin-top: 18px; }
+
+/* ---- who is shown */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { min-height: 34px; padding: 4px 11px; border: 0; border-radius: 0; background: transparent; color: var(--dim); box-shadow: inset 0 0 0 2px var(--edge); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.chips button b { margin-left: 7px; color: var(--text); }
+.chips button[aria-pressed=true] { background: var(--gold); color: var(--black); box-shadow: none; }
+.chips button[aria-pressed=true] b { color: inherit; }
+.find { display: flex; gap: 12px; margin: 14px 0 6px; }
+.find input { flex: 1; }
+.who li { grid-template-columns: minmax(0, 1fr) auto auto 92px; gap: 6px 18px; }
+.who li > * { grid-row: 1; }
+.who .is { min-width: 0; }
+.who .is > * { display: block; }
+.who .name small { margin-left: 10px; font-weight: 400; }
+.who .copies, .who .may { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.who .copies { grid-column: 2; }
+.who .may { grid-column: 3; }
+.who .out { grid-column: 4; justify-self: end; }
+.after { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.after:empty { display: none; }
+.none { padding: 18px 0 6px; color: var(--dim); }
+
+@media (max-width: 860px) {
+  .who li { grid-template-columns: minmax(0, 1fr) 92px; padding: 12px 0; }
+  .who .out { grid-column: 2; }
+  .who .copies, .who .may { grid-column: 1 / 3; grid-row: auto; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div id="logo" role="img" aria-label="Vimsy"></div>
+  <p class="tag" id="tag">the keeper's desk<i></i></p>
+</header>
+<div id="app"></div>
+</main>
+<script>
+'use strict'
+const SOURCE = 'https://github.com/tommyrharper/vimsy'
+const NOW = 15 * 60 // seconds since the last word of a game that still count as playing: it speaks after each win
+const PAGE = 100 // rows at first
+
+// A LifeOS shows this page to its owner alone. Elsewhere the link in the server's log brings the admin key.
+const key = given('vimsy.admin')
+const auth = key ? { Authorization: 'Bearer ' + key } : {}
+
+const since = t => Date.now() / 1000 - t
+const called = p => p.name || p.label || p.id
+const FILTERS = {
+  all: ['All', () => true],
+  friends: ['Friends', p => p.invited, 'You let them in'],
+  visitors: ['Visitors', p => !p.invited, 'Joined by themselves'],
+  now: ['Playing', p => since(p.seen) < NOW],
+  waiting: ['Not started', p => !p.seen],
+  public: ['Scoreboard', p => p.public, 'On the public scoreboard'],
+  lighthouse: ['Lighthouse', p => p.lighthouse, 'May log in to your server'],
+}
+const SORTS = {
+  seen: ['Last seen', (a, b) => Math.max(b.seen, b.created) - Math.max(a.seen, a.created)],
+  created: ['Newest', (a, b) => b.created - a.created],
+  xp: ['XP', (a, b) => b.xp - a.xp],
+  name: ['Name', (a, b) => called(a).localeCompare(called(b))],
+}
+
+let view = null // the last one that came
+let filter = FILTERS[location.hash.slice(1)] ? location.hash.slice(1) : 'all', find = '', sort = 'seen', rows = PAGE
+let fresh = null // the player just added
+let error = '', asking = 0, sending = 0
+let lit = null, asked = 0 // whether the Lighthouse answers, and when it was last asked
+const sure = new Map() // what waits for a second tap -> its timer
+const drawn = new Map() // player -> { now, li }
+const app = document.getElementById('app'), $ = id => document.getElementById(id)
+
+function ago(t) {
+  const m = Math.floor(since(t) / 60)
+  return m < 2 ? 'just now' : m < 60 ? `${m} min ago` : m < 48 * 60 ? `${Math.floor(m / 60)} h ago` : `${Math.floor(m / 1440)} d ago`
+}
+
+// ---------------------------------------------------------------- drawing
+function note(...kids) {
+  drawn.clear()
+  app.replaceChildren(el('div', { class: 'note' }, kids))
+}
+
+function turn(on, label, title, act) {
+  const box = el('input', { type: 'checkbox', role: 'switch', checked: on, 'data-k': label })
+  box.addEventListener('change', () => act(box.checked, box))
+  return el('label', { class: 'switch', title }, box, label)
+}
+
+// A button that acts on its second tap.
+function twice(id, label, act) {
+  const armed = sure.has(id)
+  const tap = () => {
+    clearTimeout(sure.get(id))
+    if (armed) {
+      sure.delete(id)
+      return act()
+    }
+    sure.set(id, setTimeout(() => (sure.delete(id), draw()), 3000))
+    draw()
+  }
+  return el('button', { class: 'btn ' + (armed ? 'danger' : 'quiet'), type: 'button', 'data-k': label, onclick: tap }, armed ? 'Sure?' : label)
+}
+
+function row(p) {
+  const said = p.seen ? [`Lv ${p.level} ${p.title}`, `★ ${p.stars}`, `${p.xp} xp`, p.zone, ago(p.seen)] : ['Not started', ago(p.created)]
+  const copy = (text, label, title) => {
+    const b = copier(text, null, label)
+    b.classList.add('quiet')
+    b.title = title
+    return b
+  }
+  return el('li', {},
+    el('div', { class: 'is' },
+      el('span', { class: 'name' }, el('bdi', {}, called(p)), p.owner ? el('small', {}, 'you') : p.name && p.label && p.label !== p.name && el('small', {}, p.label)),
+      el('small', {}, said.filter(Boolean).map(t => t.replaceAll(' ', '\u00a0')).join('\u00a0· '))),
+    el('div', { class: 'may' },
+      turn(p.public, 'Scoreboard', 'On the public scoreboard', on => change(p, { public: on })),
+      view.box && turn(p.lighthouse, 'Lighthouse', 'May log in to your server', (on, box) => lighthouse(p, on, box))),
+    p.install && el('div', { class: 'copies' },
+      copy(p.install, 'Copy install', 'The line that puts the game on their computer, with their name on it'),
+      p.link && copy(p.link, 'Copy link', 'The line that links a game from another server to this Lighthouse')),
+    p.owner ? null : el('div', { class: 'out' }, twice(p.id, 'Remove', () => change(p, { remove: true }))))
+}
+
+// Rows stay the elements they are unless they say something new.
+function list(players) {
+  const ol = $('list'), here = new Set(players.map(p => p.id))
+  for (const [id, r] of drawn) if (!here.has(id)) r.li.remove(), drawn.delete(id)
+  let at = ol.firstChild
+  for (const p of players) {
+    const now = JSON.stringify([p, view.box, sure.has(p.id), ago(p.seen || p.created)])
+    let r = drawn.get(p.id)
+    if (!r || r.now !== now) {
+      const li = row(p), k = r && r.li.contains(document.activeElement) && document.activeElement.dataset.k
+      if (r) {
+        if (at === r.li) at = li
+        r.li.replaceWith(li)
+        if (k) li.querySelector(`[data-k="${k}"]`)?.focus()
+      }
+      drawn.set(p.id, (r = { now, li }))
+    }
+    if (r.li === at) at = at.nextSibling
+    else ol.insertBefore(r.li, at)
+  }
+}
+
+function build() {
+  const form = el('form', {},
+    el('input', { name: 'name', placeholder: 'Name', maxlength: 24, required: true, autocomplete: 'off', 'aria-label': 'Name' }),
+    el('label', { class: 'switch', id: 'let', title: 'May log in to your server' }, el('input', { type: 'checkbox', role: 'switch', name: 'lighthouse' }), 'Lighthouse'),
+    el('button', { class: 'btn' }, 'Add'))
+  form.addEventListener('submit', add)
+  const search = el('input', { type: 'search', placeholder: 'Find', 'aria-label': 'Find a player', autocomplete: 'off', spellcheck: 'false' })
+  search.addEventListener('input', () => ((find = search.value.trim().toLowerCase()), (rows = PAGE), draw()))
+  const order = el('select', { 'aria-label': 'Sort' }, Object.entries(SORTS).map(([id, [name]]) => el('option', { value: id }, name)))
+  order.addEventListener('change', () => ((sort = order.value), draw()))
+  app.replaceChildren(
+    el('p', { class: 'error', id: 'error', role: 'alert', hidden: true }),
+    el('section', { id: 'site' }, el('h2', {}, 'Public site'), el('div', { class: 'line' })),
+    el('section', { id: 'invite' }, el('h2', {}, 'Add a player'), form, el('div', { class: 'fresh', hidden: true })),
+    el('section', { id: 'players' }, el('h2', {}, 'Players'), el('span', { class: 'tally' }),
+      el('div', { class: 'chips' }), el('div', { class: 'find' }, search, order), el('ul', { class: 'rows who', id: 'list' }), el('div', { class: 'after' })))
+}
+
+// Only what changed is drawn again, so nothing jumps under a finger.
+const said = new WeakMap()
+function put(box, data, ...kids) {
+  const now = JSON.stringify(data)
+  if (said.get(box) === now) return
+  said.set(box, now)
+  box.replaceChildren(...solid(kids))
+}
+
+function draw() {
+  if (!app.querySelector('section')) build()
+  $('error').hidden = !error
+  $('error').textContent = error
+
+  put(app.querySelector('#site .line'), [view.url, view.joining, view.box, lit],
+    el('a', { href: view.url, target: '_blank', rel: 'noopener' }, view.url.replace(/^https?:\/\//, '')),
+    el('a', { href: SOURCE, target: '_blank', rel: 'noopener' }, 'Source'),
+    view.box && lit !== null && el('span', { class: lit ? 'green' : 'red', title: view.box }, lit ? '● Lighthouse lit' : '● Lighthouse dark'),
+    turn(view.joining, 'New visitors', 'Anyone may join from the public game', on => ((view.joining = on), send('', { joining: on }))))
+
+  $('let').hidden = !view.box
+  const box = app.querySelector('.fresh'), p = fresh && view.players.find(p => p.id === fresh)
+  box.hidden = !p
+  if (p) {
+    const cmd = el('code', { class: 'cmd' }, p.install || '...')
+    put(box, [p.id, p.install], el('p', {}, 'For ', el('b', {}, el('bdi', {}, p.label)), ', to paste in a terminal'), el('div', { class: 'paste' }, cmd, p.install ? copier(p.install, cmd) : el('button', { class: 'btn', disabled: true }, 'Copy')))
+  }
+
+  const count = Object.fromEntries(Object.entries(FILTERS).map(([id, f]) => [id, view.players.filter(f[1]).length]))
+  app.querySelector('#players .tally').textContent = count.all
+  put(app.querySelector('.chips'), [count, filter, !!view.box], Object.entries(FILTERS).map(([id, [name, , title]]) =>
+    (id !== 'lighthouse' || view.box) && el('button', { type: 'button', title, 'aria-pressed': String(id === filter), onclick: () => pick(id) }, name, el('b', {}, count[id]))))
+
+  const found = view.players.filter(p => FILTERS[filter][1](p) && (!find || `${p.name}\n${p.label}\n${p.id}`.toLowerCase().includes(find))).sort(SORTS[sort][1])
+  list(found.slice(0, rows))
+  // Many who came by themselves can go at once, but only out of a list that was narrowed down.
+  const crowd = found.filter(p => !p.invited)
+  put(app.querySelector('.after'), [found.length > rows, !found.length, crowd.length, filter, find, sure.has('crowd')],
+    !found.length && el('p', { class: 'none' }, 'Nobody'),
+    found.length > rows && el('button', { class: 'btn quiet', type: 'button', onclick: () => ((rows += PAGE), draw()) }, 'More'),
+    crowd.length > 1 && (find || filter !== 'all') && twice('crowd', `Remove ${crowd.length === found.length ? 'these' : 'the visitors here,'} ${crowd.length}`, () => sweep(crowd)))
+}
+
+function pick(id) {
+  filter = id
+  rows = PAGE
+  history.replaceState(null, '', id === 'all' ? location.pathname : '#' + id)
+  draw()
+}
+
+// ---------------------------------------------------------------- the server
+async function load() {
+  const n = ++asking
+  let got
+  try {
+    const r = await fetch('admin/api', { headers: auth })
+    if (r.status === 401) {
+      view = null
+      note(el('p', {}, 'This page opens from the link in the server\'s log.'))
+      return true
+    }
+    if (!r.ok) throw new Error(r.status)
+    got = await r.json()
+  } catch {
+    got = null
+  }
+  if (n !== asking || sending) return true // overtaken, or a change is on its way: the answer after it is the one to show
+  document.getElementById('tag').classList.toggle('off', !got)
+  if (!got) {
+    if (!view) note(el('p', {}, 'The game is not answering.'), el('p', { class: 'dim' }, 'Trying again.'))
+    return false
+  }
+  view = got
+  draw()
+  if (view.box && Date.now() - asked > 60000) look()
+  return true
+}
+
+async function look() {
+  asked = Date.now()
+  try {
+    lit = (await fetch(view.box + '/info', { signal: AbortSignal.timeout(8000) })).ok
+  } catch {
+    lit = false
+  }
+  if (view) draw()
+}
+
+// The keeper's changes: shown at once, then sent.
+async function send(path, body) {
+  error = ''
+  draw()
+  sending++
+  let got
+  try {
+    const r = await fetch('admin/api' + path, { method: 'POST', offline: false, headers: { 'Content-Type': 'application/json', ...auth }, body: JSON.stringify(body) })
+    got = await r.json().catch(() => ({}))
+    if (!r.ok) throw new Error(got.error || 'That did not work.')
+  } catch (e) {
+    error = e instanceof TypeError ? 'That did not work.' : e.message
+  }
+  sending--
+  if (got && got.id) fresh = got.id
+  if (!(await load())) draw()
+}
+
+function change(p, body) {
+  if (body.remove) view.players.splice(view.players.indexOf(p), 1)
+  else Object.assign(p, body, body.lighthouse && { invited: true })
+  send('/players/' + p.id, body)
+}
+
+// A visitor is a stranger: letting one in there is worth a question.
+async function lighthouse(p, on, box) {
+  const ask = `${called(p)} joined by themselves. Let them log in to your server?`
+  if (on && !p.invited && !(window.lifeosConfirm ? await lifeosConfirm(ask, '', 'Let in') : confirm(ask))) return (box.checked = false)
+  change(p, { lighthouse: on })
+}
+
+function sweep(crowd) {
+  const gone = new Set(crowd)
+  view.players = view.players.filter(p => !gone.has(p))
+  send('/remove', { ids: crowd.map(p => p.id) })
+}
+
+function add(e) {
+  e.preventDefault()
+  const form = e.target, name = form.elements.name.value.trim(), lighthouse = form.elements.lighthouse.checked
+  if (!name) return
+  form.reset()
+  fresh = 'new' + Date.now()
+  view.players.push({ id: fresh, name: '', label: name, created: Date.now() / 1000, seen: 0, xp: 0, invited: true, lighthouse, public: false })
+  send('/players', { name, lighthouse })
+}
+
+document.getElementById('logo').append(logo())
+note(el('p', { class: 'dim' }, 'Loading'))
+every(load)
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  game:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pipx install uv && uvx playwright install --with-deps chromium
+      - name: Install timeout
+        if: runner.os == 'macOS'
+        run: brew install coreutils
+      # As a player does, from the server in this checkout, with the Neovim it brings.
+      - name: Install the game
+        run: |
+          VIMSY_STATE="$RUNNER_TEMP/state" python server/server.py &
+          curl -fsSL --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/i | sh
+          echo "$HOME/.vimsy/nvim/bin" >> "$GITHUB_PATH"
+      - run: uvx ruff check .
+      - run: tests/run.sh
+      - name: Play it with only what a Mac comes with
+        if: runner.os == 'macOS'
+        run: |
+          mkdir "$RUNNER_TEMP/bin"
+          ln -s "$HOME/.vimsy/nvim/bin/nvim" "$(command -v timeout)" "$RUNNER_TEMP/bin"
+          PATH="$RUNNER_TEMP/bin:/usr/bin:/bin:/usr/sbin:/sbin" tests/run.sh zones
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BOX_RUNTIME: runc
+    steps:
+      - uses: actions/checkout@v7
+      - run: tests/lighthouse.sh

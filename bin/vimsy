@@ -1,0 +1,70 @@
+#!/bin/sh
+# Vimsy: a tiny world inside your terminal, explored with Neovim keys.
+set -u
+self=$0
+while [ -L "$self" ]; do
+  link=$(readlink "$self")
+  case $link in /*) self=$link ;; *) self=$(dirname "$self")/$link ;; esac
+done
+root=$(cd "$(dirname "$self")/.." && pwd)
+export VIMSY_HOME="${VIMSY_HOME:-$HOME/.vimsy}"
+mkdir -p "$VIMSY_HOME"
+
+nvim=${VIMSY_NVIM:-}
+[ -z "$nvim" ] && [ -x "$VIMSY_HOME/nvim/bin/nvim" ] && nvim="$VIMSY_HOME/nvim/bin/nvim"
+[ -z "$nvim" ] && nvim=$(command -v nvim 2>/dev/null)
+if [ -z "$nvim" ]; then
+  echo "Vimsy needs Neovim. Install it (macOS: brew install neovim) and run vimsy again." >&2
+  exit 1
+fi
+if ! "$nvim" --headless --clean -c 'if has("nvim-0.10") | qall | else | cquit | endif' >/dev/null 2>&1; then
+  echo "Vimsy needs Neovim 0.10 or newer. Yours: $("$nvim" --version | head -1)" >&2
+  exit 1
+fi
+
+# vimsy check <folder>: reads a module and says what is wrong with it.
+if [ "${1:-}" = check ]; then
+  dir=$(cd "${2:-.}" 2>/dev/null && pwd)
+  if [ -z "$dir" ] || [ ! -d "$dir/zones" ]; then
+    echo "vimsy check <folder>: the folder of a module, the one with zones/ inside." >&2
+    exit 2
+  fi
+  VIMSY_CHECK="$dir" exec "$nvim" --clean --headless --cmd 'let g:vimsy_nostart = 1' -u "$root/init.lua" \
+    -c "lua require('vimsy.check').cli()" 2>/dev/null
+fi
+
+# vimsy lighthouse <server> <key>: a Lighthouse of the player's own (docs/server.md).
+if [ "${1:-}" = lighthouse ]; then
+  case ${2:-} in http://*|https://*) ;; *) set -- ;; esac
+  if [ $# -ne 3 ]; then
+    echo "vimsy lighthouse <server> <key>: the whole line is on the server's admin page." >&2
+    exit 2
+  fi
+  case "$2$3" in *[!A-Za-z0-9_.:/-]*) echo "That is not a server and a key." >&2; exit 2 ;; esac
+  if ! printf 'header = "Authorization: Bearer %s"\n' "$3" | curl -fsS -m 10 -K - "${2%/}/api/v1/me" >/dev/null; then
+    echo "That server does not answer, or does not know that key." >&2
+    exit 1
+  fi
+  (umask 077 && printf '{"server": "%s", "token": "%s"}\n' "${2%/}" "$3" > "$VIMSY_HOME/lighthouse.json") || exit 1
+  echo "Linked. The Keeper at the Harbour sees the lamp the next time you play."
+  exit 0
+fi
+
+# An update the game fetched last time is swapped in here, never while it runs (a check may be asked for from inside it).
+if [ -d "$VIMSY_HOME/game.new" ] && [ "$root" = "$VIMSY_HOME/game" ]; then
+  rm -rf "$VIMSY_HOME/game.old"
+  mv "$VIMSY_HOME/game" "$VIMSY_HOME/game.old" && mv "$VIMSY_HOME/game.new" "$VIMSY_HOME/game"
+fi
+
+rm -f "$VIMSY_HOME/bye" "$VIMSY_HOME/again"
+"$nvim" --clean -u "$root/init.lua" "$@"
+code=$?
+# The menu's Update asked for the game it fetched: started again, the swap above brings it in.
+if [ -f "$VIMSY_HOME/again" ]; then
+  rm -f "$VIMSY_HOME/again" "$VIMSY_HOME/bye"
+  exec "$root/bin/vimsy" "$@"
+fi
+[ -f "$VIMSY_HOME/bye" ] && cat "$VIMSY_HOME/bye" && rm -f "$VIMSY_HOME/bye"
+# straight from the installer, this window does not know the command yet
+[ -z "${VIMSY_FIRST:-}" ] || printf '\n  To play again: open a new Terminal window and type vimsy\n\n'
+exit $code

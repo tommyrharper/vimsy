@@ -1,0 +1,35 @@
+# All of Vimsy on one machine, without LifeOS: the game's server with its page, and the Lighthouse.
+#   docker compose up -d --build && docker compose logs server    (the log shows the keeper's page)
+# docs/server.md has the settings.
+name: vimsy
+
+include:
+  - path: [box/compose.yml, box/ports.yml]
+
+services:
+  server:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM python:3.13-alpine
+        COPY . /app
+        CMD ["python", "-u", "/app/server/server.py"]
+    restart: unless-stopped
+    environment:
+      VIMSY_BIND: 0.0.0.0
+      VIMSY_STATE: /state
+      VIMSY_URL: ${VIMSY_URL:-http://127.0.0.1:8080}
+      VIMSY_BOX: ${VIMSY_BOX:-http://127.0.0.1:8081}
+      TZ: ${TZ:-}
+    ports: ["127.0.0.1:${VIMSY_PORT:-8080}:8080"]
+    volumes: [state:/state]
+    tmpfs: [/tmp:size=16m]  # a deck is built there
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    pids_limit: 256
+    logging: { driver: json-file, options: { max-size: 1m, max-file: "2" } }
+
+volumes:
+  state:

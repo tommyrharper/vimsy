@@ -1,0 +1,13 @@
+line-length = 160
+target-version = "py39" # what players' computers run
+
+[per-file-target-version]
+"server/*" = "py313"
+"box/**" = "py311"
+"tests/**" = "py311"
+"tools/*" = "py311"
+
+[lint]
+select = ["E4", "E7", "E9", "F", "RUF100"]
+ignore = ["E731"]
+exclude = ["box/world/**"] # broken on purpose, for the player to mend

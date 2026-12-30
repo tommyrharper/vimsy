@@ -1,0 +1,14 @@
+# For tests/lighthouse.sh: the desk's port on this machine, and a stand-in for LifeOS's runner.
+services:
+  desk:
+    volumes: [runner:/run/lifeos:ro]
+    ports: ["127.0.0.1:${DESK_PORT:-18092}:8081"]
+  runner:
+    image: python:3.13-alpine
+    command: ["python", "-u", "/runner.py"]
+    init: true
+    network_mode: none
+    volumes: [runner:/run/lifeos, ./tests/lighthouse/runner.py:/runner.py:ro]
+
+volumes:
+  runner:

@@ -1,0 +1,95 @@
+# The Lighthouse: a box players reach over ssh, behind a gate that lets in the players one Vimsy server's keeper picked.
+name: lighthouse
+
+# What the containers print cannot fill the disk.
+x-logs: &logs
+  driver: json-file
+  options: { max-size: 1m, max-file: "2" }
+
+services:
+  gate:
+    build: { context: ., target: gate }
+    restart: unless-stopped
+    environment:
+      VIMSY_CENTRAL: ${VIMSY_CENTRAL:-http://server:8080}
+      TZ: ${TZ:-}
+    networks: [default, edge, inner, forge]
+    volumes: [keys:/keys, apps:/apps, hatch:/hatch:ro]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    pids_limit: 256
+    logging: *logs
+
+  # Where an AI agent works on a copy of a player's app. It needs LifeOS (lifeos.yml): without it there is no agent.
+  desk:
+    build: { context: ., target: gate }
+    command: ["python", "-u", "/app/desk.py"]
+    restart: unless-stopped
+    environment:
+      AGENT_MODEL: ${AGENT_MODEL:-opus}
+      TZ: ${TZ:-}
+    networks: [default, agents, forge]
+    volumes: [runs:/runs, refs:/refs:ro, hatch:/hatch]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    pids_limit: 256
+    logging: *logs
+
+  # Strangers get a shell here, so it runs in gVisor and reaches no network but the gate.
+  # BOX_RUNTIME=runc runs it without, for players you trust.
+  sshd:
+    build: { context: ., target: box }
+    runtime: ${BOX_RUNTIME:-runsc}
+    hostname: lighthouse
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-}
+    networks: [inner]
+    volumes: [keys:/keys:ro, keep:/keep]
+    tmpfs:
+      - /home:size=128m,mode=755
+      - /tmp:size=32m,mode=1777
+      - /var/tmp:size=8m,mode=1777
+    cap_drop: [NET_RAW, MKNOD, SETFCAP, AUDIT_WRITE]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    pids_limit: 256
+    stop_grace_period: 20s
+    logging: *logs
+
+  # Makes players' source into Android apps. Reads what strangers send, so it is sandboxed too and only the gate and the desk reach it.
+  builder:
+    build: ./builder
+    platform: linux/amd64 # Android's tools come for no other
+    runtime: ${BOX_RUNTIME:-runsc}
+    restart: unless-stopped
+    networks: [forge]
+    volumes: [signing:/keys]
+    read_only: true
+    tmpfs: ["/tmp:size=128m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 768m
+    pids_limit: 256
+    logging: *logs
+
+# LifeOS joins a container's first internal network by name: its edge the gate's (edge), and modules that may use
+# the desk's tools the desk's (agents). Never the box's or the builder's, so inner and forge sort after both.
+networks:
+  agents: { internal: true }
+  edge: { internal: true }
+  inner: { internal: true }
+  forge: { internal: true }
+
+volumes:
+  keys:
+  keep:
+  apps:
+  hatch: # the desk's socket, for the gate
+  runs:
+  refs: # what a keeper lets the agent read, in a folder for each player's id
+  signing: # lose it, and no phone takes an update of an app it has

@@ -1,0 +1,53 @@
+# Registers the Lighthouse with LifeOS, which serves its gate at lighthouse.<domain> and does not run it.
+# First start, in this folder:  docker compose -f compose.yml -f lifeos.yml up -d --build
+contract = 1
+id   = "lighthouse"
+name = "Lighthouse"
+description = "The machine Vimsy's players reach over ssh for the networking missions: a sandbox with no network of its own, behind a gate that lets in only the players the owner has invited."
+repo = "https://github.com/tommyrharper/vimsy"
+
+[run]
+compose = "compose.yml"
+service = "gate:8080"
+health  = "/healthz"
+loopback = 8717  # the desk's port in lifeos.yml, where the agent's job finds its tools
+
+[mcp]
+upstream = "desk:8081/mcp"
+writes = ["write", "edit", "remove", "finish"]
+
+[platform]
+api = ["confined-jobs"]
+
+# A player's computer has no LifeOS login: the gate asks Vimsy whose key a tunnel carries.
+[[route]]
+path = "/ssh"
+auth = "public"
+
+[[route]]
+path = "/info"
+auth = "public"
+
+# What players publish from the box, for whoever they give the link to.
+[[route]]
+path = "/u"
+auth = "public"
+
+# A player's app on its way to the builder: the gate asks Vimsy whose key it carries.
+[[route]]
+path = "/build"
+auth = "public"
+
+# A player's app on its way to the agent, and what the agent made of it: the gate asks Vimsy whose key it carries.
+[[route]]
+path = "/agent"
+auth = "public"
+
+[[route]]
+path = "/run"
+auth = "public"
+
+# The apps players built, for whoever they give the link to.
+[[route]]
+path = "/a"
+auth = "public"

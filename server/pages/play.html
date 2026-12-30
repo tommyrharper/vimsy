@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1a1b26">
+<title>Vimsy</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%231a1b26'/%3E%3Cpath fill='%23ffc777' d='M1 1h2v3H1zM5 1h2v3H5zM2 4h1v2H2zM5 4h1v2H5zM3 5h2v2H3z'/%3E%3C/svg%3E">
+<!--base-->
+<style>
+@keyframes here { 50% { opacity: .35; } }
+@keyframes bob { 50% { transform: translateY(-3px); } }
+
+/* ---- who */
+#hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 22px; align-items: center; padding: 20px 18px; background: var(--panel) repeating-linear-gradient(0deg, rgba(0, 0, 0, .13) 0 1px, transparent 1px 3px); box-shadow: 5px 5px 0 var(--black); }
+#hero .pet { color: var(--pink); font-size: 19px; line-height: 1.2; animation: bob 1.4s steps(1) infinite; }
+#hero h1 { font-size: 22px; line-height: 1.2; color: var(--cream); overflow-wrap: anywhere; }
+.rank { color: var(--dim); } .rank b { color: var(--gold); }
+.bar { display: flex; gap: 2px; height: 14px; margin-top: 10px; }
+.bar i { flex: 1; background: var(--faint); transition: background-color .15s; }
+.bar .on { background: var(--green); }
+.xp { margin-top: 3px; font-size: 12px; color: var(--dim); }
+.stats { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 8px; font-weight: 700; }
+
+/* ---- play */
+details > summary { cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: '▸'; display: inline-block; width: 1.2em; color: var(--dim); }
+details[open] > summary::before { content: '▾'; }
+#play details { margin-top: 12px; color: var(--dim); }
+#play details .steps { margin-top: 16px; color: var(--text); }
+
+/* ---- world */
+.map li { display: grid; grid-template-columns: 2em minmax(0, 14em) minmax(0, 1fr) 3.2em; gap: 4px 14px; align-items: center; padding: 9px 0; }
+.map li + li { border-top: 1px dashed var(--faint); }
+.map .n { color: var(--dim); }
+.map .name { font-weight: 700; }
+.map .name small { margin-left: 8px; font-weight: 400; }
+.map .at { margin-left: 8px; color: var(--cream); animation: here 1.1s steps(1) infinite; }
+.map .count { text-align: right; color: var(--dim); }
+.map .off .name { color: var(--dim); font-weight: 400; }
+.map .won .n, .map .won .count { color: var(--gold); }
+.cells { display: flex; flex-wrap: wrap; gap: 5px 3px; }
+.cells i { width: 9px; height: 19px; background: linear-gradient(var(--edge) 0 5px, transparent 5px 7px, var(--edge) 7px 12px, transparent 12px 14px, var(--edge) 14px 19px); opacity: .55; }
+.cells .s1 { opacity: 1; background: linear-gradient(var(--edge) 0 5px, transparent 5px 7px, var(--edge) 7px 12px, transparent 12px 14px, var(--gold) 14px 19px); }
+.cells .s2 { opacity: 1; background: linear-gradient(var(--edge) 0 5px, transparent 5px 7px, var(--gold) 7px 12px, transparent 12px 14px, var(--gold) 14px 19px); }
+.cells .s3 { opacity: 1; background: linear-gradient(var(--gold) 0 5px, transparent 5px 7px, var(--gold) 7px 12px, transparent 12px 14px, var(--gold) 14px 19px); }
+
+/* ---- chest */
+#chest details + details { margin-top: 10px; }
+#chest summary { font-weight: 700; }
+.deck { margin-bottom: 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; margin: 12px 0 8px; }
+.card { display: grid; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; perspective: 900px; -webkit-tap-highlight-color: transparent; }
+.card > span { grid-area: 1 / 1; min-height: 6.4em; padding: 12px 14px; background: var(--panel); box-shadow: inset 0 0 0 2px var(--edge), 3px 3px 0 var(--black); -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: transform .45s; overflow-wrap: anywhere; }
+.card .a { transform: rotateY(180deg); box-shadow: inset 0 0 0 2px var(--cyan), 3px 3px 0 var(--black); }
+.card.flip .q { transform: rotateY(-180deg); }
+.card.flip .a { transform: rotateY(0); }
+.card code { color: var(--gold); }
+.card b { color: var(--cream); }
+
+/* ---- bytelings, badges */
+.pets { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
+.byte { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px 10px; border: 0; background: none; color: var(--faint); text-align: center; cursor: pointer; box-shadow: inset 0 0 0 2px var(--faint); -webkit-tap-highlight-color: transparent; }
+.byte .art { white-space: pre; line-height: 1.2; }
+.byte b { color: var(--dim); font-size: 13px; }
+.byte .say { display: none; font-size: 12px; line-height: 1.45; color: var(--dim); }
+.byte.open .say { display: block; }
+.byte.have { color: var(--hue); background: var(--panel); box-shadow: inset 0 0 0 2px var(--edge), 3px 3px 0 var(--black); }
+.byte.have b { color: var(--text); }
+.byte.mine { box-shadow: inset 0 0 0 2px var(--pink), 3px 3px 0 var(--black); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { padding: 4px 10px; border: 0; background: none; color: var(--dim); text-align: left; cursor: pointer; box-shadow: inset 0 0 0 2px var(--faint); -webkit-tap-highlight-color: transparent; }
+.badge::before { content: '☆ '; }
+.badge.have { color: var(--gold); background: var(--panel); box-shadow: inset 0 0 0 2px var(--gold); }
+.badge.have::before { content: '★ '; }
+.badge .say { display: none; font-size: 12px; color: var(--dim); }
+.badge.open .say { display: block; }
+
+@media (max-width: 600px) {
+  #hero { gap: 8px 14px; padding: 16px 12px; }
+  #hero .pet { font-size: 15px; }
+  #hero h1 { font-size: 19px; }
+  .map li { grid-template-columns: 2em minmax(0, 1fr) auto; }
+  .map .cells { grid-column: 2 / 4; grid-row: 2; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div id="logo" role="img" aria-label="Vimsy"></div>
+  <p class="tag" id="tag">a tiny world inside your terminal<i></i></p>
+  <p class="scene" aria-hidden="true"><span class="green">♣&#xFE0E; </span><span class="dim">▲  </span><span style="color: var(--cream)">@</span><span class="pink"> ö</span><span class="cyan">  ◆ ◆ ◆  </span><span class="gold">★</span><span class="green">  ♣&#xFE0E;</span></p>
+</header>
+<div id="app"></div>
+</main>
+<script>
+'use strict'
+const PETS = ['pink', 'cyan', 'green', 'gold', 'purple', 'orange', 'blue']
+const EGG = ['   ___   ', '  /   \\  ', ' | ? ? | ', '  \\___/  ']
+
+// LifeOS's login says whose page /play is. /me is for everyone else: the game opens it with the player's key.
+const keyed = location.pathname.endsWith('/me')
+const api = keyed ? 'api/v1/' : 'api/', key = keyed ? given('vimsy.key') : ''
+const auth = key ? { Authorization: 'Bearer ' + key } : {}
+
+let view = null // the last one that came
+const drawn = {} // section -> what it shows, as JSON
+const flipped = new Set(), told = new Set(), folds = new Map()
+let filled = 0 // segments of the XP bar alight
+const app = document.getElementById('app')
+
+// A tap opens and shuts what a tile has to say.
+function tile(cls, id, kids, say, props) {
+  const b = el('button', { class: cls + (told.has(id) ? ' open' : ''), type: 'button', 'aria-expanded': String(told.has(id)), ...props }, kids, el('span', { class: 'say' }, say))
+  b.addEventListener('click', () => {
+    told.has(id) ? told.delete(id) : told.add(id)
+    b.classList.toggle('open', told.has(id))
+    b.setAttribute('aria-expanded', String(told.has(id)))
+  })
+  return b
+}
+
+// ---------------------------------------------------------------- sections
+const SECTIONS = [
+  {
+    id: 'hero',
+    data: v => v.me.played && [v.me, v.pets.filter(p => p.have).map(p => p.id), v.gems.length],
+    draw(v) {
+      const me = v.me, pet = v.pets.find(p => p.have && p.id === me.pet), have = v.pets.filter(p => p.have).length
+      const was = filled, bar = Array.from({ length: 24 }, (_, i) => el('i', { class: i < was ? 'on' : '' }))
+      filled = Math.max(0, Math.min(24, Math.floor((24 * (me.xp - me.lo)) / (me.hi - me.lo))))
+      requestAnimationFrame(() => requestAnimationFrame(() => bar.forEach((b, i) => {
+        b.style.transitionDelay = Math.abs(i - was) * 35 + 'ms'
+        b.classList.toggle('on', i < filled)
+      })))
+      return [
+        el('pre', { class: 'pet', 'aria-hidden': 'true' }, (pet ? pet.art : EGG).join('\n')),
+        el('div', {},
+          el('h1', {}, me.name),
+          el('p', { class: 'rank' }, `Lv ${me.level} `, el('b', {}, me.title)),
+          el('div', { class: 'bar', role: 'progressbar', 'aria-label': 'XP', 'aria-valuemin': me.lo, 'aria-valuemax': me.hi, 'aria-valuenow': me.xp }, bar),
+          el('p', { class: 'xp' }, `${me.xp} / ${me.hi} xp`),
+          el('p', { class: 'stats' },
+            el('span', { class: 'gold', title: 'Stars' }, `★ ${me.stars}`),
+            el('span', { class: 'cyan', title: 'Gems' }, `◆ ${v.gems.length}`),
+            have > 0 && el('span', { class: 'pink', title: 'Bytelings' }, `♥\uFE0E ${have}`),
+            me.streak > 1 && el('span', { class: 'green', title: 'Days in a row' }, `${me.streak} days`))),
+      ]
+    },
+  },
+  {
+    id: 'play', title: 'Play',
+    data: v => [v.me.install, v.me.played],
+    draw(v) {
+      const cmd = el('code', { class: 'cmd' }, v.me.install)
+      const steps = el('ol', { class: 'steps' },
+        el('li', {}, 'Open ', el('b', {}, 'Terminal'), el('small', {}, 'On a Mac: ⌘ Space, type Terminal, press Return'), el('small', {}, 'On Windows: in PowerShell, run ', el('kbd', {}, 'wsl --install'), ', restart, open Ubuntu')),
+        el('li', {}, 'Paste this, press Return', el('div', { class: 'paste' }, cmd, copier(v.me.install, cmd))),
+        el('li', {}, 'Next time, type ', el('kbd', {}, 'vimsy')))
+      if (!v.me.played) return steps
+      const more = el('details', { open: folds.get('play') }, el('summary', {}, 'New computer'), steps)
+      more.addEventListener('toggle', () => folds.set('play', more.open))
+      return [el('p', {}, 'In Terminal, type ', el('kbd', {}, 'vimsy')), more]
+    },
+  },
+  {
+    id: 'world', title: 'World',
+    data: v => [v.zones, v.here],
+    draw(v) {
+      const stars = v.zones.reduce((n, z) => n + z.cells.reduce((a, b) => a + b, 0), 0)
+      return [
+        el('span', { class: 'tally gold' }, `★ ${stars}`),
+        el('ol', { class: 'map' }, v.zones.map((z, i) => {
+          const done = z.cells.filter(Boolean).length
+          const state = done && done === z.cells.length ? 'won' : done || z.id === v.here ? 'on' : 'off'
+          return el('li', { class: state },
+            el('span', { class: 'n' }, String(i + 1).padStart(2, '0')),
+            el('span', { class: 'name' }, z.name, z.id === v.here && el('span', { class: 'at', title: 'You are here' }, '@'), z.tag && el('small', {}, z.tag)),
+            el('span', { class: 'cells', 'aria-hidden': 'true' }, z.cells.map(s => el('i', { class: 's' + s }))),
+            el('span', { class: 'count' }, `${done}/${z.cells.length}`))
+        })),
+      ]
+    },
+  },
+  {
+    id: 'chest', title: 'Treasure chest',
+    data: v => v.gems.length > 0 && [v.gems, v.gems_total],
+    draw(v) {
+      const zones = new Map()
+      for (const g of v.gems) zones.set(g.zone, [...(zones.get(g.zone) || []), g])
+      const groups = [...zones].map(([zone, gems], i, all) => {
+        const d = el('details', { open: folds.has(zone) ? folds.get(zone) : i === all.length - 1 },
+          el('summary', {}, zone, el('span', { class: 'cyan' }, `  ◆ ${gems.length}`)),
+          el('div', { class: 'cards' }, gems.map(g => {
+            const c = el('button', { class: 'card' + (flipped.has(g.id) ? ' flip' : ''), type: 'button' }, el('span', { class: 'q', html: g.q }), el('span', { class: 'a', html: g.a }))
+            c.addEventListener('click', () => {
+              flipped.has(g.id) ? flipped.delete(g.id) : flipped.add(g.id)
+              c.classList.toggle('flip', flipped.has(g.id))
+            })
+            return c
+          })))
+        d.addEventListener('toggle', () => folds.set(zone, d.open))
+        return d
+      })
+      return [
+        el('span', { class: 'tally' }, el('span', { class: 'cyan' }, `◆ ${v.gems.length}`), ` / ${v.gems_total}`),
+        el('p', { class: 'deck' }, el('a', { class: 'btn', href: api + 'deck', download: 'vimsy.apkg', onclick: key ? deck : null }, 'Anki deck')),
+        groups,
+      ]
+    },
+  },
+  {
+    id: 'pets', title: 'Bytelings',
+    data: v => [v.pets, v.me.pet],
+    draw(v) {
+      return [
+        el('span', { class: 'tally' }, el('span', { class: 'pink' }, `♥\uFE0E ${v.pets.filter(p => p.have).length}`), ` / ${v.pets.length}`),
+        el('div', { class: 'pets' }, v.pets.map((p, i) =>
+          tile('byte' + (p.have ? ' have' : '') + (p.have && p.id === v.me.pet ? ' mine' : ''), 'pet:' + p.id,
+            [el('span', { class: 'art', 'aria-hidden': 'true' }, p.art.join('\n')), el('b', {}, p.have ? p.name : '???')],
+            p.have ? p.fact : p.how, { style: `--hue: var(--${PETS[i % PETS.length]})` }))),
+      ]
+    },
+  },
+  {
+    id: 'badges', title: 'Badges',
+    data: v => v.badges,
+    draw(v) {
+      return [
+        el('span', { class: 'tally' }, el('span', { class: 'gold' }, `★ ${v.badges.filter(b => b.have).length}`), ` / ${v.badges.length}`),
+        el('div', { class: 'badges' }, v.badges.map(b => tile('badge' + (b.have ? ' have' : ''), 'badge:' + b.id, b.name, b.desc))),
+      ]
+    },
+  },
+  {
+    id: 'board', title: 'Scoreboard',
+    data: v => v.board.length > 0 && v.board,
+    draw: v => el('ol', { class: 'rows board' }, ranks(v.board)),
+  },
+]
+
+// ---------------------------------------------------------------- drawing
+function note(...kids) {
+  for (const k of Object.keys(drawn)) delete drawn[k]
+  app.replaceChildren(el('div', { class: 'note' }, kids))
+}
+
+function draw(v) {
+  document.getElementById('logo').title = v.build || ''
+  if (!app.querySelector('section')) app.replaceChildren(...SECTIONS.map(s => el('section', { id: s.id, hidden: true }, s.title && el('h2', {}, s.title), el('div'))))
+  for (const s of SECTIONS) {
+    const box = document.getElementById(s.id), data = s.data(v), now = JSON.stringify(data)
+    if (now === drawn[s.id]) continue
+    drawn[s.id] = now
+    box.hidden = !data
+    const body = s.id === 'hero' ? box : box.querySelector('div')
+    if (data) body.replaceChildren(...solid([s.draw(v)]))
+  }
+}
+
+async function load() {
+  let got
+  try {
+    const r = await fetch(api + 'view', { headers: auth })
+    if (r.status === 401) {
+      note(el('p', {}, 'Your page opens from inside the game: ', el('kbd', {}, 'Space'), ' ', el('kbd', {}, 's'), ' ', el('kbd', {}, 'o')), el('p', {}, el('a', { class: 'btn', href: './' }, 'Get Vimsy')))
+      return true
+    }
+    if (!r.ok) throw new Error(r.status)
+    got = await r.json()
+  } catch {
+    got = { offline: true }
+  }
+  document.getElementById('tag').classList.toggle('off', !!got.offline)
+  if (got.offline) {
+    if (!view) note(el('p', {}, 'The game is not answering.'), el('p', { class: 'dim' }, 'Trying again.'))
+    return false
+  }
+  view = got
+  draw(view)
+  return true
+}
+
+async function deck(e) {
+  e.preventDefault()
+  const r = await fetch(api + 'deck', { headers: auth })
+  if (!r.ok) return
+  const a = el('a', { href: URL.createObjectURL(await r.blob()), download: 'vimsy.apkg' })
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000)
+}
+
+document.getElementById('logo').append(logo())
+note(el('p', { class: 'dim' }, 'Loading'))
+every(load)
+</script>
+</body>
+</html>

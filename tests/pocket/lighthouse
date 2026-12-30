@@ -1,0 +1,25 @@
+#!/bin/bash
+# A stand-in for the game's `lighthouse` command, for the bot: the same files and exit codes, and no server.
+set -eu
+notes=$(git rev-parse --absolute-git-dir)/lighthouse
+[ -f "$(git rev-parse --show-toplevel)/AndroidManifest.xml" ] || { echo "Not an Android app."; exit 1; }
+mkdir -p "$notes"
+case $1 in
+build)
+  [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "Commit first."; exit 1; }
+  n=$(($(cat "$notes/build" 2>/dev/null || echo 0) + 1))
+  echo "$n" > "$notes/build"
+  echo "Otter$n" > "$notes/word"
+  echo "http://127.0.0.1/$n" > "$notes/url" ;;
+agent)
+  git cat-file -e HEAD:BRIEF.md
+  git rev-parse HEAD > "$notes/run" ;;
+watch) [ -f "$notes/run" ] ;;
+fetch)
+  export GIT_INDEX_FILE="$notes/index"
+  sent=$(cat "$notes/run")
+  git read-tree "$sent"
+  git update-index --add --cacheinfo "100644,$(echo 'The planner, moved in.' | git hash-object -w --stdin),NOTES.md"
+  git branch -f agent "$(git -c user.name=Agent -c user.email=agent@example.com commit-tree -p "$sent" -m "Bring the planner over" "$(git write-tree)")"
+  rm "$notes/index" ;;
+esac

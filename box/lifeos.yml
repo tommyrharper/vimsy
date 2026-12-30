@@ -1,0 +1,13 @@
+# On LifeOS: whose players come in, and LifeOS's own sandbox for the box and the builder,
+# and the agent's way in: the socket that starts it, and the port it calls the desk on.
+services:
+  gate:
+    environment:
+      VIMSY_CENTRAL: https://vimsy.lifeos.casa
+  desk:
+    volumes: ["${HOME}/.local/share/lifeos/confined/lighthouse:/run/lifeos:ro"]
+    ports: ["127.0.0.1:8717:8081"]
+  sshd:
+    runtime: lifeos-guest
+  builder:
+    runtime: lifeos-guest

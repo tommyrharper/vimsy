@@ -1,0 +1,8 @@
+You made it across the water.
+
+This file lives on the Lighthouse, not on your computer. You are reading it
+over ssh: every key you press travels there, and the letters travel back.
+
+The keeper's word for tonight is: foghorn
+
+Type  exit  to sail home, then tell the game:  answer foghorn
