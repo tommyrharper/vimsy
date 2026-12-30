@@ -97,7 +97,7 @@ return {
       hints = {
         'In vim: go to a line that starts with #> and press 3x. Nine of them.',
         'All at once, after reading:  :%s/^#> //  takes #> off every line.',
-        'curl says "Connection refused"? The server is not up:  python3 server.py &',
+        '"Failed to connect"? Start the server:  python3 server.py &  Just did? It is still waking up: ask again in a moment.',
         'Python shows an error? It names a line. Compare it with its note, mend it.',
         '"Address already in use"? An older one is running:  kill %1  then start again.',
         'Tell the game the number:  answer 42',
@@ -106,7 +106,7 @@ return {
       -- Played alone, the bot's home has no git identity yet.
       solve = { 'git config --global user.name "Bot"', 'git config --global user.email "bot@example.com"', 'mkdir -p pocket-server', 'cd pocket-server',
         'cp "$VIMSY_MODULE/data/server.py" .', { 'vim server.py', keys = ':%s/^#> //\r:wq\r' }, 'python3 server.py &',
-        'curl -s --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000 | grep Pocket', 'curl -s http://127.0.0.1:8000/days', 'answer 42', 'kill %1',
+        'curl -s --retry 60 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000 | grep Pocket', 'curl -s http://127.0.0.1:8000/days', 'answer 42', 'kill %1',
         'git init', 'git add server.py', 'git commit -m "Hello, server"' },
     },
     {

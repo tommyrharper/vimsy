@@ -95,6 +95,8 @@ class Lamp(http.server.BaseHTTPRequestHandler):
 def main() -> None:
     tmp = Path(tempfile.mkdtemp())
     home, seen = tmp / "home", []
+    (tmp / "disk").mkdir()
+    home.symlink_to("disk")  # as /home is on some computers, and a Mac's folder for temporary files
     vimsy, conf = home / ".vimsy", home / ".vimsy/config.json"
     S.Handler.log_request = lambda self, *a: seen.append((self.command, self.path, bool(self.bearer())))
     app = S.App(tmp / "central")

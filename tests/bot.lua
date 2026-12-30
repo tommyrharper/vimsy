@@ -420,7 +420,7 @@ local function tick()
     kind or '', P.cur and P.cur.ch.id or '', B.phase, B.tour, B.swept, P.runs or 0 }, '|')
   B.still = sig == B.sig and B.still + 1 or 0
   B.sig = sig
-  if B.still > (tonumber(vim.env.BOT_PATIENCE) or 2500) then return fail('stuck: nothing changes') end
+  if B.still > (tonumber(vim.env.BOT_PATIENCE) or 15000) then return fail('stuck: nothing changes') end
   if B.ticks > 400000 then return fail('took too long') end
   local goal = G.goal()
   if goal ~= B.goal then

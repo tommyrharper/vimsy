@@ -6,9 +6,11 @@ while [ -L "$self" ]; do
   link=$(readlink "$self")
   case $link in /*) self=$link ;; *) self=$(dirname "$self")/$link ;; esac
 done
-root=$(cd "$(dirname "$self")/.." && pwd)
+root=$(cd "$(dirname "$self")/.." && pwd -P)
 export VIMSY_HOME="${VIMSY_HOME:-$HOME/.vimsy}"
 mkdir -p "$VIMSY_HOME"
+# Both without links, as Neovim names its files: a game that lies in here is the one that updates itself.
+VIMSY_HOME=$(cd "$VIMSY_HOME" && pwd -P) || exit 1
 
 nvim=${VIMSY_NVIM:-}
 [ -z "$nvim" ] && [ -x "$VIMSY_HOME/nvim/bin/nvim" ] && nvim="$VIMSY_HOME/nvim/bin/nvim"
