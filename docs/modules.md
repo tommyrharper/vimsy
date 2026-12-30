@@ -12,7 +12,7 @@ tidepools/
 
 It reaches players in one of two ways:
 
-- **Merged**: the folder lives in this repository's `modules/`. Everyone gets it with the game. `modules/kata` is one.
+- **Merged**: the folder lives in this repository's `modules/`. Everyone gets it with the game.
 - **Installed**: the folder, usually a git repository, sits in `~/.vimsy/modules/` on the player's computer. `git clone` puts it there, `git pull` updates it, deleting the folder removes it. The Boatyard teaches the player to do all three, and leaves *The Dock* on the world map: a shell in that folder.
 
 A module's zone files and shell missions are code that runs as the player. Installing one means trusting whoever wrote it.
@@ -54,4 +54,12 @@ The checker reads every field, runs each code challenge's `solution` and `start`
 
 A zone file that fails to load never stops the game: the world map lists it in red with the reason.
 
-To merge a module into the game, add its folder to `modules/` and run `tests/run.sh`.
+## Merging
+
+Add the folder to `modules/`, and:
+
+- a byteling for finishing it in `lua/vimsy/data/pets.lua`
+- its line in the islands list of `server/pages/index.html`, and the counts there
+- a fresh `server/content.json`: the command is in `tools/export.lua`
+
+Then run `tests/run.sh`.

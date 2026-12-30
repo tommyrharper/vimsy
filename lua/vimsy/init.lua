@@ -135,6 +135,20 @@ function M.news(news, done, head, told)
       L[#L + 1] = ui.center({ { '★  ', 'VimsyGold' }, { b.name, 'VimsyGold' }, { '  ★', 'VimsyGold' } }, w)
       L[#L + 1] = ''
       vim.list_extend(L, wrap(b.desc, w - 6, 'VimsyText', '   '))
+    elseif kind == 'isles' then
+      title = 'Land in sight!'
+      local wide = 0
+      for _, name in ipairs(v) do wide = math.max(wide, U.w(name)) end
+      local per = #v > 8 and 2 or 1 -- columns
+      for i = 1, #v, per do
+        local row = {}
+        for n = i, i + per - 1 do
+          vim.list_extend(row, { { v[n] and '≈ ' or '  ', 'VimsyBlue' }, { pad(v[n] or '', wide + (n - i + 1 < per and 2 or 0)), 'VimsyGold' } })
+        end
+        L[#L + 1] = ui.center(row, w)
+      end
+      L[#L + 1] = ''
+      L[#L + 1] = ui.center({ { 'Sail there: ', 'VimsyText' }, { ' Space ', 'VimsyCap' }, { ' ' }, { ' m ', 'VimsyCap' } }, w)
     else
       title = 'Level up!'
       L[#L + 1] = ui.center({ { 'LEVEL ' .. v, 'VimsyGold' } }, w)
@@ -322,7 +336,7 @@ function M.map()
       else
         vim.list_extend(row, { { pad(('★ %d/%d'):format(st.stars, st.max), 10), 'VimsyGold' },
           { pad(st.shards > 0 and ('◆ %d/%d'):format(st.got, st.shards) or '', 7), 'VimsyCyan' },
-          { st.done == #z.challenges and '   done' or '', 'VimsyGood' },
+          { st.done == #z.challenges and '   done' or not seen and '   new' or '', 'VimsyGood' },
           { W.room and W.room.zone == z.id and '   you are here' or '', 'VimsyPink' } })
       end
       L[#L + 1] = row
@@ -374,6 +388,47 @@ function M.dock()
       'To remove one, delete its folder:  rm -rf tidepools   Your stars for it stay in your journal.' } }, W.refresh)
 end
 
+-- The crossing to an island. Any key lands at once.
+local function sail(z, land)
+  if U.test then return land() end
+  local w, x, timer = 52, 0, vim.uv.new_timer()
+  local pet = D.pet[Sv.S.pet or '']
+  local isle = { '    ♣♣     ', '   ♣♣♣♣▲   ', '  ♣♣▲▲♣♣▲  ' }
+  local boat = { { { [[   |\   ]] } }, { { [[   |_\  ]] } },
+    { { [[ \_]], 'VimsyOrange' }, { '@', 'VimsyHero' }, { pet and pet.glyph or '_', pet and 'VimsyPet' or 'VimsyOrange' }, { '_/ ', 'VimsyOrange' } } }
+  local function sea(row, n)
+    local c = {}
+    for i = 1, n do c[i] = (i + row * 2 + math.floor(x / 4)) % 5 < 2 and '~' or ' ' end
+    return { table.concat(c), 'VimsyWater' }
+  end
+  local function scene()
+    local L = { '' }
+    for i, b in ipairs(boat) do
+      local row = { { (' '):rep(x) } }
+      vim.list_extend(row, b)
+      row[#row + 1] = { (' '):rep(w - x - 19) }
+      row[#row + 1] = { isle[i], 'VimsyTree' }
+      L[#L + 1] = row
+    end
+    for row = 1, 3 do L[#L + 1] = { sea(row, w - 12 + row), { ('.'):rep(12 - row), 'VimsySand' } } end
+    return L
+  end
+  local f = ui.modal({ title = 'Sailing to ' .. z.name, title_pos = 'center', lines = scene(), geom = ui.mid(w, 7), z = 90,
+    key = function(_, f) f.close() end,
+    closed = function()
+      timer:stop()
+      timer:close()
+      land()
+    end })
+  timer:start(40, 40, vim.schedule_wrap(function()
+    if f.gone then return end
+    x = x + 1
+    if x > w - 20 then return f.close() end
+    ui.put(f.buf, scene())
+    f.caret({ 4, x + 3 })
+  end))
+end
+
 -- One zone: travel there, or play any finished challenge again for more stars.
 function M.zone(z)
   local S, L, at = Sv.S, { '' }, {}
@@ -399,9 +454,14 @@ function M.zone(z)
     if a == 'go' and z.addon and not W.ok(z.needs and z.needs[1]) then return ui.toast(z.needs[2], 'VimsyDim') end
     f.close()
     if a ~= 'go' then return P.start(a, W.refresh) end
-    local was = S.flags.island
-    if z.addon then S.flags.island = true end
-    if not W.enter(z.start) then S.flags.island = was end
+    if not z.addon then return W.enter(z.start) end
+    local function land()
+      local was = S.flags.island
+      S.flags.island = true
+      if not W.enter(z.start) then S.flags.island = was end
+    end
+    if W.room and W.room.zone == z.id then return land() end
+    sail(z, land)
   end } })
 end
 

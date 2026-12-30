@@ -21,6 +21,18 @@ local function three(n)
     return c >= n
   end
 end
+-- Islands with everything on them done, or only landed on.
+local function isles(n, landed)
+  return function(S)
+    local c = 0
+    for _, z in ipairs(require('vimsy.data').zones) do
+      local all = z.addon and (not landed or S.flags['seen:' .. z.start])
+      for _, ch in ipairs(all and not landed and z.challenges or {}) do all = all and S.done[ch.id] end
+      if all then c = c + 1 end
+    end
+    return c >= n
+  end
+end
 local function commits(n)
   return function() return require('vimsy.journal').commits >= n end
 end
@@ -36,6 +48,7 @@ return {
   { id = 'coder10', name = 'Ten Programs', desc = 'Solved 10 code puzzles.', test = typed('code', 10) },
   { id = 'coder40', name = 'Forty Programs', desc = 'Solved 40 code puzzles.', test = typed('code', 40) },
   { id = 'nohint', name = 'All By Myself', desc = 'Solved 10 code puzzles without a hint.', test = typed('code', 10, true) },
+  { id = 'coder90', name = 'Ninety Programs', desc = 'Solved 90 code puzzles.', test = typed('code', 90) },
   { id = 'shell15', name = 'Command Line Local', desc = 'Finished 15 terminal missions.', test = typed('shell', 15) },
   { id = 'star10', name = 'Stargazer', desc = 'Earned 10 stars.', test = function(_, Sv) return Sv.stars() >= 10 end },
   { id = 'star50', name = 'Constellation', desc = 'Earned 50 stars.', test = function(_, Sv) return Sv.stars() >= 50 end },
@@ -48,8 +61,15 @@ return {
   { id = 'gem20', name = 'Pocket Full', desc = '20 gems in the chest.', test = function(S) return U.count(S.gems) >= 20 end },
   { id = 'gem60', name = 'Treasure Hunter', desc = '60 gems in the chest.', test = function(S) return U.count(S.gems) >= 60 end },
   { id = 'gem150', name = 'Dragon Hoard', desc = '150 gems in the chest.', test = function(S) return U.count(S.gems) >= 150 end },
+  { id = 'gem300', name = 'Crown Jewels', desc = '300 gems in the chest.', test = function(S) return U.count(S.gems) >= 300 end },
   { id = 'pets3', name = 'Animal Friend', desc = 'Three bytelings follow you.', test = function(S) return U.count(S.pets) >= 3 end },
   { id = 'pets10', name = 'Zookeeper', desc = 'Ten bytelings follow you.', test = function(S) return U.count(S.pets) >= 10 end },
+  { id = 'isle3', name = 'Island Hopper', desc = 'Set foot on three islands.', test = isles(3, true) },
+  { id = 'isle1', name = 'Castaway', desc = 'Finished everything on an island.', test = isles(1) },
+  { id = 'isle5', name = 'Old Salt', desc = 'Finished everything on five islands.', test = isles(5) },
+  { id = 'isle9', name = 'Ruler of the Waves', desc = 'Finished everything on nine islands.', test = isles(9) },
+  { id = 'isle15', name = 'Seven Seas', desc = 'Finished everything on fifteen islands.', test = isles(15) },
+  { id = 'pets20', name = 'Noah', desc = 'Twenty bytelings follow you.', test = function(S) return U.count(S.pets) >= 20 end },
   { id = 'streak3', name = 'Warming Up', desc = 'Played 3 days in a row.', test = function(S) return (S.streak.best or 0) >= 3 end },
   { id = 'streak7', name = 'On Fire', desc = 'Played 7 days in a row.', test = function(S) return (S.streak.best or 0) >= 7 end },
   { id = 'streak30', name = 'Unstoppable', desc = 'Played 30 days in a row.', test = function(S) return (S.streak.best or 0) >= 30 end },

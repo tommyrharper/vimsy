@@ -189,6 +189,16 @@ function M.give(r)
   for _, p in ipairs(D.pets) do
     if p.test and not S.pets[p.id] and p.test(S, M) then pet(p.id) end
   end
+  -- Islands that can be sailed to from now on, told once and all together.
+  local isles = {}
+  for _, z in ipairs(D.zones) do
+    local flag = 'isle:' .. z.id
+    if z.addon and z.needs and not S.flags[flag] and require('vimsy.world').ok(z.needs[1]) then
+      S.flags[flag] = true
+      if not S.flags['seen:' .. z.start] then isles[#isles + 1] = z.name end
+    end
+  end
+  if isles[1] then news[#news + 1] = { 'isles', isles } end
   local l = M.level(S.xp)
   if l > before then
     news[#news + 1] = { 'level', l }

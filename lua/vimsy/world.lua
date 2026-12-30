@@ -795,10 +795,12 @@ function W.enter(id, from, pos)
     return ui.toast('That place is broken: ' .. tostring(room.id), 'VimsyBad')
   end
   local at = pos
-  if not at and from then
+  -- A room without an `@` is entered by its first door.
+  if not at and (from or not W.spawn) then
     for r, row in ipairs(W.cells) do
       for c, cell in ipairs(row) do
-        if cell.kind == 'exit' and cell.t.exit == from then
+        if cell.kind == 'exit' and cell.t.exit == (from or cell.t.exit) then
+          from = cell.t.exit
           for _, k in ipairs({ 'k', 'h', 'l', 'j' }) do
             local d = DIR[k]
             local n = W.cells[r + d[1]] and W.cells[r + d[1]][c + d[2]]

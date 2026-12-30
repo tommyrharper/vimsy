@@ -176,6 +176,13 @@ function M.load()
       end
     end
   end
+  -- Islands come in the order the course opens them.
+  local function at(z)
+    if not z.addon then return z.n end
+    local c = M.challenge[type(z.needs) == 'table' and z.needs[1] or '']
+    return (c and M.zone[c.zone].n or 0) * 1000 + z.n
+  end
+  table.sort(M.zones, function(a, b) return at(a) < at(b) end)
   for _, b in ipairs(M.badges) do M.badge[b.id] = b end
 end
 M.load()

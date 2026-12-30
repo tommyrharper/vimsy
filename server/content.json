@@ -41,6 +41,11 @@
    "name": "All By Myself"
   },
   {
+   "desc": "Solved 90 code puzzles.",
+   "id": "coder90",
+   "name": "Ninety Programs"
+  },
+  {
    "desc": "Finished 15 terminal missions.",
    "id": "shell15",
    "name": "Command Line Local"
@@ -101,6 +106,11 @@
    "name": "Dragon Hoard"
   },
   {
+   "desc": "300 gems in the chest.",
+   "id": "gem300",
+   "name": "Crown Jewels"
+  },
+  {
    "desc": "Three bytelings follow you.",
    "id": "pets3",
    "name": "Animal Friend"
@@ -109,6 +119,36 @@
    "desc": "Ten bytelings follow you.",
    "id": "pets10",
    "name": "Zookeeper"
+  },
+  {
+   "desc": "Set foot on three islands.",
+   "id": "isle3",
+   "name": "Island Hopper"
+  },
+  {
+   "desc": "Finished everything on an island.",
+   "id": "isle1",
+   "name": "Castaway"
+  },
+  {
+   "desc": "Finished everything on five islands.",
+   "id": "isle5",
+   "name": "Old Salt"
+  },
+  {
+   "desc": "Finished everything on nine islands.",
+   "id": "isle9",
+   "name": "Ruler of the Waves"
+  },
+  {
+   "desc": "Finished everything on fifteen islands.",
+   "id": "isle15",
+   "name": "Seven Seas"
+  },
+  {
+   "desc": "Twenty bytelings follow you.",
+   "id": "pets20",
+   "name": "Noah"
   },
   {
    "desc": "Played 3 days in a row.",
@@ -272,10 +312,100 @@
    "zone": "yard"
   },
   {
+   "desc": "Finished everything in Arcade Pier.",
+   "id": "zone:arcade",
+   "name": "Arcade Pier",
+   "zone": "arcade"
+  },
+  {
+   "desc": "Finished everything in Babel Rock.",
+   "id": "zone:babel",
+   "name": "Babel Rock",
+   "zone": "babel"
+  },
+  {
+   "desc": "Finished everything in Bottle Post Bay.",
+   "id": "zone:bottle",
+   "name": "Bottle Post Bay",
+   "zone": "bottle"
+  },
+  {
+   "desc": "Finished everything in Bug Jungle.",
+   "id": "zone:bugs",
+   "name": "Bug Jungle",
+   "zone": "bugs"
+  },
+  {
+   "desc": "Finished everything in Cipher Cay.",
+   "id": "zone:cipher",
+   "name": "Code Breaker",
+   "zone": "cipher"
+  },
+  {
+   "desc": "Finished everything in Crate Harbour.",
+   "id": "zone:crates",
+   "name": "Crate Harbour",
+   "zone": "crates"
+  },
+  {
+   "desc": "Finished everything in Vim Golf Links.",
+   "id": "zone:golf",
+   "name": "Under Par",
+   "zone": "golf"
+  },
+  {
    "desc": "Finished everything in Kata Atoll.",
    "id": "zone:kata",
    "name": "Kata Atoll",
    "zone": "kata"
+  },
+  {
+   "desc": "Finished everything in Kitchen Island.",
+   "id": "zone:kitchen",
+   "name": "Kitchen Island",
+   "zone": "kitchen"
+  },
+  {
+   "desc": "Finished everything in The Living Reef.",
+   "id": "zone:life",
+   "name": "The Living Reef",
+   "zone": "life"
+  },
+  {
+   "desc": "Finished everything in Clockwork Isle.",
+   "id": "zone:logic",
+   "name": "Clockwork Isle",
+   "zone": "logic"
+  },
+  {
+   "desc": "Finished everything in Mirror Maze.",
+   "id": "zone:mirror",
+   "name": "Mirror Maze",
+   "zone": "mirror"
+  },
+  {
+   "desc": "Finished everything in Brainwave Bay.",
+   "id": "zone:neuron",
+   "name": "Brainwave Bay",
+   "zone": "neuron"
+  },
+  {
+   "desc": "Finished everything in Pixel Peninsula.",
+   "id": "zone:pixel",
+   "name": "Pixel Peninsula",
+   "zone": "pixel"
+  },
+  {
+   "desc": "Finished everything in Query Quay.",
+   "id": "zone:query",
+   "name": "Harbour Detective",
+   "zone": "query"
+  },
+  {
+   "desc": "Finished everything in Regex Ridge.",
+   "id": "zone:regex",
+   "name": "Regex Ridge",
+   "zone": "regex"
   }
  ],
  "gems": [
@@ -2616,6 +2746,1214 @@
    "zone": "lighthouse"
   },
   {
+   "a": "`ci\"`: *change inside quotes*. It works from anywhere on the line before or in the quotes, then you type. In round brackets it is `ci(`, and `di(` only empties them.",
+   "cat": "vim",
+   "id": "golf.inside",
+   "q": "In Vim, how do you replace all the text between two quotes?",
+   "t": "ci\"",
+   "zone": "golf"
+  },
+  {
+   "a": "`3f,`: a number in front of `f` skips to that match.",
+   "cat": "vim",
+   "id": "golf.count",
+   "q": "In Vim, how do you jump to the third comma to the right on this line?",
+   "t": "3fx",
+   "zone": "golf"
+  },
+  {
+   "a": "Search for the word, change it once with `cw`, then `n` to go to the next and `.` to repeat the change. Skip one by pressing `n` again.",
+   "cat": "vim",
+   "id": "golf.dot",
+   "q": "In Vim, how do you make the same change to several words, looking at each one first?",
+   "t": "n and .",
+   "zone": "golf"
+  },
+  {
+   "a": "A verb, then a move: `d` deletes from here to wherever the move goes. The same moves work after `c` (change) and `y` (copy).",
+   "cat": "vim",
+   "id": "golf.grammar",
+   "q": "In Vim, how are commands like `dw`, `d$` and `dG` built?",
+   "t": "verb + move",
+   "zone": "golf"
+  },
+  {
+   "a": "`Ctrl-v`, stretch the block down with `j`, then `I`, type, and `Esc`. The text appears on every line after the `Esc`.",
+   "cat": "vim",
+   "id": "golf.block",
+   "q": "In Vim, how do you type the same text in front of a column on many lines?",
+   "t": "Ctrl-v and I",
+   "zone": "golf"
+  },
+  {
+   "a": "`for i in range(len(a)):` and then use `a[i]` and `b[i]`: the same place in both.",
+   "cat": "python",
+   "id": "golf.index",
+   "q": "In Python, how do you walk through two lists of the same length side by side with one number?",
+   "t": "one index, two lists",
+   "zone": "golf"
+  },
+  {
+   "a": "`qa` starts recording into `a`, `q` stops, `@a` plays it. `9@a` plays it nine times.",
+   "cat": "vim",
+   "id": "golf.macro",
+   "q": "In Vim, how do you record a macro and play it back?",
+   "t": "macro",
+   "zone": "golf"
+  },
+  {
+   "a": "Move to the start of the next piece of work, for example with `j0`. Each play then begins where the next one is needed.",
+   "cat": "vim",
+   "id": "golf.reset",
+   "q": "What should a Vim macro do last, before you stop recording, so that it can be played many times in a row?",
+   "t": "a macro that repeats",
+   "zone": "golf"
+  },
+  {
+   "a": "`*.txt`. The star stands for any run of characters, so `cat *.txt` prints them all.",
+   "cat": "terminal",
+   "id": "golf.glob",
+   "q": "In the terminal, how do you name every file that ends in `.txt`?",
+   "t": "the star",
+   "zone": "golf"
+  },
+  {
+   "a": "Put `echo` in front: `echo rm *.tmp`. The shell fills in the star first, so you see the real names and nothing is deleted.",
+   "cat": "terminal",
+   "id": "golf.preview",
+   "q": "In the terminal, how do you check what `rm *.tmp` would delete, before you run it?",
+   "t": "look before you rm",
+   "zone": "golf"
+  },
+  {
+   "a": "`.` for one change in many places. `Ctrl-v` for a straight column. A macro when each line needs several steps.",
+   "cat": "vim",
+   "id": "golf.pick",
+   "q": "In Vim, when do you reach for `.`, for a block, and for a macro?",
+   "t": "dot, block or macro",
+   "zone": "golf"
+  },
+  {
+   "a": "`\"hahaha\"`: the text, three times over. Handy for drawing bars and lines.",
+   "cat": "python",
+   "id": "golf.times",
+   "q": "In Python, what does `\"ha\" * 3` give?",
+   "t": "text times a number",
+   "zone": "golf"
+  },
+  {
+   "a": "Fill each one up with spaces: `name + \" \" * (8 - len(name))`.",
+   "cat": "python",
+   "id": "golf.pad",
+   "q": "In Python, how can you make names of different lengths all take up 8 places?",
+   "t": "columns that line up",
+   "zone": "golf"
+  },
+  {
+   "a": "A game: solve a problem with as few characters as you can. Great fun, and a bad habit at work, where code is written to be *read*.",
+   "cat": "cs",
+   "id": "golf.invent",
+   "q": "What is *code golf*?",
+   "t": "code golf",
+   "zone": "golf"
+  },
+  {
+   "a": "From the bottom up. The last line says *what* went wrong. The `File` line just above it says *where*. Higher up is how the program got there.",
+   "cat": "python",
+   "id": "bugs.traceback",
+   "q": "In which order do you read a Python traceback?",
+   "t": "Reading a traceback",
+   "zone": "bugs"
+  },
+  {
+   "a": "Print the values it works with, just before the place that goes wrong. Look at what they *are*, not at what you think they are.",
+   "cat": "cs",
+   "id": "bugs.print",
+   "q": "A program gives a wrong answer without any error. What is the simplest first step?",
+   "t": "Print the suspect",
+   "zone": "bugs"
+  },
+  {
+   "a": "Both are text, and text is compared letter by letter, as in a dictionary: `\"9\"` comes after `\"3\"`. Turn them into numbers with `int()` first.",
+   "cat": "python",
+   "id": "bugs.textorder",
+   "q": "In Python, why is `\"9\" > \"30\"` true?",
+   "t": "Text or number",
+   "zone": "bugs"
+  },
+  {
+   "a": "In Vim: `:7` and Enter. From the shell: `vim +7 file.py` opens the file with the cursor on line 7.",
+   "cat": "vim",
+   "id": "bugs.jump",
+   "q": "A traceback says line 7. How do you get there, in Vim and from the shell?",
+   "t": "Straight to a line",
+   "zone": "bugs"
+  },
+  {
+   "a": "No, it is progress. A crash hides everything after it, so the program now gets further than before. Run, read, mend, repeat.",
+   "cat": "cs",
+   "id": "bugs.loop",
+   "q": "You mend a bug, run the program again, and get a *different* error. Is that bad news?",
+   "t": "A new error is progress",
+   "zone": "bugs"
+  },
+  {
+   "a": "4 posts: at 0, 4, 8 and 12. Counting the gaps gives 3, an *off by one* error (also: a fencepost error).",
+   "cat": "cs",
+   "id": "bugs.fence",
+   "q": "A 12 metre fence has a post every 4 metres. How many posts, and what is the classic mistake called?",
+   "t": "Off by one",
+   "zone": "bugs"
+  },
+  {
+   "a": "Nothing if it is true. If it is false, the program stops there with an `AssertionError`. A tripwire: loud, and close to the mistake.",
+   "cat": "python",
+   "id": "bugs.assert",
+   "q": "What does `assert x == 9` do in Python?",
+   "t": "assert",
+   "zone": "bugs"
+  },
+  {
+   "a": "The *edge cases*: an empty list, a list of one, and one where the answer sits first or last. Bugs live at the edges.",
+   "cat": "cs",
+   "id": "bugs.edges",
+   "q": "You test a function that takes a list. Which lists do you try, besides an ordinary one?",
+   "t": "Edge cases",
+   "zone": "bugs"
+  },
+  {
+   "a": "When it fails for wrong code. A test that a broken program also passes tells you nothing. After mending a bug, keep a test that would have caught it.",
+   "cat": "cs",
+   "id": "bugs.tests",
+   "q": "When does a test prove its worth?",
+   "t": "What a test is for",
+   "zone": "bugs"
+  },
+  {
+   "a": "A moth, found in a relay, with the note \"First actual case of bug being found\". It was a joke: engineers had called faults *bugs* long before.",
+   "cat": "cs",
+   "id": "bugs.moth",
+   "q": "What did the operators of the Harvard Mark II computer tape into their logbook in 1947?",
+   "t": "The moth in the machine",
+   "zone": "bugs"
+  },
+  {
+   "a": "`a` has the 1 as well. `b = a` copies nothing: both are names for the same list. For a real copy, write `b = list(a)`.",
+   "cat": "python",
+   "id": "bugs.alias",
+   "q": "In Python, after `b = a` for a list `a`, what does `b.append(1)` do to `a`?",
+   "t": "Two names, one list",
+   "zone": "bugs"
+  },
+  {
+   "a": "`git bisect start`, then `git bisect bad` for now and `git bisect good <commit>` for then. Git steps to the middle, you say good or bad, and it names the first bad commit. `git bisect reset` brings you back.",
+   "cat": "git",
+   "id": "bugs.bisect",
+   "q": "It worked last month and now it is broken. How does git find the commit that broke it?",
+   "t": "git bisect",
+   "zone": "bugs"
+  },
+  {
+   "a": "About 10, because 2 to the power 10 is 1024. A million would take about 20.",
+   "cat": "cs",
+   "id": "bugs.halving",
+   "q": "One of 1000 commits broke the program. How many must you test, if every test halves what is left?",
+   "t": "The power of halving",
+   "zone": "bugs"
+  },
+  {
+   "a": "Explaining your code out loud, line by line, to a rubber duck or anyone who listens. Saying what each line really does shows you where it differs from what you meant.",
+   "cat": "cs",
+   "id": "bugs.duck",
+   "q": "What is *rubber duck debugging*?",
+   "t": "Rubber duck debugging",
+   "zone": "bugs"
+  },
+  {
+   "a": "`ddp`: `dd` cuts the line and leaves you on the next one, `p` puts it back below that.",
+   "cat": "vim",
+   "id": "crates.ddp",
+   "q": "In Vim, how do you swap a line with the one below it?",
+   "t": "Swap two lines",
+   "zone": "crates"
+  },
+  {
+   "a": "A pile: last in, first out. `append()` puts an item on top, `pop()` takes the top one off. An undo key works like this.",
+   "cat": "cs",
+   "id": "crates.stack",
+   "q": "What is a stack, and how do you use a Python list as one?",
+   "t": "stack",
+   "zone": "crates"
+  },
+  {
+   "a": "A stack hands back the *newest* item, a queue the *oldest*: first in, first out, like people in a line.",
+   "cat": "cs",
+   "id": "crates.queue",
+   "q": "What is the difference between a stack and a queue?",
+   "t": "queue",
+   "zone": "crates"
+  },
+  {
+   "a": "`pop(0)` moves every other item up one place. `popleft()` of `collections.deque` moves none, however long the line.",
+   "cat": "python",
+   "id": "crates.deque",
+   "q": "In Python, why use a `deque` for a queue, and not `pop(0)` on a list?",
+   "t": "deque",
+   "zone": "crates"
+  },
+  {
+   "a": "How its work grows with the number of items, `n`. `O(1)`: the same however many there are. `O(n)`: twice the items, twice the work.",
+   "cat": "cs",
+   "id": "crates.bigo",
+   "q": "What do `O(1)` and `O(n)` say about a piece of code?",
+   "t": "O(1) and O(n)",
+   "zone": "crates"
+  },
+  {
+   "a": "As `n` times `n`, *n squared*. 1,000 items take 1,000,000 steps, and twice the items take four times the work.",
+   "cat": "cs",
+   "id": "crates.square",
+   "q": "A loop over `n` items sits inside another loop over the same `n` items. How does the work grow?",
+   "t": "n squared",
+   "zone": "crates"
+  },
+  {
+   "a": "Twice the items cost just *one* step more, because each step leaves half of them behind. 1,000 items take about 10 steps, a million about 20.",
+   "cat": "cs",
+   "id": "crates.log",
+   "q": "What does `O(log n)` say about how the work grows?",
+   "t": "O(log n)",
+   "zone": "crates"
+  },
+  {
+   "a": "A *hash* function turns the key into a number, and the number says which place to look in. On average that is `O(1)`.",
+   "cat": "cs",
+   "id": "crates.hash",
+   "q": "How does a hash table, such as a Python dictionary, find a key without searching everything?",
+   "t": "hash table",
+   "zone": "crates"
+  },
+  {
+   "a": "Two keys that get the same place. One way out: each place holds a short list of pairs, and you compare the keys in it.",
+   "cat": "cs",
+   "id": "crates.collision",
+   "q": "In a hash table, what is a collision, and what can be done about it?",
+   "t": "collision",
+   "zone": "crates"
+  },
+  {
+   "a": "A chain of items in which each one says where the next is. To reach the tenth, you follow the chain from the first. Slipping one in moves nothing: you change two notes.",
+   "cat": "cs",
+   "id": "crates.linked",
+   "q": "What is a linked list?",
+   "t": "linked list",
+   "zone": "crates"
+  },
+  {
+   "a": "Handing you the smallest item, again and again, while new ones keep coming in. It keeps the smallest on top and never sorts the rest completely.",
+   "cat": "cs",
+   "id": "crates.heap",
+   "q": "What is a heap good at?",
+   "t": "heap",
+   "zone": "crates"
+  },
+  {
+   "a": "`import heapq`, then `heapq.heappush(pile, x)` adds and `heapq.heappop(pile)` takes the smallest. The pile is a plain list.",
+   "cat": "python",
+   "id": "crates.heapq",
+   "q": "In Python, how do you add to a heap, and take out its smallest item?",
+   "t": "heapq",
+   "zone": "crates"
+  },
+  {
+   "a": "At each fork: smaller goes left, bigger goes right. Everything on the other side is skipped.",
+   "cat": "cs",
+   "id": "crates.tree",
+   "q": "How do you find a number in a binary search tree?",
+   "t": "binary search tree",
+   "zone": "crates"
+  },
+  {
+   "a": "Each is fast at one job. A dictionary finds by name, a heap knows who is first: together they do both.",
+   "cat": "cs",
+   "id": "crates.two",
+   "q": "Why do programs often keep the same things in two data structures at once?",
+   "t": "two structures",
+   "zone": "crates"
+  },
+  {
+   "a": "In the top left corner, and `y` usually grows *down*: rows are counted from the top, like lines on a page.",
+   "cat": "cs",
+   "id": "pixel.origin",
+   "q": "On a computer screen, where is the dot `x 0, y 0`, and which way does `y` grow?",
+   "t": "y goes down",
+   "zone": "pixel"
+  },
+  {
+   "a": "One dot of a digital picture: a *picture element*. The picture is a grid of them, and each dot is stored as numbers.",
+   "cat": "cs",
+   "id": "pixel.bitmap",
+   "q": "What is a pixel?",
+   "t": "pixel",
+   "zone": "pixel"
+  },
+  {
+   "a": "As a list of rows, each row a list. `pic[y]` is the row, so the dot is `pic[y][x]`: row first, then column.",
+   "cat": "python",
+   "id": "pixel.grid",
+   "q": "In Python, how do you keep a grid, and read the dot in column `x` of row `y`?",
+   "t": "list of lists",
+   "zone": "pixel"
+  },
+  {
+   "a": "`for y in range(h):` with `for x in range(w):` inside it. The inner loop runs all the way through for each `y`.",
+   "cat": "python",
+   "id": "pixel.nested",
+   "q": "In Python, how do you visit every cell of a grid `w` wide and `h` high?",
+   "t": "loop in a loop",
+   "zone": "pixel"
+  },
+  {
+   "a": "`x*x + y*y <= r*r`. That is Pythagoras, with no square root needed.",
+   "cat": "cs",
+   "id": "pixel.circle",
+   "q": "How do you test whether a point `x, y` lies in a circle of radius `r` around `0, 0`?",
+   "t": "inside a circle",
+   "zone": "pixel"
+  },
+  {
+   "a": "As three numbers from 0 to 255: how bright its red, green and blue lights shine. `255 255 0` is yellow.",
+   "cat": "cs",
+   "id": "pixel.rgb",
+   "q": "How does a computer usually store the colour of one dot?",
+   "t": "RGB",
+   "zone": "pixel"
+  },
+  {
+   "a": "Most human eyes have three kinds of cells for colour. Mix three lights well and the eye cannot tell it from the real thing.",
+   "cat": "cs",
+   "id": "pixel.three",
+   "q": "Why do screens get by with only red, green and blue light?",
+   "t": "why three colours",
+   "zone": "pixel"
+  },
+  {
+   "a": "Three pairs of hexadecimal digits: red, green, blue. `ff` is 255, `88` is 136, `00` is 0: orange.",
+   "cat": "cs",
+   "id": "pixel.hex",
+   "q": "How do you read a colour such as `#ff8800`?",
+   "t": "hex colour",
+   "zone": "pixel"
+  },
+  {
+   "a": "`/` gives 3.5. `//` rounds down to a whole number, 3: handy when you need a place in a list.",
+   "cat": "python",
+   "id": "pixel.floor",
+   "q": "In Python, what is the difference between `7 / 2` and `7 // 2`?",
+   "t": "//",
+   "zone": "pixel"
+  },
+  {
+   "a": "For every dot, it works out how much the surface there *faces the lamp*. Facing it is bright, turned away is dark.",
+   "cat": "cs",
+   "id": "pixel.light",
+   "q": "How does a computer make a flat picture of a ball look round?",
+   "t": "shading",
+   "zone": "pixel"
+  },
+  {
+   "a": "The language for asking questions of a database: *Structured Query Language*. You say *what* you want, not how to find it, and the database works out the way.",
+   "cat": "cs",
+   "id": "query.sql",
+   "q": "What is SQL?",
+   "t": "SQL",
+   "zone": "query"
+  },
+  {
+   "a": "`SELECT name FROM ships WHERE berth = 4`: which columns, which table, which rows.",
+   "cat": "cs",
+   "id": "query.select",
+   "q": "In SQL, how do you ask for the `name` of every ship in berth 4, from a table called `ships`?",
+   "t": "SELECT, FROM, WHERE",
+   "zone": "query"
+  },
+  {
+   "a": "`sort names.txt | uniq -c`. The sort matters: `uniq` only folds equal lines that are next to each other.",
+   "cat": "terminal",
+   "id": "query.uniq",
+   "q": "In the terminal, how do you count how often each line turns up in `names.txt`?",
+   "t": "sort | uniq -c",
+   "zone": "query"
+  },
+  {
+   "a": "One row for each shop, with all its prices added up. `GROUP BY` makes the piles, `SUM` or `COUNT` boils each pile down to one number.",
+   "cat": "cs",
+   "id": "query.groupby",
+   "q": "In SQL, what does `SELECT shop, SUM(price) FROM sales GROUP BY shop` give?",
+   "t": "GROUP BY",
+   "zone": "query"
+  },
+  {
+   "a": "A primary key names one row and no other, often a number called `id`. A foreign key is a column that holds the key of a row in *another* table, so each fact is written in one place and pointed at.",
+   "cat": "cs",
+   "id": "query.foreign",
+   "q": "In a database, what are a *primary key* and a *foreign key*?",
+   "t": "Primary and foreign key",
+   "zone": "query"
+  },
+  {
+   "a": "`SELECT birds.name, loans.item FROM loans JOIN birds ON loans.bird_id = birds.id`. The `ON` says which rows belong together.",
+   "cat": "cs",
+   "id": "query.join",
+   "q": "In SQL, how do you show each loan with the bird's name, when `loans` has only a `bird_id`?",
+   "t": "JOIN",
+   "zone": "query"
+  },
+  {
+   "a": "It hits *every* row in the table. Good habit: first run a `SELECT` with the same `WHERE`, and look at what it finds.",
+   "cat": "cs",
+   "id": "query.update",
+   "q": "In SQL, what happens when you forget the `WHERE` in an `UPDATE` or a `DELETE`?",
+   "t": "UPDATE without WHERE",
+   "zone": "query"
+  },
+  {
+   "a": "`NULL` means *unknown*, and nothing is known to equal it, not even another `NULL`. Ask `WHERE berth IS NULL`.",
+   "cat": "cs",
+   "id": "query.null",
+   "q": "In SQL, why does `WHERE berth = NULL` never find a row?",
+   "t": "NULL",
+   "zone": "query"
+  },
+  {
+   "a": "An attack: text typed by a visitor is pasted into a query, and the database runs part of it as SQL. The name `x' OR '1'='1` makes a `WHERE` true for every row.",
+   "cat": "cs",
+   "id": "query.injection",
+   "q": "What is *SQL injection*?",
+   "t": "SQL injection",
+   "zone": "query"
+  },
+  {
+   "a": "Write `?` in the SQL and hand the value over beside it: `db.execute(\"SELECT * FROM crew WHERE name = ?\", [name])`. Never paste it in with an f-string.",
+   "cat": "python",
+   "id": "query.placeholder",
+   "q": "In Python's `sqlite3`, how do you put a value from a user into a query safely?",
+   "t": "The ? in a query",
+   "zone": "query"
+  },
+  {
+   "a": "A set of changes that happen all together or not at all. `commit` keeps them, `rollback` undoes them. It is why money cannot vanish halfway between two accounts.",
+   "cat": "cs",
+   "id": "query.transaction",
+   "q": "What is a *transaction* in a database?",
+   "t": "Transaction",
+   "zone": "query"
+  },
+  {
+   "a": "A *backup*: a copy made before the mistake, and kept somewhere else. The table itself holds only the new values.",
+   "cat": "cs",
+   "id": "query.backup",
+   "q": "A wrong change has been saved in a database. What gets the old rows back?",
+   "t": "Backup",
+   "zone": "query"
+  },
+  {
+   "a": "A sorted list kept beside a table: each entry has a value and points at its row. The database finds the value fast and jumps to the row, with no need to read them all.",
+   "cat": "cs",
+   "id": "query.index",
+   "q": "What is an *index* in a database?",
+   "t": "Index",
+   "zone": "query"
+  },
+  {
+   "a": "Each index takes room, and each new or changed row must be put in its place in every index. Reading gets faster, writing gets slower.",
+   "cat": "cs",
+   "id": "query.cost",
+   "q": "If an index makes searching fast, why not put one on every column?",
+   "t": "The price of an index",
+   "zone": "query"
+  },
+  {
+   "a": "A shape for text. A program can search for everything that fits it, not just for one fixed word.",
+   "cat": "cs",
+   "id": "regex.what",
+   "q": "What is a regular expression (regex)?",
+   "t": "regex",
+   "zone": "regex"
+  },
+  {
+   "a": "Any one character (normally not a line break). `w.en` matches *wren*, but not *wen*.",
+   "cat": "cs",
+   "id": "regex.any",
+   "q": "In a regex, what does a dot `.` match?",
+   "t": "the dot",
+   "zone": "regex"
+  },
+  {
+   "a": "With a backslash: `1\\.5`. A bare dot matches any character.",
+   "cat": "cs",
+   "id": "regex.realdot",
+   "q": "In a regex, how do you match a real dot, as in 1.5?",
+   "t": "a real dot",
+   "zone": "regex"
+  },
+  {
+   "a": "One or more digits in a row: a whole number such as 12. `[0-9]` alone is a single digit.",
+   "cat": "cs",
+   "id": "regex.class",
+   "q": "What does the regex `[0-9]+` match?",
+   "t": "character class",
+   "zone": "regex"
+  },
+  {
+   "a": "`o+`: one or more. `o*`: any number, even none. `o?`: one or none.",
+   "cat": "cs",
+   "id": "regex.repeat",
+   "q": "In a regex, how do `o+`, `o*` and `o?` differ?",
+   "t": "+ * ?",
+   "zone": "regex"
+  },
+  {
+   "a": "`^` is the start of the line, `$` its end. `^owl$` matches a line that is just *owl*.",
+   "cat": "cs",
+   "id": "regex.anchors",
+   "q": "In a regex, what do `^` and `$` mean?",
+   "t": "^ and $",
+   "zone": "regex"
+  },
+  {
+   "a": "`-E` allows the full regex signs, such as `+` and `?`. `-c` prints how many lines match, not the lines.",
+   "cat": "terminal",
+   "id": "regex.grep",
+   "q": "What do `-E` and `-c` do in `grep -E -c '[0-9]+$' log.txt`?",
+   "t": "grep -E -c",
+   "zone": "regex"
+  },
+  {
+   "a": "`\"3\"`: what the second pair of round brackets matched, as text.",
+   "cat": "python",
+   "id": "regex.group",
+   "q": "In Python, after `m = re.search(\"([a-z]+) ([0-9]+)\", \"owl 3\")`, what is `m.group(2)`?",
+   "t": "groups",
+   "zone": "regex"
+  },
+  {
+   "a": "On every line, it replaces the first `555-` and the four characters after it with *hidden*. The old half of `:s` is a regex.",
+   "cat": "vim",
+   "id": "regex.vimsub",
+   "q": "In Vim, what does `:%s/555-..../hidden/` do?",
+   "t": "pattern in :%s",
+   "zone": "regex"
+  },
+  {
+   "a": "`.*` is greedy: it takes as much as it can. `.*?` is lazy: it stops as soon as the rest fits.",
+   "cat": "cs",
+   "id": "regex.lazy",
+   "q": "In a regex, how do `.*` and `.*?` differ?",
+   "t": "greedy and lazy",
+   "zone": "regex"
+  },
+  {
+   "a": "Writing a run of equal things as a count and the thing: WWWWBBB becomes 4W3B. It is good for plain pictures and bad for ordinary text.",
+   "cat": "cs",
+   "id": "bottle.rle",
+   "q": "What is run-length coding?",
+   "t": "Run-length coding",
+   "zone": "bottle"
+  },
+  {
+   "a": "You get back exactly what you put in, bit for bit. No method can shrink every file: there are fewer short files than long ones.",
+   "cat": "cs",
+   "id": "bottle.lossless",
+   "q": "What does lossless compression mean, and can it shrink every file?",
+   "t": "Lossless",
+   "zone": "bottle"
+  },
+  {
+   "a": "`gzip notes.txt` puts notes.txt.gz in its place, and `gunzip notes.txt.gz` brings the file back. Repeats shrink well, random data not at all.",
+   "cat": "terminal",
+   "id": "bottle.gzip",
+   "q": "In a shell, how do you compress a file and get it back?",
+   "t": "gzip",
+   "zone": "bottle"
+  },
+  {
+   "a": "E is the most common letter in English. Short codes for common things make the whole message shorter.",
+   "cat": "cs",
+   "id": "bottle.morse",
+   "q": "Why is the letter E a single dot in Morse code?",
+   "t": "Morse and codes",
+   "zone": "bottle"
+  },
+  {
+   "a": "A code in which no code word is the start of another. Bits can follow each other without gaps and still be read in only one way. Huffman codes are the best known.",
+   "cat": "cs",
+   "id": "bottle.prefix",
+   "q": "What is a prefix code, and what is it good for?",
+   "t": "Prefix codes",
+   "zone": "bottle"
+  },
+  {
+   "a": "One extra bit that makes the number of ones even. It notices one flipped bit, but not two, and it cannot say which bit it was.",
+   "cat": "cs",
+   "id": "bottle.parity",
+   "q": "What is a parity bit, and what does it miss?",
+   "t": "Parity bit",
+   "zone": "bottle"
+  },
+  {
+   "a": "Send every bit three times and let the majority decide. It works, but the message is three times as long.",
+   "cat": "cs",
+   "id": "bottle.repeat",
+   "q": "What is the simplest code that can repair a flipped bit?",
+   "t": "Say it three times",
+   "zone": "bottle"
+  },
+  {
+   "a": "Three parity bits at places 1, 2 and 4 each watch four of the seven places. The numbers of the ones that fail add up to the place that flipped.",
+   "cat": "cs",
+   "id": "bottle.hamming",
+   "q": "How does a Hamming (7,4) code repair one flipped bit?",
+   "t": "Hamming code",
+   "zone": "bottle"
+  },
+  {
+   "a": "What is more than strictly needed. Compression takes it out to save space, and error correction puts some back to survive damage.",
+   "cat": "cs",
+   "id": "bottle.info",
+   "q": "What is redundancy in a message?",
+   "t": "Redundancy",
+   "zone": "bottle"
+  },
+  {
+   "a": "It carries extra data, an error-correcting code, from which the lost part is worked out. Space probes send their pictures home with codes of this kind.",
+   "cat": "cs",
+   "id": "bottle.space",
+   "q": "Why can a QR code still be read when a corner is dirty?",
+   "t": "Codes that mend",
+   "zone": "bottle"
+  },
+  {
+   "a": "Every letter is moved the same number of steps along the alphabet. The key is that number.",
+   "cat": "cs",
+   "id": "cipher.caesar",
+   "q": "What is a Caesar cipher, and what is its key?",
+   "t": "Caesar shift",
+   "zone": "cipher"
+  },
+  {
+   "a": "Only the key. Assume the enemy knows exactly how the cipher works.",
+   "cat": "cs",
+   "id": "cipher.kerckhoffs",
+   "q": "What must stay secret for a good cipher to be safe?",
+   "t": "Kerckhoffs's principle",
+   "zone": "cipher"
+  },
+  {
+   "a": "Trying every possible key until one fits. The protection is having far too many keys to try.",
+   "cat": "cs",
+   "id": "cipher.brute",
+   "q": "What is a brute-force attack, and what protects against it?",
+   "t": "Brute force",
+   "zone": "cipher"
+  },
+  {
+   "a": "Count the letters. In a long English text the commonest one is most likely E: swapping letters does not hide how often they come.",
+   "cat": "cs",
+   "id": "cipher.freq",
+   "q": "How can you break a cipher that always swaps a letter for the same other letter?",
+   "t": "Frequency analysis",
+   "zone": "cipher"
+  },
+  {
+   "a": "It swaps each letter of the first set for the one in the same place in the second: here small letters become capitals.",
+   "cat": "terminal",
+   "id": "cipher.tr",
+   "q": "In a shell, what does `tr a-z A-Z` do to the text piped into it?",
+   "t": "tr",
+   "zone": "cipher"
+  },
+  {
+   "a": "No. It writes any bytes with plain letters and digits, and anybody can turn it back: there is no key.",
+   "cat": "cs",
+   "id": "cipher.base64",
+   "q": "Is base64 encryption?",
+   "t": "base64",
+   "zone": "cipher"
+  },
+  {
+   "a": "It turns any data into a short fingerprint of fixed length. The same data gives the same hash, a tiny change gives a very different one, and you cannot work back from it.",
+   "cat": "cs",
+   "id": "cipher.hash",
+   "q": "What does a cryptographic hash such as SHA-256 do?",
+   "t": "Hash",
+   "zone": "cipher"
+  },
+  {
+   "a": "It stores a salted hash. When you log in it hashes what you typed in the same way and compares the two.",
+   "cat": "cs",
+   "id": "cipher.never",
+   "q": "How can a website check your password without storing it?",
+   "t": "Checking a password",
+   "zone": "cipher"
+  },
+  {
+   "a": "A random value, different for each user, mixed in before hashing. Equal passwords then get different hashes, and lists of hashes made beforehand are useless.",
+   "cat": "cs",
+   "id": "cipher.salt",
+   "q": "What is a salt, in storing passwords?",
+   "t": "Salt",
+   "zone": "cipher"
+  },
+  {
+   "a": "Every extra character multiplies the number of guesses. 4 digits is 10,000 tries, 12 digits is a million million.",
+   "cat": "cs",
+   "id": "cipher.pin",
+   "q": "Why is a long password so much safer than a short one?",
+   "t": "Length beats cunning",
+   "zone": "cipher"
+  },
+  {
+   "a": "Same gives 0, different gives 1. Doing it twice with the same key gives the original back, so one key both locks and unlocks.",
+   "cat": "cs",
+   "id": "cipher.xor",
+   "q": "What does XOR do with two bits, and why do ciphers love it?",
+   "t": "XOR",
+   "zone": "cipher"
+  },
+  {
+   "a": "Diffie-Hellman: each mixes a private number into a public one and sends the result. Each then mixes their own private number into what they got. Both end with the same key, and listeners cannot undo the mixing.",
+   "cat": "net",
+   "id": "cipher.dh",
+   "q": "How can two strangers agree on a secret key while everybody listens?",
+   "t": "Diffie-Hellman",
+   "zone": "cipher"
+  },
+  {
+   "a": "Encryption makes a message unreadable. Steganography hides that there is a message at all.",
+   "cat": "cs",
+   "id": "cipher.stego",
+   "q": "What is the difference between encryption and steganography?",
+   "t": "Steganography",
+   "zone": "cipher"
+  },
+  {
+   "a": "Only for fun. For anything real, use a well-known library: good ciphers are public and have survived years of experts trying to break them.",
+   "cat": "cs",
+   "id": "cipher.trust",
+   "q": "You need encryption in a program. Should you write your own cipher?",
+   "t": "Do not invent locks",
+   "zone": "cipher"
+  },
+  {
+   "a": "Each gets a short turn. Whoever is not finished goes to the back of the line, so nobody waits for ever.",
+   "cat": "cs",
+   "id": "kitchen.robin",
+   "q": "How does a round robin scheduler share one processor between many programs?",
+   "t": "round robin",
+   "zone": "kitchen"
+  },
+  {
+   "a": "Which one runs now, which memory each may use, and who may touch the disk and the other devices.",
+   "cat": "cs",
+   "id": "kitchen.process",
+   "q": "What does an operating system decide for the programs on a computer?",
+   "t": "operating system",
+   "zone": "kitchen"
+  },
+  {
+   "a": "A bug where the result depends on who happens to be faster. Classic case: two threads read the same number, both change it, and one change is lost.",
+   "cat": "cs",
+   "id": "kitchen.race",
+   "q": "What is a race condition?",
+   "t": "race condition",
+   "zone": "kitchen"
+  },
+  {
+   "a": "A lock that only one thread can hold at a time. The others wait until it is given back. Short for *mutual exclusion*.",
+   "cat": "cs",
+   "id": "kitchen.mutex",
+   "q": "What is a mutex?",
+   "t": "mutex",
+   "zone": "kitchen"
+  },
+  {
+   "a": "It takes the lock, waiting if somebody else has it, runs the indented lines, and gives the lock back, even after an error.",
+   "cat": "python",
+   "id": "kitchen.thread",
+   "q": "In Python, what does `with lock:` do?",
+   "t": "with lock",
+   "zone": "kitchen"
+  },
+  {
+   "a": "Two or more each hold something and wait for what another holds. Nobody lets go, so nobody ever moves.",
+   "cat": "cs",
+   "id": "kitchen.deadlock",
+   "q": "What is a deadlock?",
+   "t": "deadlock",
+   "zone": "kitchen"
+  },
+  {
+   "a": "Everybody takes them in the same fixed order. Then the waiting can never form a circle.",
+   "cat": "cs",
+   "id": "kitchen.ordered",
+   "q": "A program needs several locks at once. Which simple rule prevents deadlock between them?",
+   "t": "lock order",
+   "zone": "kitchen"
+  },
+  {
+   "a": "The *least recently used* item: the one nobody has asked for the longest.",
+   "cat": "cs",
+   "id": "kitchen.lru",
+   "q": "An LRU cache is full and something new comes in. What does it throw out?",
+   "t": "LRU cache",
+   "zone": "kitchen"
+  },
+  {
+   "a": "About 1 nanosecond, 100 nanoseconds, and 100 microseconds. If the first took a second, the last would take more than a day.",
+   "cat": "cs",
+   "id": "kitchen.far",
+   "q": "Roughly how long does a read take from the processor's nearest cache, from memory, and from an SSD?",
+   "t": "how far is the disk",
+   "zone": "kitchen"
+  },
+  {
+   "a": "`wait` stands still until all of them are done. `$!` is the process number of the last one, so `kill $!` stops it.",
+   "cat": "terminal",
+   "id": "kitchen.wait",
+   "q": "In a shell script, how do you wait for background jobs, and how do you stop the last one?",
+   "t": "wait and $!",
+   "zone": "kitchen"
+  },
+  {
+   "a": "0 when both inputs are 1, otherwise 1. It is an AND with a NOT behind it: *not and*.",
+   "cat": "cs",
+   "id": "logic.nand",
+   "q": "What does a NAND gate give?",
+   "t": "NAND",
+   "zone": "logic"
+  },
+  {
+   "a": "Because every other logic gate can be built from NANDs alone. NOT, for one, is a NAND with the same bit on both inputs.",
+   "cat": "cs",
+   "id": "logic.universal",
+   "q": "Why is NAND called a universal gate?",
+   "t": "A universal gate",
+   "zone": "logic"
+  },
+  {
+   "a": "\"Not (not a and not b)\": at least one is on, when they are not both off. This is one of De Morgan's laws, and it tidies up many an `if`.",
+   "cat": "cs",
+   "id": "logic.demorgan",
+   "q": "How can you say \"a or b\" with only *not* and *and*?",
+   "t": "De Morgan's law",
+   "zone": "logic"
+  },
+  {
+   "a": "XOR, the exclusive or, gives 0 when both inputs are 1. OR gives 1 there. For the other inputs they agree.",
+   "cat": "cs",
+   "id": "logic.xor",
+   "q": "What is the difference between OR and XOR?",
+   "t": "XOR",
+   "zone": "logic"
+  },
+  {
+   "a": "XOR gives the sum bit and AND gives the carry: 1 + 1 is binary 10. Together they are a *half adder*.",
+   "cat": "cs",
+   "id": "logic.half",
+   "q": "Which two logic gates add two single bits?",
+   "t": "Half adder",
+   "zone": "logic"
+  },
+  {
+   "a": "By feeding outputs back in as inputs: two gates that hold each other in place. That loop is a *latch*, and with a clock signal added it becomes a *flip-flop*.",
+   "cat": "cs",
+   "id": "logic.latch",
+   "q": "Plain logic gates have no memory. How can a circuit made of them remember a bit?",
+   "t": "How a circuit remembers",
+   "zone": "logic"
+  },
+  {
+   "a": "One full adder for each column, from the right. Each adds two bits and the carry from the column before, and passes its own carry on: a *ripple-carry adder*.",
+   "cat": "cs",
+   "id": "logic.full",
+   "q": "How does a simple circuit add two binary numbers of many bits?",
+   "t": "Adding bytes",
+   "zone": "logic"
+  },
+  {
+   "a": "0. The answer needs a ninth bit, and there is none, so the last carry is lost. This is called *overflow*.",
+   "cat": "cs",
+   "id": "logic.overflow",
+   "q": "In one unsigned byte, what is 255 + 1?",
+   "t": "Overflow",
+   "zone": "logic"
+  },
+  {
+   "a": "A tiny, very fast store inside the CPU itself, which holds the values it is working on right now.",
+   "cat": "cs",
+   "id": "logic.register",
+   "q": "What is a register in a CPU?",
+   "t": "Register",
+   "zone": "logic"
+  },
+  {
+   "a": "A *conditional jump*: an instruction that goes back to an earlier one, but only while some condition holds, such as \"the register is not 0\".",
+   "cat": "cs",
+   "id": "logic.jump",
+   "q": "A CPU has no `while` and no `for`. What does a loop become?",
+   "t": "What a loop really is",
+   "zone": "logic"
+  },
+  {
+   "a": "As 11111111, the same bits as 255. Add 1 and it overflows to 0, just as -1 should, so one adder does for plus and minus. The system is called *two's complement*.",
+   "cat": "cs",
+   "id": "logic.minus",
+   "q": "How does a computer write -1 in one byte, and why?",
+   "t": "Two's complement",
+   "zone": "logic"
+  },
+  {
+   "a": "Fetch, decode, execute: read the next instruction, work out what it means, do it.",
+   "cat": "cs",
+   "id": "logic.cycle",
+   "q": "Which three steps does a CPU repeat for every instruction?",
+   "t": "What a CPU does",
+   "zone": "logic"
+  },
+  {
+   "a": "The ticks of its clock: three billion a second. The clock is a signal that goes on and off, and the parts of the chip keep in step with it.",
+   "cat": "cs",
+   "id": "logic.ghz",
+   "q": "A processor runs at 3 GHz. What does that count?",
+   "t": "Gigahertz",
+   "zone": "logic"
+  },
+  {
+   "a": "They count the seconds since 1970 in a signed 32-bit number. On 19 January 2038 it is full, overflows to a negative number, and the date jumps back to 1901.",
+   "cat": "cs",
+   "id": "logic.y2038",
+   "q": "What goes wrong with some computer clocks in January 2038?",
+   "t": "The year 2038 problem",
+   "zone": "logic"
+  },
+  {
+   "a": "Read the input, move everything, draw the screen.",
+   "cat": "cs",
+   "id": "arcade.loop",
+   "q": "Which three things does a video game do in every frame, over and over?",
+   "t": "the game loop",
+   "zone": "arcade"
+  },
+  {
+   "a": "Each frame `x += dx`. At a wall, `dx = -dx` turns it round.",
+   "cat": "cs",
+   "id": "arcade.velocity",
+   "q": "In a game, a ball has a place `x` and a step `dx`. How does it move, and how does it bounce off a wall?",
+   "t": "velocity",
+   "zone": "arcade"
+  },
+  {
+   "a": "A small picture, a grid of pixels, that moves about the screen.",
+   "cat": "cs",
+   "id": "arcade.sprite",
+   "q": "What is a sprite in a computer game?",
+   "t": "sprite",
+   "zone": "arcade"
+  },
+  {
+   "a": "Sideways, each must start before the other ends. The same must hold up and down.",
+   "cat": "cs",
+   "id": "arcade.boxes",
+   "q": "How does a game test whether two upright boxes overlap?",
+   "t": "collision",
+   "zone": "arcade"
+  },
+  {
+   "a": "`y += speed`, then `speed -= gravity`. Speed changes the place, gravity changes the speed.",
+   "cat": "cs",
+   "id": "arcade.gravity",
+   "q": "Which two lines, run every frame, make a jump in a game curve like a real one?",
+   "t": "gravity in a game",
+   "zone": "arcade"
+  },
+  {
+   "a": "Each step adds a new head and removes the last bit of tail. To grow, it keeps the tail for one step.",
+   "cat": "cs",
+   "id": "arcade.snake",
+   "q": "In the game Snake, how does the snake move if it is a list of squares, and how does it grow?",
+   "t": "how Snake moves",
+   "zone": "arcade"
+  },
+  {
+   "a": "`r * w + c`, counting from 0. One row down is `+ w`.",
+   "cat": "cs",
+   "id": "arcade.memory",
+   "q": "A grid is kept as one long list, row after row, `w` squares to a row. At which place is row `r`, column `c`?",
+   "t": "a grid in one list",
+   "zone": "arcade"
+  },
+  {
+   "a": "`words.sort(key=len, reverse=True)`. The key is a function, handed over without brackets.",
+   "cat": "python",
+   "id": "arcade.key",
+   "q": "In Python, how do you sort a list of words by length, longest first?",
+   "t": "sort with a key",
+   "zone": "arcade"
+  },
+  {
+   "a": "Always leave a multiple of 4. Then whatever they take, you can make it 4 together.",
+   "cat": "cs",
+   "id": "arcade.nim",
+   "q": "Players take 1, 2 or 3 matches in turn, and the last match wins. What is the winning plan?",
+   "t": "solved games",
+   "zone": "arcade"
+  },
+  {
+   "a": "A base case it can answer without a call, and calls that each get closer to it.",
+   "cat": "cs",
+   "id": "arcade.recursion",
+   "q": "A function that calls itself needs two things to come to an end. Which?",
+   "t": "recursion",
+   "zone": "arcade"
+  },
+  {
+   "a": "It plays every line to the end. On its own turn it takes the highest score, on the other player's turn the lowest.",
+   "cat": "cs",
+   "id": "arcade.minimax",
+   "q": "How does the minimax method choose a move in a two-player game?",
+   "t": "minimax",
+   "zone": "arcade"
+  },
+  {
+   "a": "There are far too many possible games to try them all. Chess programs look some moves ahead and estimate the rest.",
+   "cat": "cs",
+   "id": "arcade.tree",
+   "q": "Minimax solves noughts and crosses. Why can it not simply solve chess?",
+   "t": "too many games",
+   "zone": "arcade"
+  },
+  {
+   "a": "You lose 1 coin in 6 on average: six bets cost 6 coins and bring back 5.",
+   "cat": "cs",
+   "id": "arcade.house",
+   "q": "You bet 1 coin on one number of a fair die. If it comes up you get 5 coins back. What happens in the long run?",
+   "t": "why the house wins",
+   "zone": "arcade"
+  },
+  {
+   "a": "A program that reads another program and does what it says, straight away. `python3` is one.",
+   "cat": "cs",
+   "id": "babel.dragoman",
+   "q": "What is an interpreter, in programming?",
+   "t": "interpreter",
+   "zone": "babel"
+  },
+  {
+   "a": "Text, tokens, tree, run. The text is cut into tokens, the tokens become a tree, and that is carried out.",
+   "cat": "cs",
+   "id": "babel.interpreter",
+   "q": "Which four stations does a program go through in a language like Python?",
+   "t": "the way of a program",
+   "zone": "babel"
+  },
+  {
+   "a": "The smallest piece of the text that means something: `12`, `+`, a name. `12+n` is three tokens.",
+   "cat": "cs",
+   "id": "babel.token",
+   "q": "What is a token in a programming language?",
+   "t": "token",
+   "zone": "babel"
+  },
+  {
+   "a": "A number goes on the stack. A sign takes the top two off and puts the answer on. So 3, then 4, then 7. Such orders never need brackets.",
+   "cat": "cs",
+   "id": "babel.stackmachine",
+   "q": "How does a stack machine work out `3 4 +`?",
+   "t": "stack machine",
+   "zone": "babel"
+  },
+  {
+   "a": "The `+`. The top works last: it has to wait until its branches, here 2 and `3 * 4`, are finished.",
+   "cat": "cs",
+   "id": "babel.tree",
+   "q": "In a syntax tree for `2 + 3 * 4`, which sign is at the top, and why?",
+   "t": "syntax tree",
+   "zone": "babel"
+  },
+  {
+   "a": "With two functions. One reads a sum: terms with `+` between. It calls the other, which reads a term: numbers with `*` between.",
+   "cat": "cs",
+   "id": "babel.precedence",
+   "q": "How does a simple parser make `*` go before `+`?",
+   "t": "times before plus",
+   "zone": "babel"
+  },
+  {
+   "a": "In a dict: the name is the key. `n = 3` puts a value in, and using `n` looks it up.",
+   "cat": "cs",
+   "id": "babel.memory",
+   "q": "How can a simple interpreter store variables?",
+   "t": "where variables live",
+   "zone": "babel"
+  },
+  {
+   "a": "`[\"12\", \"3\"]`: a list of every piece of the text that matches the pattern.",
+   "cat": "python",
+   "id": "babel.regex",
+   "q": "In Python, what does `re.findall(\"[0-9]+\", \"up 12, down 3\")` give?",
+   "t": "re.findall",
+   "zone": "babel"
+  },
+  {
+   "a": "`[a-z]` is one letter from a to z. `+` means one or more of what is before it. `|` means or.",
+   "cat": "cs",
+   "id": "babel.regplus",
+   "q": "In a regular expression, what do `[a-z]`, `+` and `|` mean?",
+   "t": "reading a pattern",
+   "zone": "babel"
+  },
+  {
+   "a": "Where it went wrong, what was wrong, and if possible how to fix it: `line 2: dwon? Did you mean down?`",
+   "cat": "cs",
+   "id": "babel.error",
+   "q": "What does a good error message tell you?",
+   "t": "a good error message",
+   "zone": "babel"
+  },
+  {
+   "a": "A function that calls itself, each time on a smaller piece, until the piece is small enough to do directly.",
+   "cat": "cs",
+   "id": "babel.recursion",
+   "q": "What is recursion?",
+   "t": "recursion",
+   "zone": "babel"
+  },
+  {
+   "a": "`[\"c\", \"d\"]`: everything from place 2 to the end. It works on strings too: `\"R12\"[1:]` is `\"12\"`.",
+   "cat": "python",
+   "id": "babel.slice",
+   "q": "In Python, what is `w[2:]` when `w` is `[\"a\", \"b\", \"c\", \"d\"]`?",
+   "t": "the rest of a list",
+   "zone": "babel"
+  },
+  {
+   "a": "20 further. Line `y`, column `x` is at place `y * 20 + x`. Screens and pictures are often stored this way.",
+   "cat": "cs",
+   "id": "babel.flat",
+   "q": "A picture is stored as one long row, 20 spots to a line. How far is it to the spot just below?",
+   "t": "a flat grid",
+   "zone": "babel"
+  },
+  {
+   "a": "A compiler translates the whole program into another language first. An interpreter carries it out as it reads. Python does some of both.",
+   "cat": "cs",
+   "id": "babel.magic",
+   "q": "What is the difference between a compiler and an interpreter?",
+   "t": "interpreter or compiler",
+   "zone": "babel"
+  },
+  {
    "a": "A small exercise solved for the practice of it, often more than once. The word comes from martial arts: a set of moves repeated until they need no thought.",
    "cat": "cs",
    "id": "kata.kata",
@@ -2702,6 +4040,350 @@
    "q": "How can you find the item that fills more than half of a list, remembering only two things?",
    "t": "The majority vote",
    "zone": "kata"
+  },
+  {
+   "a": "With a sum that turns the last number into the next, such as `x = (x * 75 + 74) % 65537`. They look random but follow a fixed order, so they are called *pseudo-random*.",
+   "cat": "cs",
+   "id": "life.prng",
+   "q": "How does an ordinary program make \"random\" numbers?",
+   "t": "Pseudo-random numbers",
+   "zone": "life"
+  },
+  {
+   "a": "The number it starts from. The same seed gives the same numbers every time, so a result, or a bug, can be made to happen again.",
+   "cat": "cs",
+   "id": "life.seed",
+   "q": "What is the *seed* of a random number generator, and why would you set it yourself?",
+   "t": "The seed",
+   "zone": "life"
+  },
+  {
+   "a": "A path made of steps that are each chosen by chance, such as one left or one right. It is used to model things like drifting particles and prices.",
+   "cat": "cs",
+   "id": "life.walk",
+   "q": "What is a *random walk*?",
+   "t": "Random walk",
+   "zone": "life"
+  },
+  {
+   "a": "A row or grid of cells where each cell's next state follows from its own state and its neighbours', by one rule for all. Rule 90 and the Game of Life are famous ones.",
+   "cat": "cs",
+   "id": "life.automaton",
+   "q": "What is a *cellular automaton*?",
+   "t": "Cellular automaton",
+   "zone": "life"
+  },
+  {
+   "a": "`(i + 1) % len(items)`. The `%` turns the place just past the end into 0.",
+   "cat": "python",
+   "id": "life.ring",
+   "q": "How do you step to the next place in a list so that after the last comes the first?",
+   "t": "A list as a ring",
+   "zone": "life"
+  },
+  {
+   "a": "The cell in row 2, column 5, both counted from 0. `grid[2]` picks the row, `[5]` picks from that row. Row first, then column.",
+   "cat": "python",
+   "id": "life.grid",
+   "q": "In Python, `grid` is a list of rows. What is `grid[2][5]`?",
+   "t": "Rows and columns",
+   "zone": "life"
+  },
+  {
+   "a": "With 3 live neighbours a cell is alive next. With 2 it stays as it is. With any other number it is dead.",
+   "cat": "cs",
+   "id": "life.rule",
+   "q": "What are the rules of Conway's Game of Life?",
+   "t": "The Game of Life",
+   "zone": "life"
+  },
+  {
+   "a": "When many simple parts following simple rules make something complex that no single rule mentions, such as a flock of birds, or a glider in the Game of Life.",
+   "cat": "cs",
+   "id": "life.emerge",
+   "q": "What is *emergence*?",
+   "t": "Emergence",
+   "zone": "life"
+  },
+  {
+   "a": "`Ctrl-v`, move down to select a block, then `I`, type the text and press `Esc`. It appears on every line of the block.",
+   "cat": "vim",
+   "id": "life.blockinsert",
+   "q": "In Vim, how do you type the same text in front of many lines at once?",
+   "t": "Block insert",
+   "zone": "life"
+  },
+  {
+   "a": "For each point `c`, start with `z = 0` and repeat `z = z * z + c`. If `z` stays within 2 of the middle for ever, `c` is in the set. The shades show how soon the others get away.",
+   "cat": "cs",
+   "id": "life.mandelbrot",
+   "q": "How is a picture of the Mandelbrot set made?",
+   "t": "The Mandelbrot set",
+   "zone": "life"
+  },
+  {
+   "a": "A process where the next step is picked by chance and depends only on where you are now. One that picks each word from those that followed the last word can babble whole sentences.",
+   "cat": "cs",
+   "id": "life.markov",
+   "q": "What is a *Markov chain*?",
+   "t": "Markov chain",
+   "zone": "life"
+  },
+  {
+   "a": "It predicts what is likely to come next after everything so far, adds that, and does it again and again.",
+   "cat": "cs",
+   "id": "life.llm",
+   "q": "In one sentence, how does a language model write text?",
+   "t": "Language models",
+   "zone": "life"
+  },
+  {
+   "a": "It learned which words are *likely* to follow, not which statements are true. So check the facts.",
+   "cat": "cs",
+   "id": "life.fluent",
+   "q": "Why can a language model state something false in a perfectly smooth sentence?",
+   "t": "Smooth is not true",
+   "zone": "life"
+  },
+  {
+   "a": "`items[seed % len(items)]`. The remainder is always a place that exists in the list.",
+   "cat": "python",
+   "id": "life.pick",
+   "q": "You have a big pseudo-random number `seed`. How do you use it to pick an item from a list?",
+   "t": "A pick from a list",
+   "zone": "life"
+  },
+  {
+   "a": "Solving a problem by solving a smaller copy of the same problem. In code: a function that calls itself.",
+   "cat": "cs",
+   "id": "mirror.recursion",
+   "q": "What is recursion?",
+   "t": "Recursion",
+   "zone": "mirror"
+  },
+  {
+   "a": "A *base case*, small enough to answer straight away, and a step that brings each call *closer* to it.",
+   "cat": "cs",
+   "id": "mirror.base",
+   "q": "Which two things does every recursive function need?",
+   "t": "Base case",
+   "zone": "mirror"
+  },
+  {
+   "a": "Pretend the call on the smaller problem already works. Then write only the one step that turns its answer into yours.",
+   "cat": "cs",
+   "id": "mirror.shape",
+   "q": "What is the trick to writing a recursive function without getting dizzy?",
+   "t": "Trust the smaller answer",
+   "zone": "mirror"
+  },
+  {
+   "a": "The pile of function calls that have started and not finished. The newest is on top and finishes first. Each call keeps its own variables.",
+   "cat": "cs",
+   "id": "mirror.stack",
+   "q": "What is the call stack?",
+   "t": "The call stack",
+   "zone": "mirror"
+  },
+  {
+   "a": "Something whose parts have the same shape as the whole: a folder with folders in it. A function that handles one part can call itself on the parts inside.",
+   "cat": "cs",
+   "id": "mirror.tree",
+   "q": "What is a tree in computer science, and why does recursion suit it?",
+   "t": "Trees",
+   "zone": "mirror"
+  },
+  {
+   "a": "`find attic -name \"*.txt\"`. The quotes keep the shell from filling in the star itself.",
+   "cat": "terminal",
+   "id": "mirror.find",
+   "q": "In the terminal, how do you find every `.txt` file in a folder `attic` and all the folders inside it?",
+   "t": "find",
+   "zone": "mirror"
+  },
+  {
+   "a": "A shape made of smaller copies of itself, such as a fern, or the *Sierpinski triangle*: a triangle of three triangles of three triangles.",
+   "cat": "cs",
+   "id": "mirror.fractal",
+   "q": "What is a fractal?",
+   "t": "Fractals",
+   "zone": "mirror"
+  },
+  {
+   "a": "A function kept calling itself, about a thousand calls deep. Usually the base case is missing, or the calls never get closer to it.",
+   "cat": "python",
+   "id": "mirror.error",
+   "q": "What does `RecursionError: maximum recursion depth exceeded` tell you in Python?",
+   "t": "RecursionError",
+   "zone": "mirror"
+  },
+  {
+   "a": "Writing down each answer the first time, and looking it up after that. It can turn millions of repeated calls into a few dozen.",
+   "cat": "cs",
+   "id": "mirror.memo",
+   "q": "What is memoisation?",
+   "t": "Memoisation",
+   "zone": "mirror"
+  },
+  {
+   "a": "`from functools import lru_cache`, then the line `@lru_cache(maxsize=None)` right above its `def`.",
+   "cat": "python",
+   "id": "mirror.lru",
+   "q": "In Python, how do you make a function remember its answers without writing the dict yourself?",
+   "t": "lru_cache",
+   "zone": "mirror"
+  },
+  {
+   "a": "Things joined by lines: rooms and doors, people and friendships. In a dict each thing is a key, and its value is the list of its neighbours.",
+   "cat": "cs",
+   "id": "mirror.graph",
+   "q": "What is a graph in computer science, and how can a dict hold one?",
+   "t": "Graph",
+   "zone": "mirror"
+  },
+  {
+   "a": "*Flood fill*: colour this cell, then do the same for each neighbour that still has the old colour. Going as deep as it can before turning back is called *depth-first search*.",
+   "cat": "cs",
+   "id": "mirror.flood",
+   "q": "How does the paint bucket in a drawing program work?",
+   "t": "Flood fill",
+   "zone": "mirror"
+  },
+  {
+   "a": "*Breadth-first search*: look at everything one step away, then two steps, then three, with a *queue* to keep the order fair. The first time you reach the goal is by a shortest way.",
+   "cat": "cs",
+   "id": "mirror.bfs",
+   "q": "How do you find the route with the *fewest steps* through a maze?",
+   "t": "Breadth-first search",
+   "zone": "mirror"
+  },
+  {
+   "a": "*GNU's Not Unix*. The G stands for GNU, so the name contains itself: a recursive joke. GNU is a collection of free software, begun in 1983.",
+   "cat": "cs",
+   "id": "mirror.acronym",
+   "q": "What does GNU stand for?",
+   "t": "GNU",
+   "zone": "mirror"
+  },
+  {
+   "a": "Ordinarily a person writes the rules. In machine learning a person brings *examples*, and the program adjusts its own numbers until they fit.",
+   "cat": "cs",
+   "id": "neuron.ml",
+   "q": "How does machine learning differ from ordinary programming?",
+   "t": "Machine learning",
+   "zone": "neuron"
+  },
+  {
+   "a": "It measures the gap to every example it knows, and gives the new thing the label of the closest one.",
+   "cat": "cs",
+   "id": "neuron.near",
+   "q": "How does the *nearest neighbour* method decide what a new thing is?",
+   "t": "Nearest neighbour",
+   "zone": "neuron"
+  },
+  {
+   "a": "The right answer that comes with an example, such as \"boat\" with a picture of a boat. The program learns by comparing its guess with it.",
+   "cat": "cs",
+   "id": "neuron.label",
+   "q": "In machine learning, what is a *label*?",
+   "t": "Labelled data",
+   "zone": "neuron"
+  },
+  {
+   "a": "It multiplies each input by a *weight* and adds it all up. The simplest kind then says 1 if the total is above 0, else 0.",
+   "cat": "cs",
+   "id": "neuron.neuron",
+   "q": "What does an artificial neuron work out?",
+   "t": "An artificial neuron",
+   "zone": "neuron"
+  },
+  {
+   "a": "A number added whatever the inputs are: the weight of an input that is always 1. It sets how easily the neuron says yes.",
+   "cat": "cs",
+   "id": "neuron.bias",
+   "q": "What is the *bias* of an artificial neuron?",
+   "t": "Bias of a neuron",
+   "zone": "neuron"
+  },
+  {
+   "a": "Each weight moves by `(wanted - guess) * input`. A right guess changes nothing, and an input of 0 leaves its weight alone.",
+   "cat": "cs",
+   "id": "neuron.perceptron",
+   "q": "How does a perceptron, a single neuron, learn from a mistake?",
+   "t": "The perceptron rule",
+   "zone": "neuron"
+  },
+  {
+   "a": "One pass over all the training examples. Learning usually takes many.",
+   "cat": "cs",
+   "id": "neuron.epoch",
+   "q": "In machine learning, what is an *epoch*?",
+   "t": "Epoch",
+   "zone": "neuron"
+  },
+  {
+   "a": "\"One or the other, but not both\", called *xor*. Neurons in layers can learn it.",
+   "cat": "cs",
+   "id": "neuron.xor",
+   "q": "Name a simple rule of two inputs that a single neuron cannot learn.",
+   "t": "What one neuron cannot do",
+   "zone": "neuron"
+  },
+  {
+   "a": "A dip where every small step goes up, though there is a deeper valley elsewhere. Always walking downhill can get stuck in one.",
+   "cat": "cs",
+   "id": "neuron.local",
+   "q": "What is a *local minimum*?",
+   "t": "Local minimum",
+   "zone": "neuron"
+  },
+  {
+   "a": "It measures the slope of the error at that spot and takes a step against it, downhill, again and again.",
+   "cat": "cs",
+   "id": "neuron.gradient",
+   "q": "How does *gradient descent* find a good value for a number?",
+   "t": "Gradient descent",
+   "zone": "neuron"
+  },
+  {
+   "a": "It is the size of the steps downhill. Too big: you leap over the valley and may never settle. Too small: it takes ages.",
+   "cat": "cs",
+   "id": "neuron.rate",
+   "q": "What goes wrong if the *learning rate* is too big, or too small?",
+   "t": "Learning rate",
+   "zone": "neuron"
+  },
+  {
+   "a": "Learning the examples by heart, quirks and all, instead of what they have in common. Such a model does well on them and badly on anything new.",
+   "cat": "cs",
+   "id": "neuron.overfit",
+   "q": "What is *overfitting*?",
+   "t": "Overfitting",
+   "zone": "neuron"
+  },
+  {
+   "a": "To test it on things it has never seen. That shows whether it learned something, or only has a good memory.",
+   "cat": "cs",
+   "id": "neuron.test",
+   "q": "Why keep some examples back when you train a model?",
+   "t": "Test data",
+   "zone": "neuron"
+  },
+  {
+   "a": "Billions of numbers called *weights*, nudged until they predicted the next *token* (a word or a piece of one) well. Not a list of facts to look up.",
+   "cat": "cs",
+   "id": "neuron.model",
+   "q": "What does a large language model consist of, once it is trained?",
+   "t": "Inside a language model",
+   "zone": "neuron"
+  },
+  {
+   "a": "That the square does not help to tell them apart, for instance because it is the same in both.",
+   "cat": "cs",
+   "id": "neuron.weights",
+   "q": "A neuron learned to tell two pictures apart. What does a weight of 0 for one square mean?",
+   "t": "Reading the weights",
+   "zone": "neuron"
   }
  ],
  "pets": [
@@ -2927,6 +4609,216 @@
    "id": "port",
    "name": "Port the puffin",
    "zone": "lighthouse"
+  },
+  {
+   "art": [
+    "  ___  |>",
+    " (o.o) | ",
+    " ( U ) | ",
+    "^^^^^^^^^"
+   ],
+   "fact": "A macro is a row of keys you record once and play back as often as you like.",
+   "glyph": "ñ",
+   "how": "Digs up the greens of the Vim Golf Links.",
+   "id": "macro",
+   "name": "Macro the gopher",
+   "zone": "golf"
+  },
+  {
+   "art": [
+    "     _   ",
+    " \\__(.)> ",
+    "  \\___)  ",
+    " ~~~~~~~ "
+   ],
+   "fact": "Explain your code to a rubber duck, line by line, and you often hear the bug yourself.",
+   "glyph": "ú",
+   "how": "Listens to everybody in the Bug Jungle.",
+   "id": "rubber",
+   "name": "Rubber the duck",
+   "zone": "bugs"
+  },
+  {
+   "art": [
+    "  n___n  ",
+    " / o o \\ ",
+    "(  . .  )",
+    " \\_____/ "
+   ],
+   "fact": "A heap is a tree that keeps the smallest thing on top, ready to be taken.",
+   "glyph": "á",
+   "how": "Wallows between the stacks of Crate Harbour.",
+   "id": "heap",
+   "name": "Heap the hippo",
+   "zone": "crates"
+  },
+  {
+   "art": [
+    "<==(o)   ",
+    "    \\\\__ ",
+    "    (___>",
+    "     ||  "
+   ],
+   "fact": "An index is a sorted list on the side, so a database need not read every row.",
+   "glyph": "í",
+   "how": "Stands very still on Query Quay.",
+   "id": "index",
+   "name": "Index the heron",
+   "zone": "query"
+  },
+  {
+   "art": [
+    "  .---.  ",
+    " U(o.o)U ",
+    "  ( # )  ",
+    "   \"U\"   "
+   ],
+   "fact": "A hash is a short fingerprint of anything at all. Nobody can turn it back.",
+   "glyph": "à",
+   "how": "Sniffs out secrets on Cipher Cay.",
+   "id": "hash",
+   "name": "Hash the hound",
+   "zone": "cipher"
+  },
+  {
+   "art": [
+    "  (\\ /)  ",
+    "  (0.1)  ",
+    "  (> <)  ",
+    " (\")_(\") "
+   ],
+   "fact": "A flip-flop is a circuit that remembers one bit. The fastest memory in a computer is made of them.",
+   "glyph": "ì",
+   "how": "Hops between 0 and 1 on Clockwork Isle.",
+   "id": "flip",
+   "name": "Flip the rabbit",
+   "zone": "logic"
+  },
+  {
+   "art": [
+    " (o)_(o) ",
+    "  \\ - /  ",
+    " ~/( )\\~ ",
+    "   (_)~@ "
+   ],
+   "fact": "A fractal is a shape made of smaller copies of itself.",
+   "glyph": "â",
+   "how": "Climbs the glass in the Mirror Maze.",
+   "id": "fractal",
+   "name": "Fractal the gecko",
+   "zone": "mirror"
+  },
+  {
+   "art": [
+    "   o o   ",
+    " .-'\"'-. ",
+    "<_______>",
+    "    \\~~  "
+   ],
+   "fact": "A glider is five cells that crawl across the Game of Life for ever.",
+   "glyph": "ý",
+   "how": "Drifts across the Living Reef.",
+   "id": "glider",
+   "name": "Glider the ray",
+   "zone": "life"
+  },
+  {
+   "art": [
+    "  _   _  ",
+    " (o)-(o) ",
+    "(  ===  )",
+    " ^^   ^^ "
+   ],
+   "fact": "A token is the smallest piece of a program that means something: a word, a number, a `+`.",
+   "glyph": "ó",
+   "how": "Sits at the foot of Babel Rock.",
+   "id": "token",
+   "name": "Token the toad",
+   "zone": "babel"
+  },
+  {
+   "art": [
+    " __---__ ",
+    "( (o o) )",
+    " \\_) (_/ ",
+    "   (_,   "
+   ],
+   "fact": "An epoch is one pass over all the examples. An elephant never forgets a single one.",
+   "glyph": "è",
+   "how": "Remembers every boat in Brainwave Bay.",
+   "id": "epoch",
+   "name": "Epoch the elephant",
+   "zone": "neuron"
+  },
+  {
+   "art": [
+    "   ____  ",
+    "  /  (o)>",
+    " (@)__\\  ",
+    " ==\"\"==\"="
+   ],
+   "fact": "A raster is a picture made of rows of dots, like the one on your screen.",
+   "glyph": "ÿ",
+   "how": "Changes colour in the jars of Pixel Peninsula.",
+   "id": "raster",
+   "name": "Raster the chameleon",
+   "zone": "pixel"
+  },
+  {
+   "art": [
+    "   ____  ",
+    "  /||||\\n",
+    " /_||||o>",
+    "   u  u  "
+   ],
+   "fact": "To zip a file is to roll it up small. Unzip it, and every single bit is back where it was.",
+   "glyph": "æ",
+   "how": "Curls up in the shed at Bottle Post Bay.",
+   "id": "zip",
+   "name": "Zip the armadillo",
+   "zone": "bottle"
+  },
+  {
+   "art": [
+    "  .---.  ",
+    " ( o.o ) ",
+    "  )   (o ",
+    "  (_|_)| "
+   ],
+   "fact": "A mutex is a lock that only one can hold at a time. Short for mutual exclusion.",
+   "glyph": "ð",
+   "how": "Guards the egg shelf on Kitchen Island.",
+   "id": "mutex",
+   "name": "Mutex the meerkat",
+   "zone": "kitchen"
+  },
+  {
+   "art": [
+    "   __    ",
+    "  ( ^)===",
+    "   ) \\_/ ",
+    "  (__)   "
+   ],
+   "fact": "In a regex, `.*` takes all it can get. Add a `?` and it takes as little as will do.",
+   "glyph": "þ",
+   "how": "Lives on Regex Ridge, near the sandwiches.",
+   "id": "greedy",
+   "name": "Greedy the pelican",
+   "zone": "regex"
+  },
+  {
+   "art": [
+    " /\\   /\\ ",
+    "( o . o )",
+    " \\_ v _/ ",
+    "  (___)~~"
+   ],
+   "fact": "A sprite is a small picture that moves about in a game.",
+   "glyph": "š",
+   "how": "Flickers between the screens of Arcade Pier.",
+   "id": "sprite",
+   "name": "Sprite the fox",
+   "zone": "arcade"
   }
  ],
  "titles": [
@@ -3905,6 +5797,782 @@
   {
    "challenges": [
     {
+     "id": "golf.dress",
+     "name": "Hole 1: The Dress Code",
+     "type": "edit"
+    },
+    {
+     "id": "golf.putt",
+     "name": "Hole 2: The Long Putt",
+     "type": "trial"
+    },
+    {
+     "id": "golf.vermin",
+     "name": "Hole 3: A Rude Notice",
+     "type": "edit"
+    },
+    {
+     "id": "golf.grammar",
+     "name": "Hole 4: Say It in Vim",
+     "type": "quiz"
+    },
+    {
+     "id": "golf.menu",
+     "name": "Hole 5: Lunch",
+     "type": "edit"
+    },
+    {
+     "id": "golf.card",
+     "name": "Hole 6: The Mystery Card",
+     "type": "code"
+    },
+    {
+     "id": "golf.macro",
+     "name": "Hole 7: The Guest Book",
+     "type": "edit"
+    },
+    {
+     "id": "golf.nights",
+     "name": "Hole 8: Terminal Golf",
+     "type": "shell"
+    },
+    {
+     "id": "golf.last",
+     "name": "Hole 9: The Honours Board",
+     "type": "edit"
+    },
+    {
+     "id": "golf.board",
+     "name": "The Nineteenth",
+     "type": "code"
+    }
+   ],
+   "id": "golf",
+   "island": true,
+   "n": 107,
+   "name": "Vim Golf Links"
+  },
+  {
+   "challenges": [
+    {
+     "id": "bugs.last",
+     "name": "The Last Line First",
+     "type": "quiz"
+    },
+    {
+     "id": "bugs.suspect",
+     "name": "Question the Suspect",
+     "type": "code"
+    },
+    {
+     "id": "bugs.seven",
+     "name": "Straight to the Line",
+     "type": "edit"
+    },
+    {
+     "id": "bugs.glow",
+     "name": "Run, Read, Mend, Repeat",
+     "type": "shell"
+    },
+    {
+     "id": "bugs.rope",
+     "name": "One Lantern Short",
+     "type": "code"
+    },
+    {
+     "id": "bugs.trap",
+     "name": "A Trap for Impostors",
+     "type": "code"
+    },
+    {
+     "id": "bugs.hunt",
+     "name": "The Hunt",
+     "type": "trial"
+    },
+    {
+     "id": "bugs.twins",
+     "name": "Two Names, One Heron",
+     "type": "quiz"
+    },
+    {
+     "id": "bugs.nights",
+     "name": "The Night It Broke",
+     "type": "shell"
+    },
+    {
+     "id": "bugs.boss",
+     "name": "Tell It to the Duck",
+     "type": "code"
+    }
+   ],
+   "id": "bugs",
+   "island": true,
+   "n": 104,
+   "name": "Bug Jungle"
+  },
+  {
+   "challenges": [
+    {
+     "id": "crates.pile",
+     "name": "Hats Under an Anvil",
+     "type": "edit"
+    },
+    {
+     "id": "crates.undo",
+     "name": "The Undo Lever",
+     "type": "code"
+    },
+    {
+     "id": "crates.line",
+     "name": "First Come, First Served",
+     "type": "quiz"
+    },
+    {
+     "id": "crates.lane",
+     "name": "Round and Round",
+     "type": "code"
+    },
+    {
+     "id": "crates.slow",
+     "name": "Rosa's Stopwatch",
+     "type": "quiz"
+    },
+    {
+     "id": "crates.shelf",
+     "name": "The Name Knows",
+     "type": "code"
+    },
+    {
+     "id": "crates.find",
+     "name": "Two on One Shelf",
+     "type": "code"
+    },
+    {
+     "id": "crates.chain",
+     "name": "Follow the Notes",
+     "type": "shell"
+    },
+    {
+     "id": "crates.hunt",
+     "name": "The Whole Trail",
+     "type": "code"
+    },
+    {
+     "id": "crates.tree",
+     "name": "Three Forks",
+     "type": "trial"
+    },
+    {
+     "id": "crates.path",
+     "name": "Call Out the Way",
+     "type": "code"
+    },
+    {
+     "id": "crates.log",
+     "name": "Half, and Half Again",
+     "type": "quiz"
+    },
+    {
+     "id": "crates.urgent",
+     "name": "The Smallest on Top",
+     "type": "code"
+    },
+    {
+     "id": "crates.boss",
+     "name": "Load the Logarithm",
+     "type": "code"
+    }
+   ],
+   "id": "crates",
+   "island": true,
+   "n": 106,
+   "name": "Crate Harbour"
+  },
+  {
+   "challenges": [
+    {
+     "id": "pixel.dot",
+     "name": "Three Dots",
+     "type": "trial"
+    },
+    {
+     "id": "pixel.paint",
+     "name": "Paint by Numbers",
+     "type": "edit"
+    },
+    {
+     "id": "pixel.grid",
+     "name": "Who Is That?",
+     "type": "code"
+    },
+    {
+     "id": "pixel.frame",
+     "name": "Ask Every Dot",
+     "type": "code"
+    },
+    {
+     "id": "pixel.far",
+     "name": "Close Enough",
+     "type": "quiz"
+    },
+    {
+     "id": "pixel.disc",
+     "name": "The Round Window",
+     "type": "code"
+    },
+    {
+     "id": "pixel.file",
+     "name": "A Picture You Can Type",
+     "type": "shell"
+    },
+    {
+     "id": "pixel.hex",
+     "name": "Labels on the Jars",
+     "type": "quiz"
+    },
+    {
+     "id": "pixel.shade",
+     "name": "Ten Kinds of Ink",
+     "type": "code"
+    },
+    {
+     "id": "pixel.boss",
+     "name": "Hang the Moon",
+     "type": "code"
+    }
+   ],
+   "id": "pixel",
+   "island": true,
+   "n": 114,
+   "name": "Pixel Peninsula"
+  },
+  {
+   "challenges": [
+    {
+     "id": "query.where",
+     "name": "Berth Four",
+     "type": "code"
+    },
+    {
+     "id": "query.order",
+     "name": "The Last Bells",
+     "type": "code"
+    },
+    {
+     "id": "query.stall",
+     "name": "Puff's Commas",
+     "type": "shell"
+    },
+    {
+     "id": "query.rope",
+     "name": "Eighty Metres",
+     "type": "code"
+    },
+    {
+     "id": "query.keys",
+     "name": "Pointing Tables",
+     "type": "quiz"
+    },
+    {
+     "id": "query.join",
+     "name": "Who Borrowed What",
+     "type": "code"
+    },
+    {
+     "id": "query.careless",
+     "name": "One Little Change",
+     "type": "quiz"
+    },
+    {
+     "id": "query.insert",
+     "name": "Paper to SQL",
+     "type": "edit"
+    },
+    {
+     "id": "query.door",
+     "name": "The Door That Listens",
+     "type": "code"
+    },
+    {
+     "id": "query.pay",
+     "name": "All or Nothing",
+     "type": "code"
+    },
+    {
+     "id": "query.cards",
+     "name": "The Heron's Cards",
+     "type": "trial"
+    },
+    {
+     "id": "query.index",
+     "name": "Twenty Thousand Boats",
+     "type": "code"
+    },
+    {
+     "id": "query.boss",
+     "name": "The Harbour Master's Chart",
+     "type": "code"
+    }
+   ],
+   "id": "query",
+   "island": true,
+   "n": 115,
+   "name": "Query Quay"
+  },
+  {
+   "challenges": [
+    {
+     "id": "regex.dot",
+     "name": "The Smudge",
+     "type": "quiz"
+    },
+    {
+     "id": "regex.hop",
+     "name": "Tit for Tat",
+     "type": "trial"
+    },
+    {
+     "id": "regex.fits",
+     "name": "Build a Dot",
+     "type": "code"
+    },
+    {
+     "id": "regex.count",
+     "name": "Twelve Is One Number",
+     "type": "code"
+    },
+    {
+     "id": "regex.many",
+     "name": "How Long Is a Hoot",
+     "type": "quiz"
+    },
+    {
+     "id": "regex.ends",
+     "name": "Both Ends of a Line",
+     "type": "shell"
+    },
+    {
+     "id": "regex.date",
+     "name": "A Date Taken Apart",
+     "type": "code"
+    },
+    {
+     "id": "regex.phones",
+     "name": "Not on the Wall",
+     "type": "edit"
+    },
+    {
+     "id": "regex.greedy",
+     "name": "The Pelican in the Page",
+     "type": "code"
+    },
+    {
+     "id": "regex.swap",
+     "name": "Right Way Round",
+     "type": "shell"
+    },
+    {
+     "id": "regex.limits",
+     "name": "Not a Nail",
+     "type": "quiz"
+    },
+    {
+     "id": "regex.read",
+     "name": "One Messy Line",
+     "type": "code"
+    },
+    {
+     "id": "regex.boss",
+     "name": "The Whole Sky",
+     "type": "code"
+    }
+   ],
+   "id": "regex",
+   "island": true,
+   "n": 116,
+   "name": "Regex Ridge"
+  },
+  {
+   "challenges": [
+    {
+     "id": "bottle.squeeze",
+     "name": "Four White, Three Black",
+     "type": "code"
+    },
+    {
+     "id": "bottle.longer",
+     "name": "The Fat Letters",
+     "type": "quiz"
+    },
+    {
+     "id": "bottle.unroll",
+     "name": "Unrolled",
+     "type": "code"
+    },
+    {
+     "id": "bottle.gzip",
+     "name": "Dull and Wild",
+     "type": "shell"
+    },
+    {
+     "id": "bottle.lamp",
+     "name": "The Lamp Tree",
+     "type": "trial"
+    },
+    {
+     "id": "bottle.tap",
+     "name": "She Wants More",
+     "type": "edit"
+    },
+    {
+     "id": "bottle.prefix",
+     "name": "No Gaps",
+     "type": "code"
+    },
+    {
+     "id": "bottle.parity",
+     "name": "The Even Guard",
+     "type": "code"
+    },
+    {
+     "id": "bottle.flips",
+     "name": "Two Waves",
+     "type": "quiz"
+    },
+    {
+     "id": "bottle.find",
+     "name": "Three Guards",
+     "type": "code"
+    },
+    {
+     "id": "bottle.boss",
+     "name": "The Letter from Far Rock",
+     "type": "code"
+    }
+   ],
+   "id": "bottle",
+   "island": true,
+   "n": 103,
+   "name": "Bottle Post Bay"
+  },
+  {
+   "challenges": [
+    {
+     "id": "cipher.bottle",
+     "name": "The Bottle",
+     "type": "code"
+    },
+    {
+     "id": "cipher.door",
+     "name": "The Password",
+     "type": "quiz"
+    },
+    {
+     "id": "cipher.crack",
+     "name": "No Key? Try Them All",
+     "type": "code"
+    },
+    {
+     "id": "cipher.floor",
+     "name": "The Floor Knows",
+     "type": "trial"
+    },
+    {
+     "id": "cipher.count",
+     "name": "E in a False Moustache",
+     "type": "code"
+    },
+    {
+     "id": "cipher.dig",
+     "name": "The Letter Chest",
+     "type": "shell"
+    },
+    {
+     "id": "cipher.hash",
+     "name": "One Sniff",
+     "type": "code"
+    },
+    {
+     "id": "cipher.salt",
+     "name": "The Stolen Ledger",
+     "type": "quiz"
+    },
+    {
+     "id": "cipher.pin",
+     "name": "Ten Thousand Guesses",
+     "type": "code"
+    },
+    {
+     "id": "cipher.xor",
+     "name": "Same or Different",
+     "type": "edit"
+    },
+    {
+     "id": "cipher.secret",
+     "name": "A Secret, Shouted",
+     "type": "code"
+    },
+    {
+     "id": "cipher.boss",
+     "name": "Two Coats",
+     "type": "code"
+    }
+   ],
+   "id": "cipher",
+   "island": true,
+   "n": 105,
+   "name": "Cipher Cay"
+  },
+  {
+   "challenges": [
+    {
+     "id": "kitchen.turns",
+     "name": "One Cook, Three Pans",
+     "type": "code"
+    },
+    {
+     "id": "kitchen.eggs",
+     "name": "The Missing Eggs",
+     "type": "quiz"
+    },
+    {
+     "id": "kitchen.lock",
+     "name": "The Wooden Spoon",
+     "type": "code"
+    },
+    {
+     "id": "kitchen.short",
+     "name": "Give the Spoon Back",
+     "type": "edit"
+    },
+    {
+     "id": "kitchen.knives",
+     "name": "After You. No, After You",
+     "type": "quiz"
+    },
+    {
+     "id": "kitchen.order",
+     "name": "Bread Knife First",
+     "type": "trial"
+    },
+    {
+     "id": "kitchen.cache",
+     "name": "What Stays on the Worktop",
+     "type": "code"
+    },
+    {
+     "id": "kitchen.jobs",
+     "name": "Watch No Pot",
+     "type": "shell"
+    },
+    {
+     "id": "kitchen.boss",
+     "name": "The Whole Evening",
+     "type": "code"
+    }
+   ],
+   "id": "kitchen",
+   "island": true,
+   "n": 109,
+   "name": "Kitchen Island"
+  },
+  {
+   "challenges": [
+    {
+     "id": "logic.tables",
+     "name": "How to Read a Gate",
+     "type": "quiz"
+    },
+    {
+     "id": "logic.not",
+     "name": "The First Part",
+     "type": "code"
+    },
+    {
+     "id": "logic.wires",
+     "name": "The Lit Lamp",
+     "type": "trial"
+    },
+    {
+     "id": "logic.andor",
+     "name": "Two From One",
+     "type": "code"
+    },
+    {
+     "id": "logic.plate",
+     "name": "The Brass Plate",
+     "type": "edit"
+    },
+    {
+     "id": "logic.half",
+     "name": "One and One",
+     "type": "code"
+    },
+    {
+     "id": "logic.latch",
+     "name": "The Ear That Stays",
+     "type": "quiz"
+    },
+    {
+     "id": "logic.ripple",
+     "name": "Eight Lamps",
+     "type": "code"
+    },
+    {
+     "id": "logic.cards",
+     "name": "The Order Cards",
+     "type": "quiz"
+    },
+    {
+     "id": "logic.loop",
+     "name": "Roll It Up",
+     "type": "edit"
+    },
+    {
+     "id": "logic.boss",
+     "name": "Fetch, Decode, Execute",
+     "type": "code"
+    }
+   ],
+   "id": "logic",
+   "island": true,
+   "n": 111,
+   "name": "Clockwork Isle"
+  },
+  {
+   "challenges": [
+    {
+     "id": "arcade.loop",
+     "name": "Round and Round Again",
+     "type": "quiz"
+    },
+    {
+     "id": "arcade.bounce",
+     "name": "One Ball, Two Walls",
+     "type": "code"
+    },
+    {
+     "id": "arcade.sprite",
+     "name": "Half a Fox",
+     "type": "edit"
+    },
+    {
+     "id": "arcade.touch",
+     "name": "The Frog and the Lorry",
+     "type": "code"
+    },
+    {
+     "id": "arcade.jump",
+     "name": "What Goes Up",
+     "type": "code"
+    },
+    {
+     "id": "arcade.maze",
+     "name": "Insert Coin",
+     "type": "trial"
+    },
+    {
+     "id": "arcade.snake",
+     "name": "Snake",
+     "type": "code"
+    },
+    {
+     "id": "arcade.scores",
+     "name": "Three Letters of Fame",
+     "type": "code"
+    },
+    {
+     "id": "arcade.nim",
+     "name": "A Box of Matches",
+     "type": "quiz"
+    },
+    {
+     "id": "arcade.wins",
+     "name": "It Asks Itself",
+     "type": "code"
+    },
+    {
+     "id": "arcade.boss",
+     "name": "The Machine That Cannot Lose",
+     "type": "shell"
+    }
+   ],
+   "id": "arcade",
+   "island": true,
+   "n": 101,
+   "name": "Arcade Pier"
+  },
+  {
+   "challenges": [
+    {
+     "id": "babel.text",
+     "name": "Only Text",
+     "type": "quiz"
+    },
+    {
+     "id": "babel.cut",
+     "name": "Small Bites",
+     "type": "code"
+    },
+    {
+     "id": "babel.hops",
+     "name": "The Scissors in Your Pocket",
+     "type": "trial"
+    },
+    {
+     "id": "babel.plates",
+     "name": "Plate Sums",
+     "type": "code"
+    },
+    {
+     "id": "babel.tree",
+     "name": "Trees in the Kitchen",
+     "type": "quiz"
+    },
+    {
+     "id": "babel.times",
+     "name": "Times Before Plus",
+     "type": "code"
+    },
+    {
+     "id": "babel.memory",
+     "name": "A Drawer With a Name",
+     "type": "code"
+    },
+    {
+     "id": "babel.knife",
+     "name": "The Quick Knife",
+     "type": "edit"
+    },
+    {
+     "id": "babel.kind",
+     "name": "Kind Words",
+     "type": "code"
+    },
+    {
+     "id": "babel.again",
+     "name": "Again, Again",
+     "type": "code"
+    },
+    {
+     "id": "babel.hoist",
+     "name": "A Language in a File",
+     "type": "shell"
+    },
+    {
+     "id": "babel.boss",
+     "name": "The Sign",
+     "type": "code"
+    }
+   ],
+   "id": "babel",
+   "island": true,
+   "n": 102,
+   "name": "Babel Rock"
+  },
+  {
+   "challenges": [
+    {
      "id": "kata.missing",
      "name": "The Missing Number",
      "type": "code"
@@ -3957,8 +6625,212 @@
    ],
    "id": "kata",
    "island": true,
-   "n": 101,
+   "n": 108,
    "name": "Kata Atoll"
+  },
+  {
+   "challenges": [
+    {
+     "id": "life.seed",
+     "name": "Bottled Chance",
+     "type": "quiz"
+    },
+    {
+     "id": "life.crab",
+     "name": "The Wandering Crab",
+     "type": "code"
+    },
+    {
+     "id": "life.shell",
+     "name": "The Shell That Paints Itself",
+     "type": "code"
+    },
+    {
+     "id": "life.grid",
+     "name": "Row First, Then Column",
+     "type": "trial"
+    },
+    {
+     "id": "life.near",
+     "name": "Who Lives Next Door?",
+     "type": "code"
+    },
+    {
+     "id": "life.rule",
+     "name": "The Rule of Life",
+     "type": "code"
+    },
+    {
+     "id": "life.glider",
+     "name": "Five Small Lights",
+     "type": "edit"
+    },
+    {
+     "id": "life.tank",
+     "name": "It Swims",
+     "type": "shell"
+    },
+    {
+     "id": "life.deep",
+     "name": "The Thing in the Deep",
+     "type": "code"
+    },
+    {
+     "id": "life.learn",
+     "name": "A Fish That Listens",
+     "type": "code"
+    },
+    {
+     "id": "life.next",
+     "name": "What Comes Next?",
+     "type": "quiz"
+    },
+    {
+     "id": "life.babble",
+     "name": "The Moon Hums",
+     "type": "code"
+    },
+    {
+     "id": "life.boss",
+     "name": "The Great Aquarium",
+     "type": "code"
+    },
+    {
+     "id": "life.home",
+     "name": "What the Ray Asked",
+     "type": "quiz"
+    }
+   ],
+   "id": "life",
+   "island": true,
+   "n": 110,
+   "name": "The Living Reef"
+  },
+  {
+   "challenges": [
+    {
+     "id": "mirror.host",
+     "name": "A Smaller Question",
+     "type": "quiz"
+    },
+    {
+     "id": "mirror.reflect",
+     "name": "The First Mirror",
+     "type": "code"
+    },
+    {
+     "id": "mirror.pile",
+     "name": "In and Out",
+     "type": "quiz"
+    },
+    {
+     "id": "mirror.box",
+     "name": "A Box in a Box in a Box",
+     "type": "code"
+    },
+    {
+     "id": "mirror.attic",
+     "name": "The Attic",
+     "type": "shell"
+    },
+    {
+     "id": "mirror.lace",
+     "name": "Gecko Lace",
+     "type": "code"
+    },
+    {
+     "id": "mirror.endless",
+     "name": "The Endless Stair",
+     "type": "edit"
+    },
+    {
+     "id": "mirror.notebook",
+     "name": "The Notebook",
+     "type": "code"
+    },
+    {
+     "id": "mirror.hand",
+     "name": "A Hand on the Wall",
+     "type": "trial"
+    },
+    {
+     "id": "mirror.map",
+     "name": "Rooms and Doors",
+     "type": "quiz"
+    },
+    {
+     "id": "mirror.pour",
+     "name": "The Pump",
+     "type": "code"
+    },
+    {
+     "id": "mirror.way",
+     "name": "The Shortest Way",
+     "type": "code"
+    }
+   ],
+   "id": "mirror",
+   "island": true,
+   "n": 112,
+   "name": "Mirror Maze"
+  },
+  {
+   "challenges": [
+    {
+     "id": "neuron.rules",
+     "name": "Rules or Examples?",
+     "type": "quiz"
+    },
+    {
+     "id": "neuron.near",
+     "name": "The Nearest Shell",
+     "type": "code"
+    },
+    {
+     "id": "neuron.label",
+     "name": "Lessons for a Lamp",
+     "type": "edit"
+    },
+    {
+     "id": "neuron.fire",
+     "name": "One Small Neuron",
+     "type": "code"
+    },
+    {
+     "id": "neuron.nudge",
+     "name": "Wrong, but Less So",
+     "type": "code"
+    },
+    {
+     "id": "neuron.fog",
+     "name": "Down Through the Fog",
+     "type": "trial"
+    },
+    {
+     "id": "neuron.valley",
+     "name": "The Ball in the Valley",
+     "type": "code"
+    },
+    {
+     "id": "neuron.exam",
+     "name": "A Fair Exam",
+     "type": "shell"
+    },
+    {
+     "id": "neuron.heart",
+     "name": "An Elephant Never Forgets",
+     "type": "quiz"
+    },
+    {
+     "id": "neuron.boss",
+     "name": "The Flag in the Fog",
+     "type": "code"
+    }
+   ],
+   "id": "neuron",
+   "island": true,
+   "n": 113,
+   "name": "Brainwave Bay"
   }
  ]
 }

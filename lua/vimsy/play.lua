@@ -433,6 +433,14 @@ local function missing(tool, cur)
     { who = 'bit', done = cur.done })
 end
 
+-- Whether a program drew something: four rows or more, with more ink than letters and digits.
+local function drawing(text)
+  local _, rows = text:gsub('\n', '')
+  local _, ink = text:gsub('%S', '')
+  local _, words = text:gsub('%w', '')
+  return rows >= 4 and words * 2 < ink
+end
+
 function P.code_path(id) return U.home .. '/code/' .. id:gsub('[^%w]', '_') .. '.py' end
 
 function P.code(ch, cur)
@@ -485,9 +493,13 @@ function P.code(ch, cur)
     for _, t in ipairs(r.tests or {}) do
       L[#L + 1] = { { t.ok and ' ✓ ' or ' ✗ ', t.ok and 'VimsyGood' or 'VimsyBad' }, { t.say, t.ok and 'VimsyGood' or 'VimsyText' } }
       if not t.ok and t.want then
-        add('wanted: ' .. t.want, 'VimsyDim', '   ')
-        add('got:    ' .. (t.got or ''), 'VimsyDim', '   ')
-        if t.printed then add('printed: ' .. t.printed:gsub('\n', ' / '), 'VimsyDim', '   ') end
+        -- As it is, not as markup: a star or a space too many may be the very mistake.
+        local function raw(text)
+          for i = 0, fn.strchars(text) - 1, w - 3 do L[#L + 1] = { { '   ' .. fn.strcharpart(text, i, w - 3), 'VimsyDim' } } end
+        end
+        raw('wanted: ' .. t.want)
+        raw('got:    ' .. (t.got or ''))
+        if t.printed then raw('printed: ' .. t.printed:gsub('\n', ' / ')) end
       end
     end
     -- The verdict is never pushed out of sight: what the program printed is cut to the rows left above it.
@@ -527,8 +539,18 @@ function P.code(ch, cur)
       if r.ok then
         fin = true
         U.after(900, function()
-          sc.close()
-          P.finish({ stars = shown and 1 or by_hints(cur.hints) })
+          local function go()
+            sc.close()
+            P.finish({ stars = shown and 1 or by_hints(cur.hints) })
+          end
+          if U.test or not drawing(r.out or '') then return go() end
+          local rows, wide = vim.split((r.out:gsub('%s+$', '')), '\n'), 0
+          for _, l in ipairs(rows) do wide = math.max(wide, U.w(l)) end
+          local width = math.max(wide, U.w(ch.name)) + 6
+          local L = { '' }
+          for _, l in ipairs(rows) do L[#L + 1] = { { (' '):rep(math.floor((width - wide) / 2)) .. l, 'VimsyGold' } } end
+          L[#L + 1] = ''
+          ui.panel(ch.name, L, { width = width, footer = 'Enter', done = go })
         end)
       end
     end))
