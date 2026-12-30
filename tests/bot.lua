@@ -308,7 +308,7 @@ local function challenge(cur)
       cur.bot_step, cur.bot_runs = 1, P.runs or 0
       send(':w<CR>')
     elseif cur.bot_step == 1 and (P.runs or 0) > cur.bot_runs then
-      if P.last and P.last.ok then return fail('the starting code of ' .. ch.id .. ' already passes') end
+      if P.last and P.last.ok and not Sv.S.done[ch.id] then return fail('the starting code of ' .. ch.id .. ' already passes') end
       cur.bot_step = 2
       api.nvim_buf_set_lines(sc.buf, 0, -1, false, ch.solution)
       send(':w<CR>')
