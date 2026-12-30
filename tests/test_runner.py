@@ -50,6 +50,9 @@ assert "no variable called n" in r["tests"][0]["got"], r
 
 r = run("def double(n):\n    return n * 2\n", [{"kind": "call", "fn": "double", "cases": [["2", "4"], ["0", "0"]]}])
 assert r["ok"] and len(r["tests"]) == 2, r
+for body, says in (("n * 2", ["doubles any number"]), ("4", ["double(2) gives 4", "double(0)"])):  # named: one line, or the cases
+    r = run("def double(n):\n    return %s\n" % body, [{"kind": "call", "fn": "double", "cases": [["2", "4"], ["0", "0"]], "say": "doubles any number"}])
+    assert [t["say"] for t in r["tests"]] == says, r
 r = run("def double(n):\n    print(n * 2)\n", [{"kind": "call", "fn": "double", "cases": [["2", "4"]]}])
 assert not r["ok"] and "return" in r["tests"][0]["got"], r
 # What the function printed on the way is shown with the case that failed, not as the program's own output.

@@ -139,8 +139,13 @@ function M.news(news, done, head, told)
       title = 'Land in sight!'
       local wide = 0
       for _, name in ipairs(v) do wide = math.max(wide, U.w(name)) end
-      for _, name in ipairs(v) do
-        L[#L + 1] = ui.center({ { '≈  ', 'VimsyBlue' }, { pad(name, wide), 'VimsyGold' } }, w)
+      local per = #v > 8 and 2 or 1 -- columns
+      for i = 1, #v, per do
+        local row = {}
+        for n = i, i + per - 1 do
+          vim.list_extend(row, { { v[n] and '≈ ' or '  ', 'VimsyBlue' }, { pad(v[n] or '', wide + (n - i + 1 < per and 2 or 0)), 'VimsyGold' } })
+        end
+        L[#L + 1] = ui.center(row, w)
       end
       L[#L + 1] = ''
       L[#L + 1] = ui.center({ { 'Sail there: ', 'VimsyText' }, { ' Space ', 'VimsyCap' }, { ' ' }, { ' m ', 'VimsyCap' } }, w)

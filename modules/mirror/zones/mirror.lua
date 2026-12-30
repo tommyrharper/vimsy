@@ -158,7 +158,7 @@ return {
         '<                #########################################',
         '##########################################################',
       },
-      intro = { say = 'Mind the stair on the right. It goes down for ever. We lost a postman.' },
+      intro = { say = 'Mind the stair at the first `?`. It goes down for ever. We lost a postman.' },
       things = {
         ['<'] = { exit = 'mirror.dolls', g = '←' },
         ['>'] = { exit = 'mirror.maze' },
@@ -175,17 +175,17 @@ return {
       id = 'mirror.maze', name = 'The Maze', who = 'mirror_host',
       tip = 'Lost? Hold on to one wall and keep walking.',
       map = {
-        '#####################################################',
-        '#C      #   #            *#         #   #           #',
-        '#######X### # ##### ### ### # ##### # # # ### ##### #',
-        '# #   #   #           # #   #     # # # #     #   # #',
-        '# # # ### ####### # # # # ####### # # # # ### # # # #',
-        '<   #  1#     #*  # #     #   #   #   #         #   #',
-        '# ### ####### ##### # ##### # # # ############# ### #',
-        '# # #               #       #   # #           # #2  #',
-        '# # ### ######### ############### # # ### # # # ### #',
-        '#     #        H                    #       #      ]>',
-        '#####################################################',
+        '######################################################',
+        '#C      #   #            *#         #   #           ##',
+        '#######X### # ##### ### ### # ##### # # # ### ##### ##',
+        '# #   #   #           # #   #     # # # #     #   # ##',
+        '# # # ### ####### # # # # ####### # # # # ### # # # ##',
+        '<   #  1#     #*  # #     #   #   #   #         #   ##',
+        '# ### ####### ##### # ##### # # # ############# ### ##',
+        '# # #               #       #   # #           # #2  ##',
+        '# # ### ######### ############### # # ### # # # ### ##',
+        '#     #        H                    #       #      ] >',
+        '######################################################',
       },
       intro = { say = {
         'And here is the maze itself. I have lived here for years, and have never found the middle. I always ask the next corner, and the next corner asks the one after.',
@@ -241,6 +241,7 @@ return {
             'There, in the corner! It wants to come out, {{name}}, but it does not trust a single path in this place. Can you blame it?',
             'It would follow a *trail*, though. Dots on the floor, by the shortest way there is. The `?` has the plan of the maze.',
           } },
+          { when = { no = 'mirror.friend' }, say = 'What a trail! Look, it has seen the first dot. Go and say hello, {{name}}. Gently: it is the `g`.' },
           { say = 'It walked the whole trail! Sixty-four steps, and it looked back only once. That gecko has a friend now. So has the friend on its back.' },
         } },
         ['1'] = { spot = 'mirror.way', who = 'mirror_host', say = {
@@ -279,7 +280,7 @@ return {
     },
     {
       id = 'mirror.reflect', type = 'code', name = 'The First Mirror', who = 'mirror_host', gems = { 'mirror.shape' },
-      brief = 'A mirror `[ ]` shows a smaller mirror, and the last one shows the gecko:\n\n  mirror(2)\n  gives [[gecko]]\n\nA function may call itself. This one makes dots:\n\n  def dots(n):\n      if n == 0:\n          return ""\n      return "." + dots(n-1)\n\nThe base case of `mirror` is there. Add the step: ask for the smaller mirror, and put `[` and `]` round it.',
+      brief = 'A mirror `[ ]` shows a smaller mirror, and the last one shows the gecko:\n\n  mirror(2)\n  gives [[gecko]]\n\nA function may call itself. This one makes dots:\n\n  def dots(n):\n      if n == 0:\n          return ""\n      return "." + dots(n-1)\n\n`return` leaves at once, so it needs no `else`.\n\nYour step: a smaller mirror, with `[` and `]` round it.',
       start = {
         'def mirror(n):',
         '    if n == 0:',
@@ -299,6 +300,7 @@ return {
       check = {
         { kind = 'has', want = '[[[gecko]]]', say = 'three mirrors deep' },
         { kind = 'call', fn = 'mirror', cases = { { '0', '"gecko"' }, { '1', '"[gecko]"' }, { '5', '"[[[[[gecko]]]]]"' } } },
+        { kind = 'src', lacks = { '* n', '*n', 'n *', 'n*' }, say = 'asks a smaller mirror, no "[" * n' },
       },
       hints = {
         'Pretend that `mirror(n - 1)` already works, and hands you a finished text such as `[gecko]`. What do you put in front of it, and what behind?',
@@ -385,7 +387,7 @@ return {
       hints = {
         'find takes the folder first, then what you want:  find attic -type f',
         'Keep the quotes in  find attic -name "*.txt"  or the shell fills in the star before find sees it.',
-        'Tab completes each folder for you:  cat attic/c  then Tab, Tab, Tab.',
+        'Tab fills in a name for you: type  cat attic/c  and press Tab, then c and Tab again, folder by folder.',
         'In order:  ls -R attic  then  find attic -type f  then  answer 6  then  find attic -name "*.txt"  then  cat attic/cupboard/cupboard/cupboard/cupboard/tail.txt  then  answer lace',
       },
     },
@@ -603,7 +605,7 @@ return {
       },
       check = {
         { kind = 'stdout', want = lines(WAY), say = 'the shortest trail, dot by dot' },
-        { kind = 'expr', cases = { { 'way("#####\\n#S G#\\n#   #\\n#####").count(".")', '1' }, { 'way("####\\n#SG#\\n####").count(".")', '0' } } },
+        { kind = 'expr', say = 'other mazes too', cases = { { 'way("#####\\n#S G#\\n#   #\\n#####").count(".")', '1' }, { 'way("####\\n#SG#\\n####").count(".")', '0' } } },
       },
       hints = {
         'Two questions about `maze[spot]`, both inside the `for step` loop. A wall gets no answer at all: do nothing, and it is skipped.',

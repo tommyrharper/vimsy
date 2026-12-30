@@ -67,7 +67,7 @@ return {
       things = hands({
         ['<'] = { exit = 'back', g = '←' },
         ['>'] = { exit = 'logic.store' },
-        S = { sign = {
+        S = { when = { no = 'logic.boss' }, off = { sign = '*THE GREAT CLOCK.* Strikes every hour, on the hour. (Underneath, in very neat pencil:) *Again.*' }, sign = {
           '*THE GREAT CLOCK.* Strikes every hour, on the hour. Visitors may set their watches by it.',
           '(Underneath, in very neat pencil:) *Not at present.*',
         } },
@@ -122,7 +122,7 @@ return {
           { when = { no = 'logic.wires' }, say = 'A NOT from a NAND! My teacher was right. I owe a dead tortoise an apology.' },
           { when = { no = 'logic.andor' }, say = 'AND and OR, at the bench past the gap. Mind the drawers.' },
           { when = { no = 'logic.plate' }, say = 'One brass plate, and this room is done. Neat letters, please.' },
-          { say = 'Four gates from one. And something has been at my sandwiches. Lettuce only.' },
+          { say = 'Three gates from one, and a plate for the fourth. And something has been at my sandwiches. Lettuce only.' },
         } },
         R = { npc = 'logic_rabbit', when = { no = 'logic.plate' }, talk = {
           { say = '(Between two shelves, something white. You say hello. The left ear goes up. It *stays* up.)' },
@@ -156,7 +156,7 @@ return {
         ['<'] = { exit = 'logic.store', g = '←' },
         ['>'] = { exit = 'logic.tower' },
         x = { g = '○', kind = 'wall', hl = 'VimsyStone', when = { no = 'logic.ripple' }, off = { g = '●', kind = 'wall', hl = 'VimsyGold' } },
-        a = { spot = 'logic.half', who = 'logic_pivot', say = 'You have added in lamps before, in the bog. Now build a thing that does it for you.' },
+        a = { spot = 'logic.half', who = 'logic_pivot', say = 'You know how to count in lamps, from the bog. Now build a thing that does it for you.' },
         Q = { spot = 'logic.latch', when = 'logic.half', off = { g = '·', kind = 'wall' }, g = 'ñ', who = 'logic_rabbit', say = {
           '(The rabbit sits in the straw. You tap the floor by its left paw: left ear up. You take your hand away. The ear stays up.)',
           '(Pivot, whispering:) It *remembers*. No gate of ours can do that. Let me draw what I think is going on in there.',
@@ -167,7 +167,7 @@ return {
           { when = { no = 'logic.latch' }, say = 'Slowly. In the straw, in the middle. It is not afraid of *you*, I think.' },
           { when = { no = 'logic.ripple' }, say = 'The far bench has the adder on it. One column at a time, from the right.' },
           { say = {
-            '255 and one more, and all eight lamps went *out*. The last carry had no ninth lamp to go to. It fell on the floor. Remember that: we shall use it.',
+            '255 and one more, and for a moment all eight lamps were *out*. The last carry had no ninth lamp to go to. It fell on the floor. Remember that: we shall use it.',
             'So she can count, and she can remember. All she lacks is somebody to tell her what to do.',
           } },
         } },
@@ -268,7 +268,7 @@ return {
       },
       check = {
         { kind = 'call', fn = 'NOT', cases = { { '0', '1' }, { '1', '0' } } },
-        { kind = 'src', lacks = { 'return not', '1 - a', 'a == 0', 'if a:' }, say = 'made from a NAND, nothing else' },
+        { kind = 'src', lacks = { 'not a', '1 - a', '1-a', 'a == 1:', 'a == 0', 'if a:' }, say = 'made from a NAND, nothing else' },
       },
       hints = {
         'In the NAND table, `0 0` gives 1 and `1 1` gives 0. That is a NOT already, if both wires carry the same bit.',
@@ -339,7 +339,7 @@ return {
       check = {
         { kind = 'call', fn = 'AND', cases = { { '0, 0', '0' }, { '0, 1', '0' }, { '1, 0', '0' }, { '1, 1', '1' } } },
         { kind = 'call', fn = 'OR', cases = { { '0, 0', '0' }, { '0, 1', '1' }, { '1, 0', '1' }, { '1, 1', '1' } } },
-        { kind = 'src', lacks = { 'return a ', 'return b ', 'max(' }, say = 'made from our own gates' },
+        { kind = 'src', lacks = { 'return a ', 'return b ', '        return 1', 'a == 1 or', '== 0', 'max(', 'min(' }, say = 'made from our own gates' },
       },
       hints = {
         'AND: put the NAND inside a NOT. OR: "not both off" is a NAND, fed with "a is off" and "b is off".',
@@ -393,7 +393,7 @@ return {
       check = {
         { kind = 'call', fn = 'XOR', cases = { { '0, 0', '0' }, { '0, 1', '1' }, { '1, 0', '1' }, { '1, 1', '0' } } },
         { kind = 'call', fn = 'half', cases = { { '0, 0', '[0, 0]' }, { '0, 1', '[0, 1]' }, { '1, 0', '[0, 1]' }, { '1, 1', '[1, 0]' } } },
-        { kind = 'src', lacks = { 'a != b', 'a ^ b', '%' }, say = 'the gates do the adding' },
+        { kind = 'src', lacks = { 'a != b', 'a ^ b', 'a + b', 'if a', '%' }, say = 'the gates do the adding' },
       },
       hints = {
         'XOR: two answers, `OR(a, b)` and `NAND(a, b)`, and both must be 1. The gate for "both" is AND.',
@@ -459,7 +459,7 @@ return {
       check = {
         { kind = 'call', fn = 'add', cases = { { '"00000011", "00000110"', '"00001001"' }, { '"01100100", "00011011"', '"01111111"' }, { '"00000000", "00000000"', '"00000000"' }, { '"10101010", "01100110"', '"00010000"' } } },
         { kind = 'has', want = '00000000', say = 'prints 255 + 1' },
-        { kind = 'src', lacks = { 'bin(', '{:', ':08b' }, say = 'the gates do the adding' },
+        { kind = 'src', lacks = { 'bin(', 'format(', '08b', ', 2)', 'x + y' }, say = 'the gates do the adding' },
       },
       hints = {
         'In the loop: `x = int(a[i])`, the same for `y` and `b`, then `r = full(x, y, c)`. Now `r[0]` is the carry and `r[1]` the sum.',

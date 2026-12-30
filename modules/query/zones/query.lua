@@ -257,7 +257,7 @@ return {
         H = { npc = 'query_heron', talk = {
           { when = { no = 'query.cards' }, say = 'A card does not hold the *thing*. It holds the thing\'s name, and where to look. Try one, at the `?`. If you like. You need not.' },
           { when = { no = 'query.index' }, say = 'The coastguard\'s log is over the planks. Twenty thousand boats and one more. You could read them all. Or...' },
-          { when = { no = 'query.boss' }, say = 'It is right *there*. The *Halcyon*. In the fog. I did tell a bollard about it on Tuesday. Marlow is on the last bank.' },
+          { when = { no = 'query.boss' }, say = 'It is right *there*. The *Halcyon*. In the fog. I did tell a bollard about it at dawn. Marlow is on the last bank.' },
           { say = 'You asked me something, and I knew the answer. I should like to do that again. Is there... room for a heron, where you are going?' },
         } },
         ['1'] = { spot = 'query.cards', who = 'query_heron', say = 'The cards are *sorted*, so you find a name at once. Each points at a row in the big ledger. Two leaps, and no reading in between.' },
@@ -314,7 +314,7 @@ return {
       },
       check = {
         { kind = 'stdout', want = "[('Halcyon', 'brass bells')]\n" },
-        { kind = 'expr', cases = { { '"Halcyon" in sql', 'False' } } },
+        { kind = 'expr', say = 'found by berth, not by name', cases = { { '"Halcyon" in sql', 'False' } } },
       },
       hints = {
         'Run it as it is: every ship comes out. `WHERE` keeps only the rows you want. It goes after `FROM ships`, inside the three quotes.',
@@ -357,7 +357,7 @@ return {
       },
       check = {
         { kind = 'stdout', want = '9 Mags\n8 Otis\n7 Puff\n' },
-        { kind = 'expr', cases = { { 'list(db.execute(sql))', "[('Mags', 9), ('Otis', 8), ('Puff', 7)]" } } },
+        { kind = 'expr', say = 'the database does the sorting', cases = { { 'list(db.execute(sql))', "[('Mags', 9), ('Otis', 8), ('Puff', 7)]" } } },
       },
       hints = {
         'Two lines are missing, and both go after `FROM visits`, inside the three quotes: one that sorts, then one that stops.',
@@ -424,7 +424,7 @@ return {
       },
       check = {
         { kind = 'stdout', want = 'Mags 90\nPuff 33\nOtis 5\n' },
-        { kind = 'expr', cases = { { 'list(db.execute(sql))', "[('Mags', 90), ('Puff', 33), ('Otis', 5)]" } } },
+        { kind = 'expr', say = 'the database does the sums', cases = { { 'list(db.execute(sql))', "[('Mags', 90), ('Puff', 33), ('Otis', 5)]" } } },
       },
       hints = {
         'Three changes: `metres` in the `SELECT` becomes a sum, and two lines join the end: one that makes piles, one that sorts.',
@@ -480,7 +480,7 @@ return {
         'print(list(db.execute(sql)))',
       },
       check = {
-        { kind = 'expr', cases = {
+        { kind = 'expr', say = 'every name beside the right thing', cases = {
           { 'len(list(db.execute(sql)))', '5' },
           { '("Otis", "tuba") in list(db.execute(sql))', 'True' },
           { '("Fern", "pencil") in list(db.execute(sql))', 'True' },
@@ -499,8 +499,8 @@ return {
         { ask = '`UPDATE` changes rows that are there already. This is what somebody typed last night:\n\n  UPDATE loans SET bird_id = 2\n\nThey meant to change *one* loan. What did it do?',
           options = { 'Nothing: SQL asks which row you mean', 'It changed the first row only', 'It added a new loan for bird 2', 'It changed every loan in the table' }, answer = 4,
           why = 'No `WHERE` means *every row*. SQL does not ask whether you are sure. So the lamp, the tuba, the anchor and the kettle all went to bird 2: Otis. Only the pencil got away, because Fern borrowed it this morning.' },
-        { ask = 'What should they have typed, to change only the kettle?',
-          options = { 'UPDATE loans SET bird_id = 2 LIMIT kettle', "UPDATE loans SET bird_id = 2 WHERE item = 'kettle'", "UPDATE kettle SET bird_id = 2" }, answer = 2,
+        { ask = 'What should they have typed, to change only the lamp?',
+          options = { 'UPDATE loans SET bird_id = 2 LIMIT lamp', "UPDATE loans SET bird_id = 2 WHERE item = 'lamp'", "UPDATE lamp SET bird_id = 2" }, answer = 2,
           why = 'The `WHERE` picks the rows, as it does in a `SELECT`. `DELETE FROM loans` works the same way: leave out the `WHERE`, and the table is empty.' },
         { ask = 'You are about to run an `UPDATE` on a table that matters. Which habit saves you?',
           options = { 'Type it very quickly', 'First run a SELECT with the same WHERE', 'Write it in small letters' }, answer = 2,
@@ -599,7 +599,10 @@ return {
         '        db.rollback()',
       },
       check = {
-        { kind = 'expr', cases = {
+        { kind = 'expr', say = 'Mags starts with 30, Fern with 5', cases = {
+          { [[db.executescript("UPDATE purse SET coins = 5; UPDATE purse SET coins = 30 WHERE bird = 'Mags'") is None]], 'False' },
+        } },
+        { kind = 'expr', say = 'all of it happens, or none of it', cases = {
           { '[pay("Mags", "Fern", 10), db.in_transaction][1]', 'False' },
           { 'dict(db.execute("SELECT * FROM purse"))', '{"Mags": 20, "Fern": 15}' },
           { '[pay("Mags", "Fren", 10), db.in_transaction][1]', 'False' },
@@ -673,7 +676,7 @@ return {
       },
       check = {
         { kind = 'has', want = { 'Reed Bay', 'SEARCH' } },
-        { kind = 'expr', cases = { { '"SEARCH" in str(list(db.execute(plan)))', 'True' }, { 'list(db.execute(sql))', "[('Reed Bay',)]" } } },
+        { kind = 'expr', say = 'a search, and the right answer', cases = { { '"SEARCH" in str(list(db.execute(plan)))', 'True' }, { 'list(db.execute(sql))', "[('Reed Bay',)]" } } },
       },
       hints = {
         'Run it once and look for the word `SCAN`. Then put a new line above `sql = ...`: a `db.execute` with the SQL that makes the index.',
@@ -720,7 +723,7 @@ return {
       },
       check = {
         { kind = 'stdout', want = 'Mags #####\nOtis ##\nPuff #\n' },
-        { kind = 'expr', cases = { { 'list(db.execute(sql))', "[('Mags', 5), ('Otis', 2), ('Puff', 1)]" } } },
+        { kind = 'expr', say = 'the database does the counting', cases = { { 'list(db.execute(sql))', "[('Mags', 5), ('Otis', 2), ('Puff', 1)]" } } },
       },
       hints = {
         'Build it up and run it at each step. First the join alone: names and clues side by side. Print every row, and look.',
@@ -741,7 +744,7 @@ return {
     { id = 'query.injection', cat = 'cs', t = 'SQL injection', q = 'What is *SQL injection*?', a = 'An attack: text typed by a visitor is pasted into a query, and the database runs part of it as SQL. The name `x\' OR \'1\'=\'1` makes a `WHERE` true for every row.' },
     { id = 'query.placeholder', cat = 'python', t = 'The ? in a query', q = 'In Python\'s `sqlite3`, how do you put a value from a user into a query safely?', a = 'Write `?` in the SQL and hand the value over beside it: `db.execute("SELECT * FROM crew WHERE name = ?", [name])`. Never paste it in with an f-string.' },
     { id = 'query.transaction', cat = 'cs', t = 'Transaction', q = 'What is a *transaction* in a database?', a = 'A set of changes that happen all together or not at all. `commit` keeps them, `rollback` undoes them. It is why money cannot vanish halfway between two accounts.' },
-    { id = 'query.backup', cat = 'cs', t = 'Backup', q = 'Can `rollback` undo a mistake that has been committed? What can?', a = 'No: it only goes back to the last commit. After that you need a *backup*, a copy kept somewhere else.' },
+    { id = 'query.backup', cat = 'cs', t = 'Backup', q = 'A wrong change has been saved in a database. What gets the old rows back?', a = 'A *backup*: a copy made before the mistake, and kept somewhere else. The table itself holds only the new values.' },
     { id = 'query.index', cat = 'cs', t = 'Index', q = 'What is an *index* in a database?', a = 'A sorted list kept beside a table: each entry has a value and points at its row. The database finds the value fast and jumps to the row, with no need to read them all.' },
     { id = 'query.cost', cat = 'cs', t = 'The price of an index', q = 'If an index makes searching fast, why not put one on every column?', a = 'Each index takes room, and each new or changed row must be put in its place in every index. Reading gets faster, writing gets slower.' },
   },

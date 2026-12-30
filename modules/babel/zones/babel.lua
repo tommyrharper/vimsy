@@ -326,7 +326,7 @@ return {
       hints = {
         '`stack.pop()` takes the top plate off *and* hands it to you: `b = stack.pop()`. Do it twice and you hold both numbers.',
         'An `elif t == "+":` under the `if`. In it: pop `b`, pop `a`, append `a + b`. Then the same again for `"*"`.',
-        'In place of the comments:\n      elif t == "+":\n          b = stack.pop()\n          a = stack.pop()\n          stack.append(a + b)\n      elif t == "*":\n          b = stack.pop()\n          a = stack.pop()\n          stack.append(a * b)',
+        'In place of the comments:\n          elif t == "+":\n              b = stack.pop()\n              a = stack.pop()\n              stack.append(a + b)\n          elif t == "*":\n              b = stack.pop()\n              a = stack.pop()\n              stack.append(a * b)',
       },
     },
     {
@@ -452,7 +452,7 @@ return {
     },
     {
       id = 'babel.kind', type = 'code', name = 'Kind Words', who = 'babel_poly', gems = { 'babel.error' },
-      brief = 'Somebody typed `dwon 2`. ERR helps nobody. A good error says *where*, *what*, and perhaps a guess, all in one line:\n\n  line 2: dwon?\n  Did you mean down?\n\n`check` gets the number of the line and its text. Known words are `"ok"` already.\n\n1. Start `say` with where and what: `line 2: dwon?`\n2. For each known word with the same first letter, add the guess to `say`, with a space in front.',
+      brief = 'Somebody typed `dwon 2`. ERR helps nobody. A good error says *where*, *what*, and perhaps a guess. Two rows here, but *one* line in yours:\n\n  line 2: dwon?\n  Did you mean down?\n\n`check` gets the number of the line and its text. Known words are `"ok"` already.\n\n1. Start `say` with where and what: `line 2: dwon?`\n2. For each known word with the same first letter, add the guess to `say`, with a space in front.',
       start = {
         'KNOWN = ["up", "down", "repeat"]',
         '',
@@ -597,7 +597,7 @@ return {
       hints = {
         '`word[1:]` is everything after the first letter: for `R12` that is `"12"`. It is text, so `int(...)` first.',
         'A loop inside the loop: `for i in range(int(word[1:])):`. Each time round: `at` goes up by `step`, then `page[at]` becomes `"#"`.',
-        'In place of the comment:\n      for i in range(int(word[1:])):\n          at += step\n          page[at] = "#"',
+        'In place of the comment:\n          for i in range(int(word[1:])):\n              at += step\n              page[at] = "#"',
       },
     },
   },

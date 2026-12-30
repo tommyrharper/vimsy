@@ -322,7 +322,7 @@ return {
     },
     {
       id = 'life.crab', type = 'code', name = 'The Wandering Crab', who = 'life_fathom', gems = { 'life.walk' },
-      brief = 'A crab takes a step left or right, by chance, for ever. That is a *random walk*.\n\nThe `seed` line makes the next number. You turn it into a step:\n\n  even: x goes up by 1\n  odd:  x goes down by 1\n\nText times a number repeats it, so `" " * x` is `x` spaces. That puts the crab in its place.',
+      brief = 'A crab takes a step left or right, by chance, for ever. That is a *random walk*.\n\nThe `seed` line makes the next number. You turn it into a step:\n\n  even: x goes up:   x += 1\n  odd:  x goes down: x -= 1\n\nText times a number repeats it, so `" " * x` is `x` spaces. That puts the crab in its place.',
       start = {
         'def crab(seed, steps):',
         '    x = 10',
@@ -733,7 +733,7 @@ return {
       },
       check = {
         { kind = 'has', want = { '><((o>', 'V(o_o)V' }, say = 'three fish and a crab' },
-        { kind = 'expr', cases = { { '[tank[t][30 + t % 2] for t in range(6)]', '["O"] * 6' }, { '["".join(tank[r][20:23]) for r in [4, 5, 6]]', '[" # ", "  #", "###"]' } } },
+        { kind = 'expr', say = 'a trail of bubbles, and a glider', cases = { { '[tank[t][30 + t % 2] for t in range(6)]', '["O"] * 6' }, { '["".join(tank[r][20:23]) for r in [4, 5, 6]]', '[" # ", "  #", "###"]' } } },
       },
       hints = {
         '`put` is one loop over the places in `art`: `for i in range(len(art)):`. Inside it, one square of the tank becomes one letter.',

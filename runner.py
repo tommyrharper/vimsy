@@ -196,6 +196,8 @@ def check(c, ns, out, src):
             if said and not t["ok"]:
                 t["printed"] = said[:200]
             tests.append(t)
+        if c.get("say") and all(t["ok"] for t in tests):  # one line for all the cases
+            tests = [{"ok": True, "say": c["say"]}]
     return tests
 
 

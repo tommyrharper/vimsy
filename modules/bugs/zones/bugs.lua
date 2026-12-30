@@ -318,8 +318,8 @@ return {
         { say = 'On which line did it stop? `answer` and the number', answer = '7' },
         { say = 'Go there with `vim +7 glow.py` and turn `total` into `str(total)`', sh = 'python3 glow.py 2>/dev/null | grep -q "Fireflies: *46"' },
         { say = 'Run it again. A new traceback! That is progress', ran = '^python3 +glow%.py', fail = true },
-        { say = 'Mend that line the same way', sh = 'python3 glow.py 2>/dev/null | grep -q "so 92 eyes"' },
-        { say = 'Run it once more, and enjoy the silence', ran = '^python3 +glow%.py' },
+        { say = 'Read what is wrong and where, and mend that line too', sh = 'python3 glow.py 2>/dev/null | grep -q "so 92 eyes"' },
+        { say = 'Run it once more: no traceback left', ran = '^python3 +glow%.py' },
       },
       hints = {
         'Read from the bottom: the last line says what is wrong, the File line above it says where.',
@@ -389,7 +389,7 @@ return {
         '        return "caught"',
         '    return "passed"',
       },
-      check = { kind = 'expr', cases = {
+      check = { kind = 'expr', say = 'four caught, the good one passed', cases = {
         { 'trap(lambda jars: jars[0])', '"caught"' },
         { 'trap(lambda jars: jars[len(jars) - 1])', '"caught"' },
         { 'trap(lambda jars: sum(jars))', '"caught"' },
@@ -441,7 +441,7 @@ return {
       },
     },
     {
-      id = 'bugs.nights', type = 'shell', name = 'The Night It Broke', who = 'bugs_moss', needs = { 'git' }, gems = { 'bugs.bisect', 'bugs.halving' },
+      id = 'bugs.nights', type = 'shell', name = 'The Night It Broke', who = 'bugs_moss', needs = { 'git', 'python3' }, gems = { 'bugs.bisect', 'bugs.halving' },
       brief = 'Sixteen commits, one for each night. `git bisect` steps to the middle one. You run the check and say `git bisect good` or `git bisect bad`. Half the nights are cleared at once, and it steps to the middle of what is left.',
       files = {
         ['.gitconfig'] = { '[init]', '\tdefaultBranch = main', '[core]', '\tpager = cat', '[user]', '\tname = Moss', '\temail = moss@jungle.example', '[advice]', '\tdetachedHead = false' },
@@ -481,7 +481,7 @@ done
         'After every step git has put another night in the folder. Run  python3 check.py  again: it looks at that night.',
         'The lamp glows:  git bisect good  . Dark:  git bisect bad  . Four rounds are enough for sixteen nights.',
         'Said the wrong thing? Leave with  git bisect reset  and begin again with  git bisect start',
-        'In order:  python3 check.py,  git bisect start,  git bisect bad,  git bisect good night1,  then check and good, check and good or bad, until it says which is the first bad commit. Then  answer 11  and  git bisect reset',
+        'In order:  python3 check.py,  git bisect start,  git bisect bad,  git bisect good night1,  then  python3 check.py  and  git bisect good  if it glows or  git bisect bad  if it is dark, again and again until git says  is the first bad commit  . Then  answer 11  and  git bisect reset',
       },
       solve = { 'python3 check.py', 'git bisect start', 'git bisect bad', 'git bisect good night1', 'python3 check.py',
         'git bisect good', 'python3 check.py', 'git bisect bad', 'python3 check.py', 'git bisect good', 'python3 check.py', 'git bisect bad', 'answer 11', 'git bisect reset' },
@@ -521,8 +521,8 @@ done
         { kind = 'expr', cases = { { 'len(tree(3))', '3' } } },
         { kind = 'call', fn = 'tree', cases = { { '1', '["^"]' } } },
         -- Dots, because the output box squeezes runs of spaces.
-        { kind = 'expr', cases = { { '"/".join(tree(3)).replace(" ", ".")', '"..^/.^o^/^o^o^"' } } },
-        { kind = 'expr', cases = { { 'plant(old := ["^"])', '["^", "|"]' }, { 'old', '["^"]' } } },
+        { kind = 'expr', say = 'three branches, each one wider', cases = { { '"/".join(tree(3)).replace(" ", ".")', '"..^/.^o^/^o^o^"' } } },
+        { kind = 'expr', say = 'plant() leaves the old tree alone', cases = { { 'plant(old := ["^"])', '["^", "|"]' }, { 'old', '["^"]' } } },
         { kind = 'stdout', want = '     ^\n    ^o^\n   ^o^o^\n  ^o^o^o^\n ^o^o^o^o^\n^o^o^o^o^o^\n     |\n', say = 'the Firefly Tree is lit' },
       },
       hints = {

@@ -171,7 +171,7 @@ return {
           { when = { no = 'cipher.count' }, say = '*SALT*. I had a reason for that word. Hold on to it. Now Rook\'s last letter, one chamber on: a long one. Long letters talk too much.' },
           { when = { no = 'cipher.dig' }, say = {
             'The key is *7*! Then it reads: *the treasure note wears two coats. The inner one is this same key. The outer one is our shared secret.*',
-            'Rook used one key for everything. Dreadful habit. Lucky for us. The rest of the letters are in the chest at the far end.',
+            'Rook used the same key twice. Dreadful habit. Lucky for us. The rest of the letters are in the chest at the far end.',
           } },
           { when = { no = 'cipher.pin' }, say = 'My locker is in the Scent Cave, east. Four digits. My own birthday, or somebody\'s. You will have to find out as a stranger would.' },
           { say = 'Go on, the pier is through the cave. I shall meet you there. Do not ask how. Spies.' },
@@ -466,7 +466,7 @@ return {
         'print(scent("biscuits"))',
       },
       check = {
-        { kind = 'call', fn = 'scent', cases = {
+        { kind = 'call', fn = 'scent', say = 'the very same as SHA-256', cases = {
           { '"hound"', '__import__("hashlib").sha256(b"hound").hexdigest()' },
           { '""', '__import__("hashlib").sha256(b"").hexdigest()' },
           { '"a" * 5000', '__import__("hashlib").sha256(b"a" * 5000).hexdigest()' },
@@ -529,7 +529,7 @@ return {
       },
       check = {
         { kind = 'stdout', want = '0417\n' },
-        { kind = 'call', fn = 'crack', cases = {
+        { kind = 'call', fn = 'crack', say = 'cracks 0042 and 9999 too', cases = {
           { '__import__("hashlib").sha256(b"0042").hexdigest()', '"0042"' },
           { '__import__("hashlib").sha256(b"9999").hexdigest()', '"9999"' },
         } },
@@ -570,7 +570,7 @@ return {
     },
     {
       id = 'cipher.secret', type = 'code', name = 'A Secret, Shouted', who = 'cipher_quill', gems = { 'cipher.dh' },
-      brief = 'The paint is this:\n\n  pow(5, 3, 23)  # 10\n\n5 to the power 3 is 125, and 125 % 23 is 10. Easy to do, hard to *undo*: unmixable.\n\nWhat I shout: 5 to the power of my secret, `% 23`.\n\nThe key: *what I hear* to the power of my secret, `% 23`.\n\nBoth ends get the same key. Real ones use numbers hundreds of digits long.',
+      brief = 'The paint is this:\n\n  pow(5, 3, 23)  # 10\n\n5 to the power 3 is 125, and 125 % 23 is 10. Easy to do, very hard to *undo*, like mixed paint.\n\nWhat I shout: 5 to the power of my secret, `% 23`.\n\nThe key: *what I hear* to the power of my secret, `% 23`.\n\nBoth ends get the same key. Real ones use numbers hundreds of digits long.',
       start = {
         'def shout(mine):',
         '    return 0',

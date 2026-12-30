@@ -32,9 +32,9 @@ return {
       tip = 'Walk into the `R` to talk to Rosa. Every `?` is a job.',
       map = {
         '##############################################################',
-        '#  bb         bbb                 *           bbbb      *    #',
-        '#  bbb   1    bb      2       bb        bb    bbb       bb   #',
-        '#                             bb   H    bb                   #',
+        '#  bb         bbb                 *           bbbb      *#####',
+        '#  bbb   1    bb      2       bb        bb    bbb       b#####',
+        '#                             bb   H    bb               #####',
         '<   @                                             R      |   >',
         '#                      S                                 |   #',
         '#..............................                 3        #####',
@@ -135,8 +135,8 @@ return {
         '#   bbbbbbb                                        b   b   #',
         '#   bbbbbbbbb     bbbbb       bbbbbbbbbbbb   bbbbbbbbbbb   #',
         '#   bb  Q  bb     bbbbb  3  4 bbbbbbbbbbbb                 #',
-        '#          bb                               H              |',
-        '#   bbbb bbbb        *        bbbbbbbbbbbb                 >',
+        '#          bb                               H              #',
+        '#   bbbb bbbb        *        bbbbbbbbbbbb                |>',
         '############################################################',
       },
       intro = { say = {
@@ -265,7 +265,7 @@ return {
       hints = {
         'Two cases, so an `if` and an `else`. Is `move` the word `"undo"`, or a real move?',
         'For an undo: `done.pop()`. For anything else: the `append` that is there already, one step further in.',
-        'The inside of the loop:\n      if move == "undo":\n          done.pop()\n      else:\n          done.append(move)',
+        'The inside of the loop:\n          if move == "undo":\n              done.pop()\n          else:\n              done.append(move)',
       },
     },
     {
@@ -320,7 +320,7 @@ return {
       hints = {
         'Two things happen each turn: the front lorry leaves the line, and the same lorry joins the end. Looking at `line[0]` does not take it out.',
         '`line.popleft()` takes the first one out and hands it to you. `.append()` works on a deque just as it does on a list.',
-        'The inside of the loop:\n      lorry = line.popleft()\n      line.append(lorry)',
+        'The inside of the loop:\n          lorry = line.popleft()\n          line.append(lorry)',
       },
     },
     {
@@ -608,17 +608,17 @@ return {
         '',
         'print(run([5, 2, 9, "go", 1, "go"]))',
       },
-      check = { kind = 'call', fn = 'run', cases = {
+      check = { { kind = 'src', has = { 'heappop(', 'heappush(' }, say = 'uses heappush and heappop' }, { kind = 'call', fn = 'run', cases = {
         { '[5, 2, 9, "go", 1, "go"]', '[2, 1]' },
         { '[5, 2, "go", "go"]', '[2, 5]' },
         { '[4, 8, 6, 7, 3, "go", "go", 5, "go", "go"]', '[3, 4, 5, 6]' },
         { '[10, 9, "go"]', '[9]' },
         { '[1, 2]', '[]' },
-      } },
+      } } },
       hints = {
         'You wrote this loop on the Quay, with `"undo"`. Same `if` and `else`, another pile.',
         '`heapq.heappop(pile)` hands you the smallest: put it in `gone` with `.append()`. A number goes in with `heapq.heappush(pile, call)`, in place of the plain `append`.',
-        'The inside of the loop:\n      if call == "go":\n          small = heapq.heappop(pile)\n          gone.append(small)\n      else:\n          heapq.heappush(pile, call)',
+        'The inside of the loop:\n          if call == "go":\n              small = heapq.heappop(pile)\n              gone.append(small)\n          else:\n              heapq.heappush(pile, call)',
       },
     },
     {

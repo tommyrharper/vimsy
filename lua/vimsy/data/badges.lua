@@ -68,6 +68,7 @@ return {
   { id = 'isle1', name = 'Castaway', desc = 'Finished everything on an island.', test = isles(1) },
   { id = 'isle5', name = 'Old Salt', desc = 'Finished everything on five islands.', test = isles(5) },
   { id = 'isle9', name = 'Ruler of the Waves', desc = 'Finished everything on nine islands.', test = isles(9) },
+  { id = 'isle15', name = 'Seven Seas', desc = 'Finished everything on fifteen islands.', test = isles(15) },
   { id = 'pets20', name = 'Noah', desc = 'Twenty bytelings follow you.', test = function(S) return U.count(S.pets) >= 20 end },
   { id = 'streak3', name = 'Warming Up', desc = 'Played 3 days in a row.', test = function(S) return (S.streak.best or 0) >= 3 end },
   { id = 'streak7', name = 'On Fire', desc = 'Played 7 days in a row.', test = function(S) return (S.streak.best or 0) >= 7 end },

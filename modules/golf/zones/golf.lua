@@ -26,7 +26,7 @@ return {
     { 'golf.card', 'Hole 6: whose score card is that?' },
     { 'golf.macro', 'Hole 7: help the gopher with the guest book' },
     { 'golf.nights', 'Hole 8: the box of old score cards' },
-    { 'seen:golf.green', 'Up the tunnel to the last green' },
+    { 'seen:golf.green', 'Take the tunnel ↓ to the last green' },
     { 'golf.last', 'Hole 9: three tricks in one round' },
     { 'golf.board', 'The nineteenth: draw the honours board, at ?' },
     { { flag = 'golf.friends' }, 'Somebody is waiting by the flag' },
@@ -56,7 +56,7 @@ return {
       things = {
         ['<'] = { exit = 'back', g = '←' },
         ['>'] = { exit = 'golf.dunes' },
-        Z = { sign = {
+        Z = { when = { no = 'golf.board' }, off = { sign = '*VIM GOLF LINKS.* Nine holes. Every key is a stroke. (Under it, four small holes where another sign used to be.)' }, sign = {
           '*VIM GOLF LINKS.* Nine holes. Every key is a stroke, and typed letters are strokes too.',
           'Went wrong? `Space`, then `r`, starts the hole again. No shame in it. We call that *practice*.',
           '*BEWARE OF THE GOPHER.* (Somebody has drawn a small smile on the gopher.)',
@@ -219,7 +219,7 @@ return {
       solve = '4fpjj3Foh', gems = { 'golf.count' },
       brief = {
         'A putting green. `fp` jumps to the next *p*, as you know. Put a number in front and it skips ahead: `2fp` jumps to the *second* p.',
-        '`F` does the same to the left. Count the letters before you press anything. Nine strokes gets you to the `★`.',
+        '`F` does the same to the left. Count the letters before you press anything. Nine strokes get you to the `★`.',
       },
       hints = {
         'There are four words on the top row, and each has one `p`. The last one is where you want to be: `4fp`.',
@@ -396,7 +396,7 @@ return {
       hints = {
         'Look at `gap`: a space, times how many are missing. The balls are simpler: an `"o"`, times the strokes of this hole, `strokes[i]`.',
         'The dots fill what is left of 8: `"." * (8 - strokes[i])`. And the flag, `"|>"`, goes on the end of the `print`.',
-        'The three lines:\n  balls = "o" * strokes[i]\n  dots = "." * (8 - strokes[i])\n  print(holes[i]+gap+balls+dots+"|>")',
+        'The three lines in the loop:\n      balls = "o" * strokes[i]\n      dots = "." * (8 - strokes[i])\n      print(holes[i]+gap+balls+dots+"|>")',
       },
     },
   },

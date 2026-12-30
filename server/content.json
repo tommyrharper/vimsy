@@ -141,6 +141,11 @@
    "name": "Ruler of the Waves"
   },
   {
+   "desc": "Finished everything on fifteen islands.",
+   "id": "isle15",
+   "name": "Seven Seas"
+  },
+  {
    "desc": "Twenty bytelings follow you.",
    "id": "pets20",
    "name": "Noah"
@@ -307,10 +312,22 @@
    "zone": "yard"
   },
   {
+   "desc": "Finished everything in Arcade Pier.",
+   "id": "zone:arcade",
+   "name": "Arcade Pier",
+   "zone": "arcade"
+  },
+  {
    "desc": "Finished everything in Babel Rock.",
    "id": "zone:babel",
    "name": "Babel Rock",
    "zone": "babel"
+  },
+  {
+   "desc": "Finished everything in Bottle Post Bay.",
+   "id": "zone:bottle",
+   "name": "Bottle Post Bay",
+   "zone": "bottle"
   },
   {
    "desc": "Finished everything in Bug Jungle.",
@@ -343,6 +360,12 @@
    "zone": "kata"
   },
   {
+   "desc": "Finished everything in Kitchen Island.",
+   "id": "zone:kitchen",
+   "name": "Kitchen Island",
+   "zone": "kitchen"
+  },
+  {
    "desc": "Finished everything in The Living Reef.",
    "id": "zone:life",
    "name": "The Living Reef",
@@ -361,10 +384,28 @@
    "zone": "mirror"
   },
   {
+   "desc": "Finished everything in Brainwave Bay.",
+   "id": "zone:neuron",
+   "name": "Brainwave Bay",
+   "zone": "neuron"
+  },
+  {
+   "desc": "Finished everything in Pixel Peninsula.",
+   "id": "zone:pixel",
+   "name": "Pixel Peninsula",
+   "zone": "pixel"
+  },
+  {
    "desc": "Finished everything in Query Quay.",
    "id": "zone:query",
    "name": "Harbour Detective",
    "zone": "query"
+  },
+  {
+   "desc": "Finished everything in Regex Ridge.",
+   "id": "zone:regex",
+   "name": "Regex Ridge",
+   "zone": "regex"
   }
  ],
  "gems": [
@@ -3041,6 +3082,86 @@
    "zone": "crates"
   },
   {
+   "a": "In the top left corner, and `y` usually grows *down*: rows are counted from the top, like lines on a page.",
+   "cat": "cs",
+   "id": "pixel.origin",
+   "q": "On a computer screen, where is the dot `x 0, y 0`, and which way does `y` grow?",
+   "t": "y goes down",
+   "zone": "pixel"
+  },
+  {
+   "a": "One dot of a digital picture: a *picture element*. The picture is a grid of them, and each dot is stored as numbers.",
+   "cat": "cs",
+   "id": "pixel.bitmap",
+   "q": "What is a pixel?",
+   "t": "pixel",
+   "zone": "pixel"
+  },
+  {
+   "a": "As a list of rows, each row a list. `pic[y]` is the row, so the dot is `pic[y][x]`: row first, then column.",
+   "cat": "python",
+   "id": "pixel.grid",
+   "q": "In Python, how do you keep a grid, and read the dot in column `x` of row `y`?",
+   "t": "list of lists",
+   "zone": "pixel"
+  },
+  {
+   "a": "`for y in range(h):` with `for x in range(w):` inside it. The inner loop runs all the way through for each `y`.",
+   "cat": "python",
+   "id": "pixel.nested",
+   "q": "In Python, how do you visit every cell of a grid `w` wide and `h` high?",
+   "t": "loop in a loop",
+   "zone": "pixel"
+  },
+  {
+   "a": "`x*x + y*y <= r*r`. That is Pythagoras, with no square root needed.",
+   "cat": "cs",
+   "id": "pixel.circle",
+   "q": "How do you test whether a point `x, y` lies in a circle of radius `r` around `0, 0`?",
+   "t": "inside a circle",
+   "zone": "pixel"
+  },
+  {
+   "a": "As three numbers from 0 to 255: how bright its red, green and blue lights shine. `255 255 0` is yellow.",
+   "cat": "cs",
+   "id": "pixel.rgb",
+   "q": "How does a computer usually store the colour of one dot?",
+   "t": "RGB",
+   "zone": "pixel"
+  },
+  {
+   "a": "Most human eyes have three kinds of cells for colour. Mix three lights well and the eye cannot tell it from the real thing.",
+   "cat": "cs",
+   "id": "pixel.three",
+   "q": "Why do screens get by with only red, green and blue light?",
+   "t": "why three colours",
+   "zone": "pixel"
+  },
+  {
+   "a": "Three pairs of hexadecimal digits: red, green, blue. `ff` is 255, `88` is 136, `00` is 0: orange.",
+   "cat": "cs",
+   "id": "pixel.hex",
+   "q": "How do you read a colour such as `#ff8800`?",
+   "t": "hex colour",
+   "zone": "pixel"
+  },
+  {
+   "a": "`/` gives 3.5. `//` rounds down to a whole number, 3: handy when you need a place in a list.",
+   "cat": "python",
+   "id": "pixel.floor",
+   "q": "In Python, what is the difference between `7 / 2` and `7 // 2`?",
+   "t": "//",
+   "zone": "pixel"
+  },
+  {
+   "a": "For every dot, it works out how much the surface there *faces the lamp*. Facing it is bright, turned away is dark.",
+   "cat": "cs",
+   "id": "pixel.light",
+   "q": "How does a computer make a flat picture of a ball look round?",
+   "t": "shading",
+   "zone": "pixel"
+  },
+  {
    "a": "The language for asking questions of a database: *Structured Query Language*. You say *what* you want, not how to find it, and the database works out the way.",
    "cat": "cs",
    "id": "query.sql",
@@ -3129,10 +3250,10 @@
    "zone": "query"
   },
   {
-   "a": "No: it only goes back to the last commit. After that you need a *backup*, a copy kept somewhere else.",
+   "a": "A *backup*: a copy made before the mistake, and kept somewhere else. The table itself holds only the new values.",
    "cat": "cs",
    "id": "query.backup",
-   "q": "Can `rollback` undo a mistake that has been committed? What can?",
+   "q": "A wrong change has been saved in a database. What gets the old rows back?",
    "t": "Backup",
    "zone": "query"
   },
@@ -3151,6 +3272,166 @@
    "q": "If an index makes searching fast, why not put one on every column?",
    "t": "The price of an index",
    "zone": "query"
+  },
+  {
+   "a": "A shape for text. A program can search for everything that fits it, not just for one fixed word.",
+   "cat": "cs",
+   "id": "regex.what",
+   "q": "What is a regular expression (regex)?",
+   "t": "regex",
+   "zone": "regex"
+  },
+  {
+   "a": "Any one character (normally not a line break). `w.en` matches *wren*, but not *wen*.",
+   "cat": "cs",
+   "id": "regex.any",
+   "q": "In a regex, what does a dot `.` match?",
+   "t": "the dot",
+   "zone": "regex"
+  },
+  {
+   "a": "With a backslash: `1\\.5`. A bare dot matches any character.",
+   "cat": "cs",
+   "id": "regex.realdot",
+   "q": "In a regex, how do you match a real dot, as in 1.5?",
+   "t": "a real dot",
+   "zone": "regex"
+  },
+  {
+   "a": "One or more digits in a row: a whole number such as 12. `[0-9]` alone is a single digit.",
+   "cat": "cs",
+   "id": "regex.class",
+   "q": "What does the regex `[0-9]+` match?",
+   "t": "character class",
+   "zone": "regex"
+  },
+  {
+   "a": "`o+`: one or more. `o*`: any number, even none. `o?`: one or none.",
+   "cat": "cs",
+   "id": "regex.repeat",
+   "q": "In a regex, how do `o+`, `o*` and `o?` differ?",
+   "t": "+ * ?",
+   "zone": "regex"
+  },
+  {
+   "a": "`^` is the start of the line, `$` its end. `^owl$` matches a line that is just *owl*.",
+   "cat": "cs",
+   "id": "regex.anchors",
+   "q": "In a regex, what do `^` and `$` mean?",
+   "t": "^ and $",
+   "zone": "regex"
+  },
+  {
+   "a": "`-E` allows the full regex signs, such as `+` and `?`. `-c` prints how many lines match, not the lines.",
+   "cat": "terminal",
+   "id": "regex.grep",
+   "q": "What do `-E` and `-c` do in `grep -E -c '[0-9]+$' log.txt`?",
+   "t": "grep -E -c",
+   "zone": "regex"
+  },
+  {
+   "a": "`\"3\"`: what the second pair of round brackets matched, as text.",
+   "cat": "python",
+   "id": "regex.group",
+   "q": "In Python, after `m = re.search(\"([a-z]+) ([0-9]+)\", \"owl 3\")`, what is `m.group(2)`?",
+   "t": "groups",
+   "zone": "regex"
+  },
+  {
+   "a": "On every line, it replaces the first `555-` and the four characters after it with *hidden*. The old half of `:s` is a regex.",
+   "cat": "vim",
+   "id": "regex.vimsub",
+   "q": "In Vim, what does `:%s/555-..../hidden/` do?",
+   "t": "pattern in :%s",
+   "zone": "regex"
+  },
+  {
+   "a": "`.*` is greedy: it takes as much as it can. `.*?` is lazy: it stops as soon as the rest fits.",
+   "cat": "cs",
+   "id": "regex.lazy",
+   "q": "In a regex, how do `.*` and `.*?` differ?",
+   "t": "greedy and lazy",
+   "zone": "regex"
+  },
+  {
+   "a": "Writing a run of equal things as a count and the thing: WWWWBBB becomes 4W3B. It is good for plain pictures and bad for ordinary text.",
+   "cat": "cs",
+   "id": "bottle.rle",
+   "q": "What is run-length coding?",
+   "t": "Run-length coding",
+   "zone": "bottle"
+  },
+  {
+   "a": "You get back exactly what you put in, bit for bit. No method can shrink every file: there are fewer short files than long ones.",
+   "cat": "cs",
+   "id": "bottle.lossless",
+   "q": "What does lossless compression mean, and can it shrink every file?",
+   "t": "Lossless",
+   "zone": "bottle"
+  },
+  {
+   "a": "`gzip notes.txt` puts notes.txt.gz in its place, and `gunzip notes.txt.gz` brings the file back. Repeats shrink well, random data not at all.",
+   "cat": "terminal",
+   "id": "bottle.gzip",
+   "q": "In a shell, how do you compress a file and get it back?",
+   "t": "gzip",
+   "zone": "bottle"
+  },
+  {
+   "a": "E is the most common letter in English. Short codes for common things make the whole message shorter.",
+   "cat": "cs",
+   "id": "bottle.morse",
+   "q": "Why is the letter E a single dot in Morse code?",
+   "t": "Morse and codes",
+   "zone": "bottle"
+  },
+  {
+   "a": "A code in which no code word is the start of another. Bits can follow each other without gaps and still be read in only one way. Huffman codes are the best known.",
+   "cat": "cs",
+   "id": "bottle.prefix",
+   "q": "What is a prefix code, and what is it good for?",
+   "t": "Prefix codes",
+   "zone": "bottle"
+  },
+  {
+   "a": "One extra bit that makes the number of ones even. It notices one flipped bit, but not two, and it cannot say which bit it was.",
+   "cat": "cs",
+   "id": "bottle.parity",
+   "q": "What is a parity bit, and what does it miss?",
+   "t": "Parity bit",
+   "zone": "bottle"
+  },
+  {
+   "a": "Send every bit three times and let the majority decide. It works, but the message is three times as long.",
+   "cat": "cs",
+   "id": "bottle.repeat",
+   "q": "What is the simplest code that can repair a flipped bit?",
+   "t": "Say it three times",
+   "zone": "bottle"
+  },
+  {
+   "a": "Three parity bits at places 1, 2 and 4 each watch four of the seven places. The numbers of the ones that fail add up to the place that flipped.",
+   "cat": "cs",
+   "id": "bottle.hamming",
+   "q": "How does a Hamming (7,4) code repair one flipped bit?",
+   "t": "Hamming code",
+   "zone": "bottle"
+  },
+  {
+   "a": "What is more than strictly needed. Compression takes it out to save space, and error correction puts some back to survive damage.",
+   "cat": "cs",
+   "id": "bottle.info",
+   "q": "What is redundancy in a message?",
+   "t": "Redundancy",
+   "zone": "bottle"
+  },
+  {
+   "a": "It carries extra data, an error-correcting code, from which the lost part is worked out. Space probes send their pictures home with codes of this kind.",
+   "cat": "cs",
+   "id": "bottle.space",
+   "q": "Why can a QR code still be read when a corner is dirty?",
+   "t": "Codes that mend",
+   "zone": "bottle"
   },
   {
    "a": "Every letter is moved the same number of steps along the alphabet. The key is that number.",
@@ -3265,6 +3546,86 @@
    "zone": "cipher"
   },
   {
+   "a": "Each gets a short turn. Whoever is not finished goes to the back of the line, so nobody waits for ever.",
+   "cat": "cs",
+   "id": "kitchen.robin",
+   "q": "How does a round robin scheduler share one processor between many programs?",
+   "t": "round robin",
+   "zone": "kitchen"
+  },
+  {
+   "a": "Which one runs now, which memory each may use, and who may touch the disk and the other devices.",
+   "cat": "cs",
+   "id": "kitchen.process",
+   "q": "What does an operating system decide for the programs on a computer?",
+   "t": "operating system",
+   "zone": "kitchen"
+  },
+  {
+   "a": "A bug where the result depends on who happens to be faster. Classic case: two threads read the same number, both change it, and one change is lost.",
+   "cat": "cs",
+   "id": "kitchen.race",
+   "q": "What is a race condition?",
+   "t": "race condition",
+   "zone": "kitchen"
+  },
+  {
+   "a": "A lock that only one thread can hold at a time. The others wait until it is given back. Short for *mutual exclusion*.",
+   "cat": "cs",
+   "id": "kitchen.mutex",
+   "q": "What is a mutex?",
+   "t": "mutex",
+   "zone": "kitchen"
+  },
+  {
+   "a": "It takes the lock, waiting if somebody else has it, runs the indented lines, and gives the lock back, even after an error.",
+   "cat": "python",
+   "id": "kitchen.thread",
+   "q": "In Python, what does `with lock:` do?",
+   "t": "with lock",
+   "zone": "kitchen"
+  },
+  {
+   "a": "Two or more each hold something and wait for what another holds. Nobody lets go, so nobody ever moves.",
+   "cat": "cs",
+   "id": "kitchen.deadlock",
+   "q": "What is a deadlock?",
+   "t": "deadlock",
+   "zone": "kitchen"
+  },
+  {
+   "a": "Everybody takes them in the same fixed order. Then the waiting can never form a circle.",
+   "cat": "cs",
+   "id": "kitchen.ordered",
+   "q": "A program needs several locks at once. Which simple rule prevents deadlock between them?",
+   "t": "lock order",
+   "zone": "kitchen"
+  },
+  {
+   "a": "The *least recently used* item: the one nobody has asked for the longest.",
+   "cat": "cs",
+   "id": "kitchen.lru",
+   "q": "An LRU cache is full and something new comes in. What does it throw out?",
+   "t": "LRU cache",
+   "zone": "kitchen"
+  },
+  {
+   "a": "About 1 nanosecond, 100 nanoseconds, and 100 microseconds. If the first took a second, the last would take more than a day.",
+   "cat": "cs",
+   "id": "kitchen.far",
+   "q": "Roughly how long does a read take from the processor's nearest cache, from memory, and from an SSD?",
+   "t": "how far is the disk",
+   "zone": "kitchen"
+  },
+  {
+   "a": "`wait` stands still until all of them are done. `$!` is the process number of the last one, so `kill $!` stops it.",
+   "cat": "terminal",
+   "id": "kitchen.wait",
+   "q": "In a shell script, how do you wait for background jobs, and how do you stop the last one?",
+   "t": "wait and $!",
+   "zone": "kitchen"
+  },
+  {
    "a": "0 when both inputs are 1, otherwise 1. It is an AND with a NOT behind it: *not and*.",
    "cat": "cs",
    "id": "logic.nand",
@@ -3375,6 +3736,110 @@
    "q": "What goes wrong with some computer clocks in January 2038?",
    "t": "The year 2038 problem",
    "zone": "logic"
+  },
+  {
+   "a": "Read the input, move everything, draw the screen.",
+   "cat": "cs",
+   "id": "arcade.loop",
+   "q": "Which three things does a video game do in every frame, over and over?",
+   "t": "the game loop",
+   "zone": "arcade"
+  },
+  {
+   "a": "Each frame `x += dx`. At a wall, `dx = -dx` turns it round.",
+   "cat": "cs",
+   "id": "arcade.velocity",
+   "q": "In a game, a ball has a place `x` and a step `dx`. How does it move, and how does it bounce off a wall?",
+   "t": "velocity",
+   "zone": "arcade"
+  },
+  {
+   "a": "A small picture, a grid of pixels, that moves about the screen.",
+   "cat": "cs",
+   "id": "arcade.sprite",
+   "q": "What is a sprite in a computer game?",
+   "t": "sprite",
+   "zone": "arcade"
+  },
+  {
+   "a": "Sideways, each must start before the other ends. The same must hold up and down.",
+   "cat": "cs",
+   "id": "arcade.boxes",
+   "q": "How does a game test whether two upright boxes overlap?",
+   "t": "collision",
+   "zone": "arcade"
+  },
+  {
+   "a": "`y += speed`, then `speed -= gravity`. Speed changes the place, gravity changes the speed.",
+   "cat": "cs",
+   "id": "arcade.gravity",
+   "q": "Which two lines, run every frame, make a jump in a game curve like a real one?",
+   "t": "gravity in a game",
+   "zone": "arcade"
+  },
+  {
+   "a": "Each step adds a new head and removes the last bit of tail. To grow, it keeps the tail for one step.",
+   "cat": "cs",
+   "id": "arcade.snake",
+   "q": "In the game Snake, how does the snake move if it is a list of squares, and how does it grow?",
+   "t": "how Snake moves",
+   "zone": "arcade"
+  },
+  {
+   "a": "`r * w + c`, counting from 0. One row down is `+ w`.",
+   "cat": "cs",
+   "id": "arcade.memory",
+   "q": "A grid is kept as one long list, row after row, `w` squares to a row. At which place is row `r`, column `c`?",
+   "t": "a grid in one list",
+   "zone": "arcade"
+  },
+  {
+   "a": "`words.sort(key=len, reverse=True)`. The key is a function, handed over without brackets.",
+   "cat": "python",
+   "id": "arcade.key",
+   "q": "In Python, how do you sort a list of words by length, longest first?",
+   "t": "sort with a key",
+   "zone": "arcade"
+  },
+  {
+   "a": "Always leave a multiple of 4. Then whatever they take, you can make it 4 together.",
+   "cat": "cs",
+   "id": "arcade.nim",
+   "q": "Players take 1, 2 or 3 matches in turn, and the last match wins. What is the winning plan?",
+   "t": "solved games",
+   "zone": "arcade"
+  },
+  {
+   "a": "A base case it can answer without a call, and calls that each get closer to it.",
+   "cat": "cs",
+   "id": "arcade.recursion",
+   "q": "A function that calls itself needs two things to come to an end. Which?",
+   "t": "recursion",
+   "zone": "arcade"
+  },
+  {
+   "a": "It plays every line to the end. On its own turn it takes the highest score, on the other player's turn the lowest.",
+   "cat": "cs",
+   "id": "arcade.minimax",
+   "q": "How does the minimax method choose a move in a two-player game?",
+   "t": "minimax",
+   "zone": "arcade"
+  },
+  {
+   "a": "There are far too many possible games to try them all. Chess programs look some moves ahead and estimate the rest.",
+   "cat": "cs",
+   "id": "arcade.tree",
+   "q": "Minimax solves noughts and crosses. Why can it not simply solve chess?",
+   "t": "too many games",
+   "zone": "arcade"
+  },
+  {
+   "a": "You lose 1 coin in 6 on average: six bets cost 6 coins and bring back 5.",
+   "cat": "cs",
+   "id": "arcade.house",
+   "q": "You bet 1 coin on one number of a fair die. If it comes up you get 5 coins back. What happens in the long run?",
+   "t": "why the house wins",
+   "zone": "arcade"
   },
   {
    "a": "A program that reads another program and does what it says, straight away. `python3` is one.",
@@ -3799,6 +4264,126 @@
    "q": "What does GNU stand for?",
    "t": "GNU",
    "zone": "mirror"
+  },
+  {
+   "a": "Ordinarily a person writes the rules. In machine learning a person brings *examples*, and the program adjusts its own numbers until they fit.",
+   "cat": "cs",
+   "id": "neuron.ml",
+   "q": "How does machine learning differ from ordinary programming?",
+   "t": "Machine learning",
+   "zone": "neuron"
+  },
+  {
+   "a": "It measures the gap to every example it knows, and gives the new thing the label of the closest one.",
+   "cat": "cs",
+   "id": "neuron.near",
+   "q": "How does the *nearest neighbour* method decide what a new thing is?",
+   "t": "Nearest neighbour",
+   "zone": "neuron"
+  },
+  {
+   "a": "The right answer that comes with an example, such as \"boat\" with a picture of a boat. The program learns by comparing its guess with it.",
+   "cat": "cs",
+   "id": "neuron.label",
+   "q": "In machine learning, what is a *label*?",
+   "t": "Labelled data",
+   "zone": "neuron"
+  },
+  {
+   "a": "It multiplies each input by a *weight* and adds it all up. The simplest kind then says 1 if the total is above 0, else 0.",
+   "cat": "cs",
+   "id": "neuron.neuron",
+   "q": "What does an artificial neuron work out?",
+   "t": "An artificial neuron",
+   "zone": "neuron"
+  },
+  {
+   "a": "A number added whatever the inputs are: the weight of an input that is always 1. It sets how easily the neuron says yes.",
+   "cat": "cs",
+   "id": "neuron.bias",
+   "q": "What is the *bias* of an artificial neuron?",
+   "t": "Bias of a neuron",
+   "zone": "neuron"
+  },
+  {
+   "a": "Each weight moves by `(wanted - guess) * input`. A right guess changes nothing, and an input of 0 leaves its weight alone.",
+   "cat": "cs",
+   "id": "neuron.perceptron",
+   "q": "How does a perceptron, a single neuron, learn from a mistake?",
+   "t": "The perceptron rule",
+   "zone": "neuron"
+  },
+  {
+   "a": "One pass over all the training examples. Learning usually takes many.",
+   "cat": "cs",
+   "id": "neuron.epoch",
+   "q": "In machine learning, what is an *epoch*?",
+   "t": "Epoch",
+   "zone": "neuron"
+  },
+  {
+   "a": "\"One or the other, but not both\", called *xor*. Neurons in layers can learn it.",
+   "cat": "cs",
+   "id": "neuron.xor",
+   "q": "Name a simple rule of two inputs that a single neuron cannot learn.",
+   "t": "What one neuron cannot do",
+   "zone": "neuron"
+  },
+  {
+   "a": "A dip where every small step goes up, though there is a deeper valley elsewhere. Always walking downhill can get stuck in one.",
+   "cat": "cs",
+   "id": "neuron.local",
+   "q": "What is a *local minimum*?",
+   "t": "Local minimum",
+   "zone": "neuron"
+  },
+  {
+   "a": "It measures the slope of the error at that spot and takes a step against it, downhill, again and again.",
+   "cat": "cs",
+   "id": "neuron.gradient",
+   "q": "How does *gradient descent* find a good value for a number?",
+   "t": "Gradient descent",
+   "zone": "neuron"
+  },
+  {
+   "a": "It is the size of the steps downhill. Too big: you leap over the valley and may never settle. Too small: it takes ages.",
+   "cat": "cs",
+   "id": "neuron.rate",
+   "q": "What goes wrong if the *learning rate* is too big, or too small?",
+   "t": "Learning rate",
+   "zone": "neuron"
+  },
+  {
+   "a": "Learning the examples by heart, quirks and all, instead of what they have in common. Such a model does well on them and badly on anything new.",
+   "cat": "cs",
+   "id": "neuron.overfit",
+   "q": "What is *overfitting*?",
+   "t": "Overfitting",
+   "zone": "neuron"
+  },
+  {
+   "a": "To test it on things it has never seen. That shows whether it learned something, or only has a good memory.",
+   "cat": "cs",
+   "id": "neuron.test",
+   "q": "Why keep some examples back when you train a model?",
+   "t": "Test data",
+   "zone": "neuron"
+  },
+  {
+   "a": "Billions of numbers called *weights*, nudged until they predicted the next *token* (a word or a piece of one) well. Not a list of facts to look up.",
+   "cat": "cs",
+   "id": "neuron.model",
+   "q": "What does a large language model consist of, once it is trained?",
+   "t": "Inside a language model",
+   "zone": "neuron"
+  },
+  {
+   "a": "That the square does not help to tell them apart, for instance because it is the same in both.",
+   "cat": "cs",
+   "id": "neuron.weights",
+   "q": "A neuron learned to tell two pictures apart. What does a weight of 0 for one square mean?",
+   "t": "Reading the weights",
+   "zone": "neuron"
   }
  ],
  "pets": [
@@ -4150,6 +4735,90 @@
    "id": "token",
    "name": "Token the toad",
    "zone": "babel"
+  },
+  {
+   "art": [
+    " __---__ ",
+    "( (o o) )",
+    " \\_) (_/ ",
+    "   (_,   "
+   ],
+   "fact": "An epoch is one pass over all the examples. An elephant never forgets a single one.",
+   "glyph": "è",
+   "how": "Remembers every boat in Brainwave Bay.",
+   "id": "epoch",
+   "name": "Epoch the elephant",
+   "zone": "neuron"
+  },
+  {
+   "art": [
+    "   ____  ",
+    "  /  (o)>",
+    " (@)__\\  ",
+    " ==\"\"==\"="
+   ],
+   "fact": "A raster is a picture made of rows of dots, like the one on your screen.",
+   "glyph": "ÿ",
+   "how": "Changes colour in the jars of Pixel Peninsula.",
+   "id": "raster",
+   "name": "Raster the chameleon",
+   "zone": "pixel"
+  },
+  {
+   "art": [
+    "   ____  ",
+    "  /||||\\n",
+    " /_||||o>",
+    "   u  u  "
+   ],
+   "fact": "To zip a file is to roll it up small. Unzip it, and every single bit is back where it was.",
+   "glyph": "æ",
+   "how": "Curls up in the shed at Bottle Post Bay.",
+   "id": "zip",
+   "name": "Zip the armadillo",
+   "zone": "bottle"
+  },
+  {
+   "art": [
+    "  .---.  ",
+    " ( o.o ) ",
+    "  )   (o ",
+    "  (_|_)| "
+   ],
+   "fact": "A mutex is a lock that only one can hold at a time. Short for mutual exclusion.",
+   "glyph": "ð",
+   "how": "Guards the egg shelf on Kitchen Island.",
+   "id": "mutex",
+   "name": "Mutex the meerkat",
+   "zone": "kitchen"
+  },
+  {
+   "art": [
+    "   __    ",
+    "  ( ^)===",
+    "   ) \\_/ ",
+    "  (__)   "
+   ],
+   "fact": "In a regex, `.*` takes all it can get. Add a `?` and it takes as little as will do.",
+   "glyph": "þ",
+   "how": "Lives on Regex Ridge, near the sandwiches.",
+   "id": "greedy",
+   "name": "Greedy the pelican",
+   "zone": "regex"
+  },
+  {
+   "art": [
+    " /\\   /\\ ",
+    "( o . o )",
+    " \\_ v _/ ",
+    "  (___)~~"
+   ],
+   "fact": "A sprite is a small picture that moves about in a game.",
+   "glyph": "š",
+   "how": "Flickers between the screens of Arcade Pier.",
+   "id": "sprite",
+   "name": "Sprite the fox",
+   "zone": "arcade"
   }
  ],
  "titles": [
@@ -5180,7 +5849,7 @@
    ],
    "id": "golf",
    "island": true,
-   "n": 105,
+   "n": 107,
    "name": "Vim Golf Links"
   },
   {
@@ -5238,7 +5907,7 @@
    ],
    "id": "bugs",
    "island": true,
-   "n": 102,
+   "n": 104,
    "name": "Bug Jungle"
   },
   {
@@ -5316,8 +5985,66 @@
    ],
    "id": "crates",
    "island": true,
-   "n": 104,
+   "n": 106,
    "name": "Crate Harbour"
+  },
+  {
+   "challenges": [
+    {
+     "id": "pixel.dot",
+     "name": "Three Dots",
+     "type": "trial"
+    },
+    {
+     "id": "pixel.paint",
+     "name": "Paint by Numbers",
+     "type": "edit"
+    },
+    {
+     "id": "pixel.grid",
+     "name": "Who Is That?",
+     "type": "code"
+    },
+    {
+     "id": "pixel.frame",
+     "name": "Ask Every Dot",
+     "type": "code"
+    },
+    {
+     "id": "pixel.far",
+     "name": "Close Enough",
+     "type": "quiz"
+    },
+    {
+     "id": "pixel.disc",
+     "name": "The Round Window",
+     "type": "code"
+    },
+    {
+     "id": "pixel.file",
+     "name": "A Picture You Can Type",
+     "type": "shell"
+    },
+    {
+     "id": "pixel.hex",
+     "name": "Labels on the Jars",
+     "type": "quiz"
+    },
+    {
+     "id": "pixel.shade",
+     "name": "Ten Kinds of Ink",
+     "type": "code"
+    },
+    {
+     "id": "pixel.boss",
+     "name": "Hang the Moon",
+     "type": "code"
+    }
+   ],
+   "id": "pixel",
+   "island": true,
+   "n": 114,
+   "name": "Pixel Peninsula"
   },
   {
    "challenges": [
@@ -5389,8 +6116,144 @@
    ],
    "id": "query",
    "island": true,
-   "n": 110,
+   "n": 115,
    "name": "Query Quay"
+  },
+  {
+   "challenges": [
+    {
+     "id": "regex.dot",
+     "name": "The Smudge",
+     "type": "quiz"
+    },
+    {
+     "id": "regex.hop",
+     "name": "Tit for Tat",
+     "type": "trial"
+    },
+    {
+     "id": "regex.fits",
+     "name": "Build a Dot",
+     "type": "code"
+    },
+    {
+     "id": "regex.count",
+     "name": "Twelve Is One Number",
+     "type": "code"
+    },
+    {
+     "id": "regex.many",
+     "name": "How Long Is a Hoot",
+     "type": "quiz"
+    },
+    {
+     "id": "regex.ends",
+     "name": "Both Ends of a Line",
+     "type": "shell"
+    },
+    {
+     "id": "regex.date",
+     "name": "A Date Taken Apart",
+     "type": "code"
+    },
+    {
+     "id": "regex.phones",
+     "name": "Not on the Wall",
+     "type": "edit"
+    },
+    {
+     "id": "regex.greedy",
+     "name": "The Pelican in the Page",
+     "type": "code"
+    },
+    {
+     "id": "regex.swap",
+     "name": "Right Way Round",
+     "type": "shell"
+    },
+    {
+     "id": "regex.limits",
+     "name": "Not a Nail",
+     "type": "quiz"
+    },
+    {
+     "id": "regex.read",
+     "name": "One Messy Line",
+     "type": "code"
+    },
+    {
+     "id": "regex.boss",
+     "name": "The Whole Sky",
+     "type": "code"
+    }
+   ],
+   "id": "regex",
+   "island": true,
+   "n": 116,
+   "name": "Regex Ridge"
+  },
+  {
+   "challenges": [
+    {
+     "id": "bottle.squeeze",
+     "name": "Four White, Three Black",
+     "type": "code"
+    },
+    {
+     "id": "bottle.longer",
+     "name": "The Fat Letters",
+     "type": "quiz"
+    },
+    {
+     "id": "bottle.unroll",
+     "name": "Unrolled",
+     "type": "code"
+    },
+    {
+     "id": "bottle.gzip",
+     "name": "Dull and Wild",
+     "type": "shell"
+    },
+    {
+     "id": "bottle.lamp",
+     "name": "The Lamp Tree",
+     "type": "trial"
+    },
+    {
+     "id": "bottle.tap",
+     "name": "She Wants More",
+     "type": "edit"
+    },
+    {
+     "id": "bottle.prefix",
+     "name": "No Gaps",
+     "type": "code"
+    },
+    {
+     "id": "bottle.parity",
+     "name": "The Even Guard",
+     "type": "code"
+    },
+    {
+     "id": "bottle.flips",
+     "name": "Two Waves",
+     "type": "quiz"
+    },
+    {
+     "id": "bottle.find",
+     "name": "Three Guards",
+     "type": "code"
+    },
+    {
+     "id": "bottle.boss",
+     "name": "The Letter from Far Rock",
+     "type": "code"
+    }
+   ],
+   "id": "bottle",
+   "island": true,
+   "n": 103,
+   "name": "Bottle Post Bay"
   },
   {
    "challenges": [
@@ -5457,8 +6320,61 @@
    ],
    "id": "cipher",
    "island": true,
-   "n": 103,
+   "n": 105,
    "name": "Cipher Cay"
+  },
+  {
+   "challenges": [
+    {
+     "id": "kitchen.turns",
+     "name": "One Cook, Three Pans",
+     "type": "code"
+    },
+    {
+     "id": "kitchen.eggs",
+     "name": "The Missing Eggs",
+     "type": "quiz"
+    },
+    {
+     "id": "kitchen.lock",
+     "name": "The Wooden Spoon",
+     "type": "code"
+    },
+    {
+     "id": "kitchen.short",
+     "name": "Give the Spoon Back",
+     "type": "edit"
+    },
+    {
+     "id": "kitchen.knives",
+     "name": "After You. No, After You",
+     "type": "quiz"
+    },
+    {
+     "id": "kitchen.order",
+     "name": "Bread Knife First",
+     "type": "trial"
+    },
+    {
+     "id": "kitchen.cache",
+     "name": "What Stays on the Worktop",
+     "type": "code"
+    },
+    {
+     "id": "kitchen.jobs",
+     "name": "Watch No Pot",
+     "type": "shell"
+    },
+    {
+     "id": "kitchen.boss",
+     "name": "The Whole Evening",
+     "type": "code"
+    }
+   ],
+   "id": "kitchen",
+   "island": true,
+   "n": 109,
+   "name": "Kitchen Island"
   },
   {
    "challenges": [
@@ -5520,8 +6436,71 @@
    ],
    "id": "logic",
    "island": true,
-   "n": 108,
+   "n": 111,
    "name": "Clockwork Isle"
+  },
+  {
+   "challenges": [
+    {
+     "id": "arcade.loop",
+     "name": "Round and Round Again",
+     "type": "quiz"
+    },
+    {
+     "id": "arcade.bounce",
+     "name": "One Ball, Two Walls",
+     "type": "code"
+    },
+    {
+     "id": "arcade.sprite",
+     "name": "Half a Fox",
+     "type": "edit"
+    },
+    {
+     "id": "arcade.touch",
+     "name": "The Frog and the Lorry",
+     "type": "code"
+    },
+    {
+     "id": "arcade.jump",
+     "name": "What Goes Up",
+     "type": "code"
+    },
+    {
+     "id": "arcade.maze",
+     "name": "Insert Coin",
+     "type": "trial"
+    },
+    {
+     "id": "arcade.snake",
+     "name": "Snake",
+     "type": "code"
+    },
+    {
+     "id": "arcade.scores",
+     "name": "Three Letters of Fame",
+     "type": "code"
+    },
+    {
+     "id": "arcade.nim",
+     "name": "A Box of Matches",
+     "type": "quiz"
+    },
+    {
+     "id": "arcade.wins",
+     "name": "It Asks Itself",
+     "type": "code"
+    },
+    {
+     "id": "arcade.boss",
+     "name": "The Machine That Cannot Lose",
+     "type": "shell"
+    }
+   ],
+   "id": "arcade",
+   "island": true,
+   "n": 101,
+   "name": "Arcade Pier"
   },
   {
    "challenges": [
@@ -5588,7 +6567,7 @@
    ],
    "id": "babel",
    "island": true,
-   "n": 101,
+   "n": 102,
    "name": "Babel Rock"
   },
   {
@@ -5646,7 +6625,7 @@
    ],
    "id": "kata",
    "island": true,
-   "n": 106,
+   "n": 108,
    "name": "Kata Atoll"
   },
   {
@@ -5724,7 +6703,7 @@
    ],
    "id": "life",
    "island": true,
-   "n": 107,
+   "n": 110,
    "name": "The Living Reef"
   },
   {
@@ -5792,8 +6771,66 @@
    ],
    "id": "mirror",
    "island": true,
-   "n": 109,
+   "n": 112,
    "name": "Mirror Maze"
+  },
+  {
+   "challenges": [
+    {
+     "id": "neuron.rules",
+     "name": "Rules or Examples?",
+     "type": "quiz"
+    },
+    {
+     "id": "neuron.near",
+     "name": "The Nearest Shell",
+     "type": "code"
+    },
+    {
+     "id": "neuron.label",
+     "name": "Lessons for a Lamp",
+     "type": "edit"
+    },
+    {
+     "id": "neuron.fire",
+     "name": "One Small Neuron",
+     "type": "code"
+    },
+    {
+     "id": "neuron.nudge",
+     "name": "Wrong, but Less So",
+     "type": "code"
+    },
+    {
+     "id": "neuron.fog",
+     "name": "Down Through the Fog",
+     "type": "trial"
+    },
+    {
+     "id": "neuron.valley",
+     "name": "The Ball in the Valley",
+     "type": "code"
+    },
+    {
+     "id": "neuron.exam",
+     "name": "A Fair Exam",
+     "type": "shell"
+    },
+    {
+     "id": "neuron.heart",
+     "name": "An Elephant Never Forgets",
+     "type": "quiz"
+    },
+    {
+     "id": "neuron.boss",
+     "name": "The Flag in the Fog",
+     "type": "code"
+    }
+   ],
+   "id": "neuron",
+   "island": true,
+   "n": 113,
+   "name": "Brainwave Bay"
   }
  ]
 }
