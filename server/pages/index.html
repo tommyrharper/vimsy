@@ -78,10 +78,14 @@ details p { margin-top: 8px; }
 .shots p { color: var(--dim); }
 
 /* ---- the way */
-.way { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(8, auto); grid-auto-flow: column; column-gap: 44px; }
-.way li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); padding: 8px 0; }
-.way li + li:not(:nth-child(9)) { border-top: 1px dashed var(--faint); }
+.way { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); grid-auto-flow: column; column-gap: 44px; }
+.way.isles { grid-template-rows: repeat(5, auto); }
+.way li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); padding: 8px 0; border-top: 1px dashed var(--faint); }
+.way li:first-child, .way:not(.isles) li:nth-child(8), .isles li:nth-child(6) { border-top-color: transparent; }
 .way .n { color: var(--dim); }
+.isles .n { color: var(--blue); }
+#way h3 { display: flex; align-items: center; gap: 12px; margin: 14px 0 6px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+#way h3::after { content: ''; flex: 1; height: 1em; background: radial-gradient(circle at 6px 0, transparent 6px, var(--blue) 6px 7px, transparent 7px) 0 50% / 12px 7px repeat-x; opacity: .5; }
 .way p { color: var(--dim); }
 
 /* ---- scores */
@@ -110,8 +114,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px;
   /* Eighty columns do not fit a phone: the part that matters, larger. From column --x and row --y on, 48 columns and 17 rows. */
   .shot { box-sizing: content-box; aspect-ratio: 1.502; }
   .shot img { width: 165%; max-width: none; transform: translate(calc(var(--x) * -100% / 80), calc(var(--y) * -100% / 24)); }
-  .way { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
-  .way li:nth-child(9) { border-top: 1px dashed var(--faint); }
+  .way, .way.isles { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
+  #way li:not(:first-child) { border-top-color: var(--faint); }
 }
 </style>
 </head>
@@ -163,13 +167,13 @@ footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px;
   <li><a class="shot" href="site/code.gif" style="--x: 31.5; --y: 2"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/code.png"><img src="site/code.gif" width="1348" height="768" alt="A Python loop beside its task: the first run gets a red cross, the loop is changed, and lantern 1 to lantern 8 come out green" loading="lazy"></picture></a><h2>Write real Python</h2><p>From the first <kbd>print</kbd> to programs of your own. Every error comes explained.</p></li>
   <li><a class="shot" href="site/shell.gif" style="--x: 0; --y: 7"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/shell.png"><img src="site/shell.gif" width="1348" height="768" alt="A terminal below a list of steps, each ticked off once its command is typed: ls, cd market, cd stalls, cd .." loading="lazy"></picture></a><h2>Use a real terminal</h2><p>Files, folders, pipes and processes, one command at a time.</p></li>
   <li><a class="shot" href="site/git.gif" style="--x: 0; --y: 7"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/git.png"><img src="site/git.gif" width="1348" height="768" alt="A new git branch called treehouse, and the first commit on it" loading="lazy"></picture></a><h2>Save with real git</h2><p>Your progress becomes a repository, and you make the commits.</p></li>
-  <li><a class="shot" href="site/pets.gif" style="--x: 8; --y: 4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/pets.png"><img src="site/pets.gif" width="1348" height="768" alt="Tab the cat, Queue the duckling and Echo the bat, drawn in letters. Echo is chosen and comes along, over the lily pads" loading="lazy"></picture></a><h2>Find the bytelings</h2><p>16 of them hide in the world. One of them follows you around.</p></li>
-  <li><a class="shot" href="site/chest.gif" style="--x: 4; --y: 2"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/chest.png"><img src="site/chest.gif" width="1348" height="768" alt="The treasure chest: page after page of questions and answers earned so far" loading="lazy"></picture></a><h2>Keep what you learn</h2><p>281 gems, each one a flashcard. The ones you earn go to Anki.</p></li>
+  <li><a class="shot" href="site/pets.gif" style="--x: 8; --y: 4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/pets.png"><img src="site/pets.gif" width="1348" height="768" alt="Tab the cat, Queue the duckling and Echo the bat, drawn in letters. Echo is chosen and comes along, over the lily pads" loading="lazy"></picture></a><h2>Find the bytelings</h2><p>25 of them hide in the world. One of them follows you around.</p></li>
+  <li><a class="shot" href="site/chest.gif" style="--x: 4; --y: 2"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/chest.png"><img src="site/chest.gif" width="1348" height="768" alt="The treasure chest: page after page of questions and answers earned so far" loading="lazy"></picture></a><h2>Keep what you learn</h2><p>407 gems, each one a flashcard. The ones you earn go to Anki.</p></li>
 </ul>
 
 <section id="way">
   <h2>The world</h2>
-  <span class="tally">181 challenges</span>
+  <span class="tally">289 challenges</span>
   <ol class="way">
     <li><span class="n">01</span><div><b>Pebble Cove</b><p>Moving with h j k l</p></div></li>
     <li><span class="n">02</span><div><b>Word River</b><p>Text, sums and the first print</p></div></li>
@@ -185,7 +189,19 @@ footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px;
     <li><span class="n">12</span><div><b>Algorithm Peaks</b><p>The classic puzzles</p></div></li>
     <li><span class="n">13</span><div><b>The Workshop</b><p>An app and a page of your own</p></div></li>
     <li><span class="n">14</span><div><b>The Lighthouse</b><p>A real second computer, over ssh. <a href="https://github.com/tommyrharper/vimsy/blob/main/docs/server.md#a-lighthouse-of-your-own">Bring your own</a></p></div></li>
+  </ol>
+  <h3>Islands</h3>
+  <ol class="way isles">
+    <li><span class="n">≈</span><div><b>Vim Golf Links</b><p>The fewest keys win</p></div></li>
+    <li><span class="n">≈</span><div><b>Bug Jungle</b><p>Read the error, find the bug</p></div></li>
+    <li><span class="n">≈</span><div><b>Crate Harbour</b><p>Stacks, queues, trees and heaps</p></div></li>
+    <li><span class="n">≈</span><div><b>Query Quay</b><p>SQL: ask a database anything</p></div></li>
+    <li><span class="n">≈</span><div><b>Cipher Cay</b><p>Secret codes, hashes and passwords</p></div></li>
+    <li><span class="n">≈</span><div><b>Clockwork Isle</b><p>Gates, adders and a tiny processor</p></div></li>
+    <li><span class="n">≈</span><div><b>Babel Rock</b><p>Build a language of your own</p></div></li>
     <li><span class="n">≈</span><div><b>Kata Atoll</b><p>More puzzles, to stay sharp</p></div></li>
+    <li><span class="n">≈</span><div><b>The Living Reef</b><p>Simulations and the Game of Life</p></div></li>
+    <li><span class="n">≈</span><div><b>Mirror Maze</b><p>Recursion, mazes and shortest paths</p></div></li>
   </ol>
 </section>
 

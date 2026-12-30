@@ -1,0 +1,97 @@
+import re
+import sys
+
+BITE = "[0-9]+|[a-z]+|[-+*=]"
+KNOWN = ["up", "down", "repeat"]
+memory = {}
+
+
+# text -> tokens
+def cut(text):
+    return re.findall(BITE, text)
+
+
+# tokens -> plate orders
+def term(tokens):
+    out = [tokens.pop(0)]
+    while tokens and tokens[0] == "*":
+        tokens.pop(0)
+        out += [tokens.pop(0), "*"]
+    return out
+
+
+def total(tokens):
+    out = term(tokens)
+    while tokens and tokens[0] == "+":
+        tokens.pop(0)
+        out += term(tokens) + ["+"]
+    return out
+
+
+# plate orders -> a number
+def value(word):
+    if word.isdigit():
+        return int(word)
+    return memory[word]
+
+
+def plates(tokens):
+    stack = []
+    for t in tokens:
+        if t == "+":
+            stack.append(stack.pop() + stack.pop())
+        elif t == "*":
+            stack.append(stack.pop() * stack.pop())
+        else:
+            stack.append(value(t))
+    return stack.pop()
+
+
+# a whole sum, with nothing left over
+def work(tokens):
+    orders = total(tokens)
+    if tokens:
+        raise ValueError("left over")
+    return plates(orders)
+
+
+# one line of Hoist -> the new floor
+def ride(words, at):
+    if words[1] == "=":
+        memory[words[0]] = work(words[2:])
+    elif words[0] == "repeat":
+        for i in range(value(words[1])):
+            at = ride(words[2:], at)
+    elif words[0] == "up":
+        at += work(words[1:])
+    elif words[0] == "down":
+        at -= work(words[1:])
+    else:
+        raise ValueError("unknown word")
+    return at
+
+
+# an unknown word -> a kind message
+def kind(word, nr):
+    say = f"line {nr}: {word}?"
+    for k in KNOWN:
+        if k[0] == word[0]:
+            say += f" Did you mean {k}?"
+    return say
+
+
+# the program, line by line
+floor = 0
+nr = 0
+for line in open(sys.argv[1]):
+    nr += 1
+    words = cut(line)
+    if words == []:
+        continue
+    if "=" not in words and words[0] not in KNOWN:
+        sys.exit(kind(words[0], nr))
+    try:
+        floor = ride(words, floor)
+    except (IndexError, KeyError, ValueError):
+        sys.exit(f"line {nr}: I cannot follow: {line.strip()}")
+    print(f"{line.strip():<24} floor {floor}")

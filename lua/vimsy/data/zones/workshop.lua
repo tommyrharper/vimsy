@@ -15,7 +15,7 @@ end
 return {
   id = 'workshop', n = 13, name = 'The Workshop', start = 'workshop.door',
   badge = 'Maker',
-  after = 'The island is yours. Space, then m, for the map',
+  after = 'Sail to an island: Space, then m, for the map',
   goals = {
     { 'idea', 'Tell Bit what you want to build' },
     { 'workshop.note', 'Bit has a note for you: talk to him again' },
@@ -330,7 +330,8 @@ return {
             'Nobody leaves my island without a ceremony, and no ceremony of mine goes without questions. Three old friends have one each. The last one is mine.',
           } },
           { say = {
-            'The island is yours now, {{name}}. `Space` then `m` opens the map: play anything again, for the stars or just for the fun of it.',
+            'This island is yours now, {{name}}. `Space` then `m` opens the map: play anything again, for the stars or just for the fun of it.',
+            'And look below the course on that map. There are islands off the coast: a jungle of bugs, a harbour of crates, a clock you can step inside. Pick one and sail!',
             'And when you sit down to build, your bench in the hall will write you a fresh mentor note. Go on. I will be here.',
           } },
         } },

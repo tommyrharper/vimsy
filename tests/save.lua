@@ -60,6 +60,16 @@ local function run()
   vim.fn.delete(Sv.dir .. '/.git', 'rf')
   J.sync()
   assert(J.unsaved() == 2 and J.commits == 0 and J.unpushed == nil, 'a lost repository leaves every page uncommitted')
+
+  -- An island that opens is told once.
+  local told, open = 0, 0
+  for _, z in ipairs(require('vimsy.data').zones) do
+    if z.addon then S.done[z.needs[1]], open = { stars = 1 }, open + 1 end
+  end
+  for _ = 1, 2 do
+    for _, n in ipairs(Sv.give({})) do told = told + (n[1] == 'isles' and #n[2] or 0) end
+  end
+  assert(open > 0 and told == open, ('%d islands opened, %d told'):format(open, told))
 end
 
 local ok, err = pcall(run)
