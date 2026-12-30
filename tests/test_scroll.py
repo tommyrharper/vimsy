@@ -39,7 +39,13 @@ def play(level, zone, keys):
     for key in keys:
         os.write(fd, key.encode())
         read(0.25)
-    os.kill(pid, 9)
+    # Killed, it would write its save while the folder is being removed.
+    os.write(fd, b"\x1b:qa!\r")
+    try:
+        while os.read(fd, 65536):
+            pass
+    except OSError:  # how Linux says that the other end is closed
+        pass
     os.waitpid(pid, 0)
     subprocess.run(["rm", "-rf", home], check=True)
     return out
