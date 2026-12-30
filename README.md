@@ -1,12 +1,25 @@
-# Vimsy
+<h1 align="center"><a href="https://vimsy.lifeos.casa"><img src="server/site/logo.svg" width="640" alt="Vimsy"></a></h1>
 
-[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+<p align="center">A tiny world inside your terminal that teaches programming from zero:<br>Vim's keys, the command line, Python and git.</p>
 
-A tiny world inside your terminal that teaches programming from zero: Vim's keys, the command line, Python and git. Walk with `h j k l`, rescue bytelings, fill a chest with flashcards for Anki, and end up building something of your own.
+<p align="center">Try it in the browser first: <b><a href="https://vimsy.lifeos.casa">vimsy.lifeos.casa</a></b></p>
 
-Try it in the browser first: **[vimsy.lifeos.casa](https://vimsy.lifeos.casa)**
+<p align="center"><a href="https://github.com/the-shop/mitnc/blob/v1.1/LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.1-red.svg" alt="License: MITNC-1.1"></a></p>
 
-![The Harbour: a quay, a tower and boats, with the player as an @](server/site/world.png)
+![The Harbour, a map drawn in letters: the player, an @, reads a sign, meets Captain Shell the crab and leaps on to a golden d](server/site/world.gif)
+
+Walk with `h j k l`, rescue bytelings, fill a chest with flashcards for Anki, and end up building something of your own.
+
+<table>
+  <tr>
+    <td width="50%"><img src="server/site/code.gif" alt="A Python loop beside its task: the first run gets a red cross, the loop is changed, and lantern 1 to lantern 8 come out green"><br><b>Write real Python.</b> Every error comes explained.</td>
+    <td width="50%"><img src="server/site/shell.gif" alt="A terminal below a list of steps, each ticked off once its command is typed: ls, cd market, cd stalls, cd .."><br><b>Use a real terminal.</b> One command at a time.</td>
+  </tr>
+  <tr>
+    <td><img src="server/site/git.gif" alt="A new git branch called treehouse, and the first commit on it"><br><b>Save with real git.</b> You make the commits.</td>
+    <td><img src="server/site/pets.gif" alt="Tab the cat, Queue the duckling and Echo the bat, drawn in letters. Echo is chosen and comes along, over the lily pads"><br><b>Find the bytelings.</b> One of them follows you around.</td>
+  </tr>
+</table>
 
 ## Play
 

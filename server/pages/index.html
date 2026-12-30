@@ -107,9 +107,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px;
   #try { padding: 20px 8px 14px; }
   .say { padding: 0 4px; }
   .shots { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 44px; }
-  /* Eighty columns do not fit a phone: the part that matters, larger. */
-  .shot { aspect-ratio: 3 / 2; }
-  .shot img { width: 165%; max-width: none; transform: translate(calc(var(--x, 0) * -39.4%), calc(var(--y, 0) * -29%)); }
+  /* Eighty columns do not fit a phone: the part that matters, larger. From column --x and row --y on, 48 columns and 17 rows. */
+  .shot { box-sizing: content-box; aspect-ratio: 1.502; }
+  .shot img { width: 165%; max-width: none; transform: translate(calc(var(--x) * -100% / 80), calc(var(--y) * -100% / 24)); }
   .way { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; }
   .way li:nth-child(9) { border-top: 1px dashed var(--faint); }
 }
@@ -159,12 +159,12 @@ footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px;
 </div>
 
 <ul class="shots">
-  <li><a class="shot" href="site/world.png" style="--x: .3; --y: .55"><img src="site/world.png" width="1348" height="768" alt="The Harbour: a map of a quay, a tower and boats, with the player as an @" loading="lazy"></a><h2>Walk with Vim's keys</h2><p>Every place is a real Neovim buffer, so each step is practice.</p></li>
-  <li><a class="shot" href="site/code.png" style="--x: 1; --y: .3"><img src="site/code.png" width="1348" height="768" alt="A task beside a Python loop and what it prints: lantern 1 to lantern 8, all green" loading="lazy"></a><h2>Write real Python</h2><p>From the first <kbd>print</kbd> to programs of your own. Every error comes explained.</p></li>
-  <li><a class="shot" href="site/shell.png" style="--x: 0; --y: .1"><img src="site/shell.png" width="1348" height="768" alt="A terminal below a list of steps: pwd, ls, cd market" loading="lazy"></a><h2>Use a real terminal</h2><p>Files, folders, pipes and processes, one command at a time.</p></li>
-  <li><a class="shot" href="site/git.png" style="--x: 0; --y: .1"><img src="site/git.png" width="1348" height="768" alt="Making a git branch called treehouse and switching to it" loading="lazy"></a><h2>Save with real git</h2><p>Your progress becomes a repository, and you make the commits.</p></li>
-  <li><a class="shot" href="site/pets.png" style="--x: .12; --y: .3"><img src="site/pets.png" width="1348" height="768" alt="Tab the cat, Queue the duckling and Echo the bat, drawn in letters" loading="lazy"></a><h2>Find the bytelings</h2><p>16 of them hide in the world. One of them follows you around.</p></li>
-  <li><a class="shot" href="site/chest.png" style="--x: .12; --y: .1"><img src="site/chest.png" width="1348" height="768" alt="The treasure chest: questions and answers earned so far" loading="lazy"></a><h2>Keep what you learn</h2><p>281 gems, each one a flashcard. The ones you earn go to Anki.</p></li>
+  <li><a class="shot" href="site/world.gif" style="--x: 6; --y: 5"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/world.png"><img src="site/world.gif" width="1348" height="768" alt="The Harbour, a map drawn in letters: the player, an @, reads a sign, meets Captain Shell the crab and leaps on to a golden d" loading="lazy"></picture></a><h2>Walk with Vim's keys</h2><p>Every place is a real Neovim buffer, so each step is practice.</p></li>
+  <li><a class="shot" href="site/code.gif" style="--x: 31.5; --y: 2"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/code.png"><img src="site/code.gif" width="1348" height="768" alt="A Python loop beside its task: the first run gets a red cross, the loop is changed, and lantern 1 to lantern 8 come out green" loading="lazy"></picture></a><h2>Write real Python</h2><p>From the first <kbd>print</kbd> to programs of your own. Every error comes explained.</p></li>
+  <li><a class="shot" href="site/shell.gif" style="--x: 0; --y: 7"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/shell.png"><img src="site/shell.gif" width="1348" height="768" alt="A terminal below a list of steps, each ticked off once its command is typed: ls, cd market, cd stalls, cd .." loading="lazy"></picture></a><h2>Use a real terminal</h2><p>Files, folders, pipes and processes, one command at a time.</p></li>
+  <li><a class="shot" href="site/git.gif" style="--x: 0; --y: 7"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/git.png"><img src="site/git.gif" width="1348" height="768" alt="A new git branch called treehouse, and the first commit on it" loading="lazy"></picture></a><h2>Save with real git</h2><p>Your progress becomes a repository, and you make the commits.</p></li>
+  <li><a class="shot" href="site/pets.gif" style="--x: 8; --y: 4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/pets.png"><img src="site/pets.gif" width="1348" height="768" alt="Tab the cat, Queue the duckling and Echo the bat, drawn in letters. Echo is chosen and comes along, over the lily pads" loading="lazy"></picture></a><h2>Find the bytelings</h2><p>16 of them hide in the world. One of them follows you around.</p></li>
+  <li><a class="shot" href="site/chest.gif" style="--x: 4; --y: 2"><picture><source media="(prefers-reduced-motion: reduce)" srcset="site/chest.png"><img src="site/chest.gif" width="1348" height="768" alt="The treasure chest: page after page of questions and answers earned so far" loading="lazy"></picture></a><h2>Keep what you learn</h2><p>281 gems, each one a flashcard. The ones you earn go to Anki.</p></li>
 </ul>
 
 <section id="way">

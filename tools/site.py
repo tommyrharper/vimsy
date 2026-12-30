@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Take the public page's pictures again: real screens of the game and the share image, into server/site/.
+"""Take the public page's and the README's pictures again, into server/site/:
+the game being played (a gif, and a still png), the logo and the share image.
 
   uv run --no-project --with playwright --with matplotlib --with pillow python tools/site.py [NAME...]
 """
@@ -41,13 +42,25 @@ Sv.save()
 vim.cmd('qall!')
 '''
 
+# The steps are those of tools/shot.py: what is typed, +NAME starts the film, @NAME takes the still.
 SCREENS = {
-    'world': ('town.gate', ['~900', '<Esc>', '~300', 'lllllll', '~2500']),
-    'code': ('lagoon.lanterns', ['~900', '<Esc>', 'kf3s1, 9<Esc>j0fccwlantern<Esc>', '~200', ':w<Enter>', '~350']),
-    'shell': ('town.walk', ['~1200', 'pwd<Enter>', '~400', 'ls<Enter>', '~400', 'cd market<Enter>', '~400', 'ls<Enter>', '~400', 'cd stalls<Enter>', '~400']),
-    'git': ('grove.branch', ['~1200', 'cd nest<Enter>', '~400', 'git branch treehouse<Enter>', '~500', 'git branch<Enter>', '~500', 'git switch treehouse<Enter>', '~500']),
-    'pets': ('lagoon.shore', ['~900', '<Esc>', '~300', '<Space>p', '~400']),
-    'chest': ('lagoon.shore', ['~900', '<Esc>', '~300', '<Space>c', '~400']),
+    'world': ('town.gate', [
+        '~900', '<Esc>', '~2500', '+world', '~900', 'llll', '~100', '@world', 'k', '~3000', '<Enter>', '~3200', '<Enter>', '~500',
+        '22l', '~4500', '<Enter>', '~600', 'fd', '~4500', '<Enter>', '~3800']),
+    'code': ('lagoon.lanterns', [
+        '~900', '<Esc>', '~300', '+code', '~900', ':w<Enter>', '~1700', 'kf3s1, 9<Esc>', '~400', 'j0fccwlantern<Esc>', '~500',
+        ':w<Enter>', '~100', '@code', '~3500']),
+    'shell': ('town.walk', [
+        '~1200', 'pwd<Enter>', '~300', '<C-l>', '~300', '+shell', '~900', 'ls<Enter>', '~900', 'cd market<Enter>', '~700', 'ls<Enter>', '~900',
+        'cd stalls<Enter>', '~800', 'ls<Enter>', '~900', 'cd ..<Enter>', '~2500', '@shell']),
+    'git': ('grove.branch', [
+        '~1200', 'cd nest<Enter>', '~300', '+git', '~900', 'git branch treehouse<Enter>', '~700', 'git branch<Enter>', '~800', 'git switch treehouse<Enter>', '~600', '@git',
+        'echo rope swing >> plan.txt<Enter>', '~500', 'git add plan.txt<Enter>', '~500', 'git commit -m "Rope swing"<Enter>', '~3000']),
+    'pets': ('lagoon.shore', [
+        '~900', '<Esc>', 'llllllj', '~900', '<Enter>', '<Enter>', '~300', 'khhhh', '~4500', '+pets', '~900', '<Space>', '~700', 'p', '~900', '@pets',
+        'jjjjjjjjjj', '~400', '<Enter>', '~1400', '/moon<Enter>', '~900', '/rush<Enter>', '~700', 'h', '~900', '/dusk<Enter>', '~2500']),
+    'chest': ('lagoon.shore', [
+        '~900', '<Esc>', '~2500', '+chest', '~900', '<Space>', '~700', 'c', '~1500', '@chest', *['<C-d>', '~1800'] * 3, '~1000']),
 }
 
 SHARE = '''<!doctype html><meta charset=utf-8><style>%s
@@ -57,6 +70,15 @@ h1{position:absolute;left:572px;top:50px;font-size:44px;line-height:1.25;color:v
 div~div{position:absolute;left:64px;top:206px;width:1072px;height:424px;background:url(file://%s) -166px -139px/1400px}
 </style><div id=l></div><h1>Learn to program<br>by playing.</h1><div></div>
 <script>%s;document.getElementById('l').append(logo())</script>'''
+
+# On a card of its own: gold letters are lost on a white page.
+LOGO = '''() => {
+  const svg = document.querySelector('#l svg')
+  for (const r of svg.children) r.setAttribute('fill', getComputedStyle(r).fill)
+  svg.insertAdjacentHTML('afterbegin', '<rect x="-5" y="-4" width="49.6" height="18.6" rx="1.2" fill="#1a1b26" shape-rendering="auto"/>')
+  svg.setAttribute('viewBox', '-5 -4 49.6 18.6')
+  return new XMLSerializer().serializeToString(svg)
+}'''
 
 
 def read(path):
@@ -73,8 +95,9 @@ def screen(tmp, name):
         f.write(SAVE)
     subprocess.run(['nvim', '--clean', '--headless', '--cmd', 'let g:vimsy_nostart = 1', '-u', 'init.lua', '-c', 'luafile ' + seed],
                    cwd=ROOT, check=True, env={**os.environ, 'AT': at, 'VIMSY_HOME': home, 'HOME': home})
-    subprocess.run([sys.executable, 'tools/shot.py', f'{tmp}/{name}', '--scale', '2', '--env', 'VIMSY_WARP=' + at, *steps, '@' + name],
+    subprocess.run([sys.executable, 'tools/shot.py', f'{tmp}/{name}', '--scale', '2', '--env', 'VIMSY_WARP=' + at, *steps],
                    cwd=ROOT, check=True)
+    shutil.copy(f'{tmp}/{name}/{name}.gif', OUT)
     small(f'{tmp}/{name}/{name}.png', f'{OUT}/{name}.png')
 
 
@@ -93,6 +116,8 @@ def share(tmp):
         page = b.new_page(viewport={'width': 1200, 'height': 630})
         page.goto('file://' + doc)
         page.screenshot(path=f'{tmp}/share.png')
+        with open(OUT + '/logo.svg', 'w') as f:
+            f.write(page.evaluate(LOGO) + '\n')
         b.close()
     small(f'{tmp}/share.png', OUT + '/share.png')
 
@@ -105,8 +130,8 @@ def main():
             list(pool.map(lambda n: screen(tmp, n), [n for n in names if n != 'share']))
         if 'share' in names:
             share(tmp)
-    for n in names:
-        print(n, os.path.getsize(f'{OUT}/{n}.png'))
+    for file in sorted(os.listdir(OUT)):
+        print(file, os.path.getsize(f'{OUT}/{file}'))
 
 
 if __name__ == '__main__':
