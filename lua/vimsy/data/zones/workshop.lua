@@ -567,6 +567,7 @@ return {
       hints = {
         'vim index.html, then i, a heading such as <h1>Hello</h1>, Esc, and :wq.',
         'Forgot the & at the end? Ctrl-c stops the server. Type the whole line again.',
+        'Failed to connect? The server is still waking up. Once it says "Serving HTTP", ask again.',
         'Address already in use? An old server has the port: kill %1 stops it.',
         'Left out --bind 127.0.0.1? kill %1, then start it again with the whole line.',
         'Browser finds nothing? It must run on the same computer as this terminal.',
@@ -574,7 +575,7 @@ return {
       solve = {
         { 'vim index.html', keys = 'i<h1>Hi</h1>\27:wq\r' },
         'python3 -m http.server 8000 --bind 127.0.0.1 &',
-        'curl -s --retry 8 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000',
+        'curl -s --retry 60 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000',
         'kill %1',
       },
     },

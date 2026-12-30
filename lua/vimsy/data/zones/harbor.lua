@@ -3,8 +3,9 @@
 -- The one server of the zone: port 8123, and never reachable from another computer.
 local SERVE = 'python3 -m http.server 8123 --bind 127.0.0.1 &'
 local SERVED = '^python3%s+%-m%s+http%.server%s+8123%s+%-%-bind%s+127%.0%.0%.1%s*&'
--- The bot types faster than a server starts: its first fetch waits for the port.
-local PATIENT = 'curl -s --retry 8 --retry-connrefused --retry-delay 1 '
+-- The bot types faster than a server starts (half a minute on some Macs): its first fetch waits for the port.
+local PATIENT = 'curl -s --retry 60 --retry-connrefused --retry-delay 1 '
+local EARLY = '"Failed to connect"? The server is still waking up. Once it says "Serving HTTP", ask again: press Up until your curl is back, then Enter.'
 
 local function shelf()
   return {
@@ -291,7 +292,7 @@ return {
     {
       id = 'harbor.serve', type = 'shell', name = 'Open the Harbour', who = 'shell', needs = { 'python3', 'curl' },
       gems = { 'harbor.server', 'harbor.curl' },
-      brief = 'A *server* waits at a port and hands out what it is asked for. Whoever asks is a *client*. `curl` is a client: it fetches a page and prints it.\nIn the long command, `8123` is the port, `--bind 127.0.0.1` keeps your harbour private to this computer, and `&` runs it in the background. The server chats as it works: just keep typing.',
+      brief = 'A *server* waits at a port and hands out what it is asked for. Whoever asks is a *client*. `curl` is a client: it fetches a page and prints it.\nIn the long command, `8123` is the port, `--bind 127.0.0.1` keeps your harbour private to this computer, and `&` runs it in the background. It is open once it says `Serving`, and chats as it works: just keep typing.',
       files = shelf(),
       goals = {
         { say = 'See what this harbour has to hand out: `ls`', ran = '^ls' },
@@ -303,6 +304,7 @@ return {
       hints = {
         'Type the long command exactly, with the & at the very end. Without it the server sits in front of you: Ctrl-c stops it, then try again.',
         'No prompt? It is hiding under the server\'s chatter: press Enter. Each line the server prints is one visit: who asked, what for, and a 200 for "here you are".',
+        EARLY,
         '"Address already in use" means a server of yours is running already, and one is enough.  jobs  shows it,  kill %1  stops it.',
       },
       solve = { 'ls', SERVE, PATIENT .. 'localhost:8123/tide.txt', 'curl -s 127.0.0.1:8123/tide.txt', 'kill %1' },
@@ -457,6 +459,7 @@ return {
       hints = {
         'The harbour opens as before:  python3 -m http.server 8123 --bind 127.0.0.1 &   Then press Enter for a fresh prompt.',
         'curl localhost:8123/pong.txt  prints a small page of complaints. One line reads "Error code:" and a number. That number is the answer.',
+        EARLY,
         '4.. means the asker slipped: there is no pong.txt here.  echo pong > pong.txt  makes one. A server hands out whatever is in its folder, the moment it is there.',
       },
       solve = { SERVE, PATIENT .. 'localhost:8123/pong.txt', 'answer 404', 'ls', 'echo pong > pong.txt', 'curl -s localhost:8123/pong.txt', 'kill %1' },

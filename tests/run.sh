@@ -49,7 +49,7 @@ part() {
     game timeout 60 $NVIM -u init.lua -c 'luafile tests/say.lua' && grep -q '^SAY OK' "$tmp/out"
     say say $? ;;
   stuck)
-    game timeout 90 $NVIM --cmd 'let g:vimsy_nostart = 1' -u init.lua -c 'luafile tests/stuck.lua'
+    game timeout 300 $NVIM --cmd 'let g:vimsy_nostart = 1' -u init.lua -c 'luafile tests/stuck.lua'
     say stuck $? ;;
   save)
     game timeout 60 $NVIM --cmd 'let g:vimsy_nostart = 1' -u init.lua -c 'luafile tests/save.lua'
