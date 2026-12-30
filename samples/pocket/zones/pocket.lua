@@ -215,8 +215,8 @@ return {
           sh = '[ "$(grep -c "^#" pocket-app/BRIEF.md)" -ge 4 ] && [ "$(wc -w < pocket-app/BRIEF.md)" -ge 40 ]' },
         { say = 'Commit: `git add BRIEF.md`, `git commit -m "Brief the agent"`',
           sh = 'cd pocket-app && git cat-file -e HEAD:BRIEF.md && git diff --quiet HEAD' },
-        -- A run begun after the brief was last written: leaving and coming back costs no second launch.
-        { say = 'Send it off: `lighthouse agent`', sh = '[ pocket-app/.git/lighthouse/run -nt pocket-app/BRIEF.md ]' },
+        -- A run not older than the brief: leaving and coming back costs no second launch. A Mac's bash compares whole seconds.
+        { say = 'Send it off: `lighthouse agent`', sh = 'cd pocket-app && [ -e .git/lighthouse/run ] && [ ! BRIEF.md -nt .git/lighthouse/run ]' },
         { say = 'Look over its shoulder until it is done: `lighthouse watch`', ran = '^lighthouse watch' },
       },
       hints = {

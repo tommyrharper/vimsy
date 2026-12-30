@@ -13,7 +13,8 @@ build)
   echo "http://127.0.0.1/$n" > "$notes/url" ;;
 agent)
   git cat-file -e HEAD:BRIEF.md
-  git rev-parse HEAD > "$notes/run" ;;
+  git rev-parse HEAD > "$notes/run"
+  touch -r "$(git rev-parse --show-toplevel)/BRIEF.md" "$notes/run" ;; # a Mac's bash compares whole seconds
 watch) [ -f "$notes/run" ] ;;
 fetch)
   export GIT_INDEX_FILE="$notes/index"
