@@ -133,9 +133,9 @@ def pages(base: str, app: S.App) -> None:
     assert f"{sum(len(z['challenges']) for z in content['zones'])} challenges<" in html
     for many, what in ((sum(p.get("zone") not in far for p in content["pets"]), "of them hide"), (sum(g["zone"] not in far for g in content["gems"]), "gems, each")):
         assert f"<p>{many} {what}" in html, (many, what)
-    for path in re.findall(r'(?:href|src)="((?:site|i)\b[^"]*)"', html) + ["site/share.png"]:
+    for path in re.findall(r'(?:href|src|srcset)="((?:site|i)\b[^"]*)"', html) + ["site/share.png"]:
         status, headers, data = ask(base, "GET", "/" + path)
-        assert status == 200 and data and headers["Content-Type"].startswith("image/png" if path != "i" else "text/plain"), path
+        assert status == 200 and data and headers["Content-Type"].startswith("image/" if path != "i" else "text/plain"), path
     for path in ("/site/", "/site/../server.py", "/server.py", "/me/x", "/api", "/api/v1", "/index.html"):
         assert ask(base, "GET", path)[0] in (401, 404), path
 

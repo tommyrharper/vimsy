@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """Play the game in a real terminal (tmux) with real keys and save what the screen shows.
 
-  uv run --no-project --with playwright --with matplotlib python tools/shot.py OUT_DIR [options] STEP...
+  uv run --no-project --with playwright --with matplotlib --with pillow python tools/shot.py OUT_DIR [options] STEP...
 
 STEP is text to type, with <Enter> <Esc> <Space> <Tab> <BS> <Up> <F1> <C-x> for other keys,
-or @name (save OUT_DIR/name.txt and name.png), or ~500 (wait that many ms).
+or @name (save OUT_DIR/name.txt and name.png), or ~500 (wait that many ms),
+or +name (film the steps after it into OUT_DIR/name.gif, typed at a person's pace).
 The game in it never finds a server, unless its home has a config.json that names one.
 Options: --size 80x24, --home DIR (VIMSY_HOME, default OUT_DIR/home), --env K=V (HOME defaults to OUT_DIR/userhome),
 --cmd CMD, --256, --nopng, --scale 2 (pixels per point),
 --bg (also save name.bg.txt, a map of every cell's background colour).
 """
 import html
+import io
 import os
+import random
 import re
 import shutil
 import subprocess
@@ -137,6 +140,26 @@ body{{margin:0;background:#000}}
 </style><div id=t>{''.join(f'<div>{r}</div>' for r in rows)}</div>'''
 
 
+def gif(path, film, end, draw):
+    """film: [(when, screen)]. All frames share one palette, so that each holds only what changed."""
+    from PIL import Image
+
+    def image(screen):
+        return Image.open(io.BytesIO(drawn[screen])).convert('RGB')
+
+    drawn = {screen: draw(screen) for screen in {screen: 0 for _, screen in film}}
+    some = [image(screen) for screen in list(drawn)[::-(-len(drawn) // 12)]]
+    wall = Image.new('RGB', (some[0].width, some[0].height * len(some)))
+    for i, one in enumerate(some):
+        wall.paste(one, (0, i * one.height))
+    colours = wall.quantize(255, dither=Image.Dither.NONE)
+    flat = {screen: image(screen).quantize(palette=colours, dither=Image.Dither.NONE) for screen in drawn}
+    times = [when for when, _ in film] + [end]
+    first, *rest = [flat[screen] for _, screen in film]
+    first.save(path, save_all=True, append_images=rest, loop=0, disposal=1,
+               duration=[round((b - a) * 100) * 10 for a, b in zip(times, times[1:])])
+
+
 def main():
     args = sys.argv[1:]
     out = os.path.abspath(args.pop(0))
@@ -185,16 +208,37 @@ def main():
     clean = {k: v for k, v in os.environ.items() if k not in ('COLORTERM', 'TMUX', 'VIMSY_TEST', 'VIMSY_HOME')}
     subprocess.run(['tmux', '-L', sock, '-f', conf, 'new-session', '-d', '-x', str(cols), '-y', str(rows), *e, cmd],
                    env=clean, check=True)
-    shots = []
+    shots, film, title, pace = [], None, None, random.Random(1)
+
+    def look():
+        """The screen once it holds still: its lines, and where the cursor is."""
+        now = None
+        for _ in range(9):
+            was, now = now, tmux('capture-pane', '-p', '-e', ';', 'display', '-p', '#{cursor_x} #{cursor_y}')
+            if now == was:
+                break
+        *text, at = now.rstrip('\n').split('\n')
+        return tuple(text[:rows]), tuple(map(int, at.split()))
+
+    def wait(seconds):
+        end = time.monotonic() + seconds
+        while film is not None and time.monotonic() < end:
+            screen = look()
+            if not film or film[-1][1] != screen:
+                film.append((time.monotonic(), screen))
+            time.sleep(0.04)
+        time.sleep(max(0, end - time.monotonic()))
+
     try:
-        time.sleep(0.8)
+        wait(0.8)
         for step in steps:
             if step.startswith('~'):
-                time.sleep(int(step[1:]) / 1000)
+                wait(int(step[1:]) / 1000)
+            elif step.startswith('+'):
+                film, title = [], step[1:]
             elif step.startswith('@'):
-                time.sleep(0.25)
-                text = tmux('capture-pane', '-p', '-e').split('\n')[:rows]
-                cx, cy = map(int, tmux('display', '-p', '#{cursor_x} #{cursor_y}').split())
+                wait(0.25)
+                text, at = look()
                 with open(f'{out}/{step[1:]}.txt', 'w') as f:
                     f.write(re.sub(r'\x1b\[[0-9;:?]*[A-Za-z]', '', '\n'.join(text)) + '\n')
                 if bgmap:
@@ -203,34 +247,43 @@ def main():
                              for row in grid(text, cols)]
                     with open(f'{out}/{step[1:]}.bg.txt', 'w') as f:
                         f.write('\n'.join(rows_) + '\n' + ' '.join(f'{v}={k}' for k, v in names.items()) + '\n')
-                shots.append((step[1:], page(text, cols, (cx, cy))))
+                shots.append((step[1:], (text, at)))
             else:
                 for tok in re.findall(r'<[^<>]+>|[^<]+|<', step):
                     name = tok[1:-1] if tok.startswith('<') and tok.endswith('>') and len(tok) > 2 else None
                     if name and (name in KEYS or re.fullmatch(r'[CM]-.', name)):
                         tmux('send-keys', KEYS.get(name, name))
-                    else:
-                        tmux('send-keys', '-l', '--', tok)
-                    time.sleep(0.06)
-                time.sleep(0.2)
-        alive = tmux('list-sessions')
+                        wait(0.06 if film is None else 0.2)
+                        continue
+                    for part in [tok] if film is None else tok:
+                        tmux('send-keys', '-l', '--', part)
+                        wait(0.06 if film is None else pace.uniform(0.06, 0.16))
+                wait(0.2)
+        end, alive = time.monotonic(), tmux('list-sessions')
     finally:
         tmux('kill-server')
-    if png and shots:
+    if png and (shots or film):
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
             b = p.chromium.launch(executable_path=shutil.which('chromium'))
             pg = b.new_page(viewport={'width': 1200, 'height': 900}, device_scale_factor=scale)
-            for name, doc in shots:
-                path = f'{out}/{name}.html'
+
+            def draw(screen):
+                path = f'{out}/screen.html'
                 with open(path, 'w') as f:
-                    f.write(doc)
+                    f.write(page(screen[0], cols, screen[1]))
                 pg.goto('file://' + path)
-                pg.wait_for_timeout(120)
-                pg.locator('#t').screenshot(path=f'{out}/{name}.png')
+                pg.evaluate('document.fonts.ready')
                 os.remove(path)
+                return pg.locator('#t').screenshot()
+
+            for name, screen in shots:
+                with open(f'{out}/{name}.png', 'wb') as f:
+                    f.write(draw(screen))
+            if film:
+                gif(f'{out}/{title}.gif', film, end, draw)
             b.close()
-    print('ended' if not alive.strip() else 'running', ' '.join(n for n, _ in shots))
+    print('ended' if not alive.strip() else 'running', ' '.join(n for n, _ in shots), title or '')
 
 
 if __name__ == '__main__':
