@@ -5,6 +5,7 @@ lab: no challenges
 wreck.a: row 1: nothing leads to `2`
 wreck.a: row 1: nothing leads to `>`
 wreck.b: row 2 is 2 wide, row 1 is 6
+wreck.c: the gate `g` can be walked round
 wreck.quiz q1: needs ask, options and answer
 wreck.trial: row 2 is 2 wide, row 1 is 6
-CHECK FAILED: 9 problems
+CHECK FAILED: 10 problems

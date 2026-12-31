@@ -303,6 +303,119 @@ function M.run()
     end
   end
 
+  -- A gate shuts something: for a player who never meets what it asks for, part of what stands beside it stays
+  -- out of reach, on foot, jumping over water, or in at another door of the zone.
+  local function gates(z)
+    local rooms, asked = {}, {}
+    for _, r in ipairs(z.rooms) do rooms[r.id] = { things = r.things or {}, rows = vim.tbl_map(U.chars, r.map), act = r.intro } end
+    local function each_cell(id, f)
+      for r, row in ipairs(rooms[id].rows) do
+        for c, ch in ipairs(row) do f(r, c, ch) end
+      end
+    end
+
+    local function play(shut)
+      local undone, got = {}, {}
+      for _, c in ipairs(z.challenges) do undone[c.id] = true end
+      local function holds(c)
+        if vim.deep_equal(c, shut) then return false end
+        if type(c) == 'string' then return not undone[c] end
+        if type(c) ~= 'table' then return c ~= false end
+        if c.no ~= nil and holds(c.no) then return false end
+        return not vim.iter({ c.done or {} }):flatten():any(function(id) return undone[id] end)
+      end
+      local function kind(id, r, c)
+        local ch = (rooms[id].rows[r] or {})[c]
+        local t = ch and rooms[id].things[ch]
+        if not t then return ch and not ('#%^'):find(ch, 1, true) and (('~;"'):find(ch, 1, true) and 'water' or 'floor') or 'wall' end
+        while t.when ~= nil and not holds(t.when) do
+          if not t.off then return 'floor' end
+          t = t.off
+        end
+        if t.gate ~= nil then return holds(t.gate) and 'floor' or 'gate' end
+        if t.npc or t.sign or t.spot or t.chest then return 'solid', t end
+        return t.kind or (t.exit and 'exit') or 'floor', t
+      end
+      local function at(id, r, c) return id .. ':' .. r .. ':' .. c end
+      local function met(t)
+        local acts = { { start = t.spot }, t.trigger, unpack(t.talk or {}) }
+        for i = 1, #(t.talk or {}) + 2 do
+          local a = acts[i]
+          if a and a.start and holds(a.when) then undone[a.start] = nil end
+        end
+      end
+
+      local stack
+      local function add(id, r, c)
+        if got[at(id, r, c)] then return end
+        got[at(id, r, c)] = true
+        stack[#stack + 1] = { id, r, c }
+      end
+      local function enter(id, from)
+        if not rooms[id] then return end
+        if rooms[id].act then met({ talk = { rooms[id].act } }) end
+        local door
+        each_cell(id, function(r, c)
+          local k, t = kind(id, r, c)
+          if k == 'exit' and t.exit == from then
+            door = true
+            for _, d in pairs(W.DIR) do
+              if kind(id, r + d[1], c + d[2]) == 'floor' then add(id, r + d[1], c + d[2]) end
+            end
+          end
+        end)
+        if not door then each_cell(id, function(r, c, ch) if ch == '@' then add(id, r, c) end end) end
+      end
+      -- Again from the start until nothing more gets done: what is done opens other gates.
+      local left
+      repeat
+        left, got, stack = U.count(undone), {}, {}
+        enter(z.start)
+        while #stack > 0 do
+          local id, r, c = unpack(table.remove(stack))
+          for _, d in pairs(W.DIR) do
+            local rr, cc = r + d[1], c + d[2]
+            local k, t = kind(id, rr, cc)
+            if t then met(t) end
+            -- Nobody can jump yet in the first zone.
+            if k == 'floor' or k == 'exit' or (k == 'water' and (z.addon or z.n > 1)) then add(id, rr, cc) end
+            if k == 'exit' then enter(t.exit, id) end
+          end
+        end
+      until U.count(undone) == left
+
+      for id, room in pairs(rooms) do
+        for ch, t in pairs(room.things) do
+          if vim.deep_equal(t.gate, shut) then
+            local shuts, near = false, false
+            each_cell(id, function(r, c, x)
+              if x ~= ch then return end
+              for _, d in pairs(W.DIR) do
+                local rr, cc = r + d[1], c + d[2]
+                local k, ok = kind(id, rr, cc), got[at(id, rr, cc)]
+                if k == 'solid' then
+                  for _, e in pairs(W.DIR) do ok = ok or got[at(id, rr + e[1], cc + e[2])] end
+                end
+                if k ~= 'wall' and room.rows[rr][cc] ~= ch then shuts, near = shuts or not ok, near or ok end
+              end
+            end)
+            if near and not shuts then err(id, ('the gate `%s` can be walked round'):format(ch)) end
+          end
+        end
+      end
+    end
+
+    for _, r in ipairs(z.rooms) do
+      for _, t in pairs(r.things or {}) do
+        local key = t.gate and vim.inspect(t.gate)
+        if key and not asked[key] then
+          asked[key] = true
+          play(t.gate)
+        end
+      end
+    end
+  end
+
   local function zone(z)
     local zw = z.id
     if not D.room[z.start] then err(zw, 'start room does not exist: ' .. tostring(z.start)) end
@@ -338,6 +451,7 @@ function M.run()
         if fn.strdisplaywidth(row) > 9 then err(cw, 'art over 9 wide') end
       end
     end
+    gates(z)
     for i, g in ipairs(z.goals or {}) do
       cond(zw .. ' goal ' .. i, g[1])
       if fn.strchars(U.plain(g[2] or '')) > 50 then err(zw .. ' goal ' .. i, 'text over 50 letters') end
@@ -353,34 +467,38 @@ function M.run()
       if r.intro then pages(w, r.intro.say, 54) end
       for ch, t in pairs(r.things or {}) do
         local tw = w .. ' `' .. ch .. '`'
-        cond(tw, t.when)
-        who(tw, t.npc)
-        who(tw, t.who)
-        if t.say then pages(tw, t.say, 54) end
-        if t.sign then pages(tw, t.sign, 54) end
-        if t.spot and not D.challenge[t.spot] then err(tw, 'no such challenge: ' .. t.spot) end
-        if t.gate ~= nil then cond(tw, t.gate) end
-        if t.rune then
-          for _, k in ipairs(type(t.rune) == 'table' and t.rune or { t.rune }) do
-            if not D.keys[k] then err(tw, 'no such key: ' .. k) end
+        while t do
+          cond(tw, t.when)
+          who(tw, t.npc)
+          who(tw, t.who)
+          if t.say then pages(tw, t.say, 54) end
+          if t.sign then pages(tw, t.sign, 54) end
+          if t.spot and not D.challenge[t.spot] then err(tw, 'no such challenge: ' .. t.spot) end
+          if t.gate ~= nil then cond(tw, t.gate) end
+          if t.rune then
+            for _, k in ipairs(type(t.rune) == 'table' and t.rune or { t.rune }) do
+              if not D.keys[k] then err(tw, 'no such key: ' .. k) end
+            end
           end
-        end
-        local talk = t.talk or (t.npc and t) or {}
-        if talk.say or talk.start or talk.give then talk = { talk } end
-        for i, e in ipairs(talk) do
-          cond(tw .. ' talk ' .. i, e.when)
-          if e.say then pages(tw .. ' talk ' .. i, e.say, 54) end
-          if e.start and not D.challenge[e.start] then err(tw, 'no such challenge: ' .. e.start) end
-          if e.go and e.go ~= 'back' and not D.room[e.go] then err(tw, 'no such room: ' .. e.go) end
-          who(tw, e.who)
-        end
-        if t.npc and #talk > 0 and talk[#talk].when ~= nil then err(tw, 'the last thing an npc says needs no `when`, or they may fall silent') end
-        for _, rw in ipairs({ t.chest, t.trigger and t.trigger.give }) do
-          for _, g in ipairs(type(rw) == 'table' and rw.gems or {}) do
-            if not D.gem[g] then err(tw, 'no such gem: ' .. g) end
+          local talk = t.talk or (t.npc and t) or {}
+          if talk.say or talk.start or talk.give then talk = { talk } end
+          for i, e in ipairs(vim.list_extend({ t.trigger }, talk)) do
+            local ew = tw .. (t.trigger and ' trigger' or ' talk ' .. i)
+            cond(ew, e.when)
+            if e.say then pages(ew, e.say, 54) end
+            if e.start and not D.challenge[e.start] then err(tw, 'no such challenge: ' .. e.start) end
+            if e.go and e.go ~= 'back' and not D.room[e.go] then err(tw, 'no such room: ' .. e.go) end
+            who(tw, e.who)
           end
-          if type(rw) == 'table' and rw.pet and not D.pet[rw.pet] then err(tw, 'no such pet: ' .. rw.pet) end
-          if type(rw) == 'table' and rw.badge and not D.badge[rw.badge] then err(tw, 'no such badge: ' .. rw.badge) end
+          if t.npc and #talk > 0 and talk[#talk].when ~= nil then err(tw, 'the last thing an npc says needs no `when`, or they may fall silent') end
+          for _, rw in ipairs({ t.chest, t.trigger and t.trigger.give }) do
+            for _, g in ipairs(type(rw) == 'table' and rw.gems or {}) do
+              if not D.gem[g] then err(tw, 'no such gem: ' .. g) end
+            end
+            if type(rw) == 'table' and rw.pet and not D.pet[rw.pet] then err(tw, 'no such pet: ' .. rw.pet) end
+            if type(rw) == 'table' and rw.badge and not D.badge[rw.badge] then err(tw, 'no such badge: ' .. rw.badge) end
+          end
+          t = t.off
         end
       end
     end

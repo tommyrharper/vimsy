@@ -60,6 +60,13 @@ for t in range(0, steps + 1, 5):
     show(grids[t:t + 5], t)
 ]]
 
+local function station(count)
+  return {
+    ('*THE LIVING REEF.* Field station of Dr Fathom. Species counted today: %d.'):format(count),
+    '(Under it, in pencil.) Five small lights in the deep water last night. They crawled. Gone before I found a pen.',
+  }
+end
+
 -- Coral that grows once a challenge is done.
 local function coral(id, g, hl) return { when = id, g = g, hl = hl } end
 
@@ -114,10 +121,7 @@ return {
       things = {
         ['<'] = { exit = 'back', g = '←' },
         ['>'] = { exit = 'life.shelf' },
-        S = { sign = {
-          '*THE LIVING REEF.* Field station of Dr Fathom. Species counted today: 0.',
-          '(Under it, in pencil.) Five small lights in the deep water last night. They crawled. Gone before I found a pen.',
-        } },
+        S = { when = 'life.shell', sign = station(2), off = { when = 'life.crab', sign = station(1), off = { sign = station(0) } } },
         F = { npc = 'life_fathom', talk = {
           { when = { no = 'life.seed' }, start = 'life.seed', say = {
             'Here is my secret. Nobody ever designed a reef. Each creature follows a tiny rule, over and over, and the *whole* turns out beautiful.',

@@ -9,6 +9,7 @@ import re
 import signal
 import sys
 import time
+import tokenize
 import traceback
 
 
@@ -134,6 +135,15 @@ def compare_output(got, want):
     return None
 
 
+def without_comments(src):
+    lines = src.splitlines(True)
+    for t in tokenize.generate_tokens(io.StringIO(src).readline):
+        if t.type == tokenize.COMMENT:
+            row, col = t.start
+            lines[row - 1] = lines[row - 1][:col] + "\n"
+    return "".join(lines)
+
+
 def check(c, ns, out, src):
     kind = c.get("kind")
     tests = []
@@ -172,8 +182,11 @@ def check(c, ns, out, src):
     elif kind in ("expr", "call"):
         for case in c["cases"]:
             expr = "%s(%s)" % (c["fn"], case[0]) if kind == "call" else case[0]
-            want = eval(case[1], {})
+            wants = [eval(w, {}) for w in case[1:]]  # any of them is right, the first is the one shown
+            want = wants[0]
             t = {"say": expr, "want": repr(want)}  # a row that failed says the rest below: wanted, got
+            if kind == "expr" and len(c["cases"]) == 1 and c.get("say"):
+                t["say"] = c["say"]
             printed = sys.stdout.tell()
             if kind == "call" and not callable(ns.get(c["fn"])):
                 t.update(ok=False, got="no function called %s. Start it with: def %s(...):" % (c["fn"], c["fn"]))
@@ -181,9 +194,9 @@ def check(c, ns, out, src):
                 break
             try:
                 got = eval(expr, ns)
-                t.update(ok=plain(got) == plain(want) and isinstance(got, bool) == isinstance(want, bool), got=repr(got))
+                t.update(ok=any(plain(got) == plain(w) and isinstance(got, bool) == isinstance(w, bool) for w in wants), got=repr(got))
                 if t["ok"]:
-                    t["say"] = "%s gives %r" % (expr, want)
+                    t["say"] = "%s gives %r" % (expr, got)
                 elif got is None and want is not None:
                     t["got"] = "None  (did the function `return` its answer?)"
             except TooLong:
@@ -226,12 +239,13 @@ def main():
     result["out"] = out.getvalue()[:20000]
     if not result["error"]:
         sys.stdout = Out()
+        code = without_comments(src)
         try:
             end = time.monotonic() + spec.get("limit", 4)
             for c in spec.get("checks", []):
                 # The timer rings once: a check after one that ran out gets a moment of its own.
                 signal.setitimer(signal.ITIMER_REAL, max(0.2, end - time.monotonic()))
-                result["tests"].extend(check(c, ns, result["out"], src))
+                result["tests"].extend(check(c, ns, result["out"], code))
         except TooLong:
             result["error"] = explain(TooLong(), path)
         finally:

@@ -36,6 +36,10 @@ r = run("print(0)\n", [{"kind": "src", "has": ["for ", "range"], "say": "uses a 
 assert not r["ok"] and len(r["tests"]) == 1, r
 r = run("print(0)\n", [{"kind": "src", "has": ["for ", "range"]}])
 assert [t["say"] for t in r["tests"]] == ["uses for", "uses range"], r
+# What a comment says is not code. A `#` in a string is no comment.
+for code, ok in (("# for\nprint(0)  # range\n", False), ("s = '#'; [print(i) for i in range(3)]\n", True)):
+    assert run(code, [{"kind": "src", "has": ["for ", "range"]}])["ok"] is ok, code
+    assert run(code, [{"kind": "src", "lacks": ["for ", "range"]}])["ok"] is not ok, code
 r = run('print("a b")\n', [{"kind": "has", "want": ["a", "b"], "say": "prints both"}])
 assert r["ok"] and len(r["tests"]) == 1, r
 r = run('print("a")\n', [{"kind": "has", "want": ["a", "b"]}])
@@ -53,6 +57,12 @@ assert r["ok"] and len(r["tests"]) == 2, r
 for body, says in (("n * 2", ["doubles any number"]), ("4", ["double(2) gives 4", "double(0)"])):  # named: one line, or the cases
     r = run("def double(n):\n    return %s\n" % body, [{"kind": "call", "fn": "double", "cases": [["2", "4"], ["0", "0"]], "say": "doubles any number"}])
     assert [t["say"] for t in r["tests"]] == says, r
+# Any of several right answers will do, and the first is the one shown.
+for body, ok in (("[1, 2]", True), ("[2, 1]", True), ("[1]", False)):
+    r = run("def f():\n    return %s\n" % body, [{"kind": "call", "fn": "f", "cases": [["", "[1, 2]", "[2, 1]"]]}])
+    assert r["ok"] is ok and r["tests"][0]["want"] == "[1, 2]", r
+r = run("x = 1\n", [{"kind": "expr", "cases": [["x", "2"]], "say": "x is two"}])
+assert not r["ok"] and r["tests"][0]["say"] == "x is two", r
 r = run("def double(n):\n    print(n * 2)\n", [{"kind": "call", "fn": "double", "cases": [["2", "4"]]}])
 assert not r["ok"] and "return" in r["tests"][0]["got"], r
 # What the function printed on the way is shown with the case that failed, not as the program's own output.

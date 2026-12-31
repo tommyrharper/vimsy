@@ -104,7 +104,7 @@ Room fields: `id`, `name`, `map`, `things`, `intro = { say, give, ... }` (run th
 | `npc = 'castid'` | `talk` | solid. `talk` is a list of acts; the first whose `when` holds is played, the last has no `when` |
 | `sign = 'text'` or pages | | solid, drawn `¶` |
 | `exit = 'room.id'` | `g` (default `→`) | door. The hero arrives beside the door that leads back |
-| `gate = cond` | `say`, `who` | solid `▒` until `cond` holds, then floor. `say` is what a bump says, spoken by `who` (default the sign) |
+| `gate = cond` | `say`, `who` | solid `▒` until `cond` holds, then floor. The checker refuses one that can be walked round or jumped past. `say` is what a bump says, spoken by `who` (default the sign) |
 | `spot = 'challenge.id'` | `g`, `say`, `who` | solid. Starts the challenge. Drawn `g` (default `?`) until it is done, then `✓`. `say` is spoken before each play until it is done |
 | `rune = 'w'` or a list | `say`, `g` | walkable. Gives the keys, once |
 | `chest = reward` | `say` | solid. Opens once |
@@ -130,7 +130,7 @@ Shared fields: `id`, `type`, `name`, `gems = {ids}` (flashcards given on the fir
 
 ### trial
 
-A little map of its own: `map`, `things` (usually only a `goal`), `keys` (the only keys allowed; list earlier ones too if wanted), `brief` (pages, spoken the first time). Reach `★`. `need = 'all'`: every shard first. `counts = true`: par assumes counts are used, say so in the brief.
+A little map of its own: `map`, `things` (usually only a `goal`), `keys` (the only keys allowed; list earlier ones too if wanted), `brief` (pages, spoken the first time). Reach `★`. `need = 'all'`: every shard first; `need = 'order'`: every shard, in reading order. `counts = true`: par assumes counts are used, say so in the brief.
 
 Stars are for few keys: 3 at par, 2 up to `par * 1.5 + 1`. Par is the fewest keys the solver finds with the allowed keys. Give `solve = 'keys'` when the best way needs `n N ; ,` (the solver never tries them) or when par should be easier than the true best: par is then the key count of `solve`, and the bot plays it. A count costs its digits; a search costs the key, the word and Enter. Hints are free in a trial.
 
@@ -153,10 +153,10 @@ A real Python file, run on `:w`. The cursor starts on the last line of `start`: 
 - `{ kind = 'stdout', want = 'hello\n' }`: prints exactly this.
 - `{ kind = 'has', want = 'text' }` or a list: the output contains it.
 - `{ kind = 'lines', n = 3 }`: prints this many lines.
-- `{ kind = 'src', has = {'for '}, lacks = {'print(6)'} }`: the code itself contains or avoids these.
+- `{ kind = 'src', has = {'for '}, lacks = {'print(6)'} }`: the code itself, without its comments, contains or avoids these. Test what the code *does* where you can: a right answer may be written in many ways.
 - `{ kind = 'vars', vars = { x = '5' } }`: variables have these values (Python expressions).
-- `{ kind = 'call', fn = 'double', cases = { { '2', '4' }, { '"ab"', '"abab"' } } }`: `double(2) == 4`. Arguments and results are Python expressions.
-- `{ kind = 'expr', cases = { { 'len(names)', '3' } } }`: any expression.
+- `{ kind = 'call', fn = 'double', cases = { { '2', '4' }, { '"ab"', '"abab"' } } }`: `double(2) == 4`. Arguments and results are Python expressions. A case may list several results, each of them right.
+- `{ kind = 'expr', cases = { { 'len(names)', '3' } } }`: any expression. Give a long one a `say`.
 
 Python 3.8 and later, standard library only. No `match`, no `list[int]` hints, no `|` in types.
 

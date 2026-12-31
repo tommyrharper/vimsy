@@ -362,7 +362,7 @@ return {
     },
     {
       id = 'bugs.trap', type = 'code', name = 'A Trap for Impostors', who = 'bugs_moss', gems = { 'bugs.assert', 'bugs.edges', 'bugs.tests' },
-      brief = '`assert` is a tripwire:\n\n  assert 2 > 1   # quiet\n  assert 2 > 3   # stops\n\n`test` gets a function `f` and tries it out. An honest `f` gives the biggest number of a list, and 0 for an empty one.\n\nOne jar is too easy: even an impostor that takes the *first* jar passes. Add asserts until every impostor is caught.\n\nThe lower half is mine. It springs the trap.',
+      brief = '`assert` is a tripwire:\n\n  assert 2 > 1   # quiet\n  assert 2 > 3   # stops\n\n`test` gets a function `f` and tries it out. An honest `f` gives the biggest number of a list, and 0 for an empty one.\n\nOne jar is too easy: even an impostor that takes the *first* jar passes. Add asserts until all impostors are caught.\n\nThey come as `lambda jars: ...`, a tiny function with no name.',
       start = {
         'def test(f):',
         '    assert f([9]) == 9',
@@ -397,7 +397,7 @@ return {
         { 'trap(lambda jars: max(jars, default=0))', '"passed"' },
       } },
       hints = {
-        'Run it: each row below is a suspect, and `lambda jars: ...` is a tiny function without a name. `jars[0]` takes the first jar, `max` takes the biggest but falls over an empty list. Only the last suspect is honest.',
+        'Run it: each row below is a suspect. `jars[0]` takes the first jar, `max` takes the biggest but falls over an empty list. Only the last suspect is honest.',
         'Put the biggest number in the *middle* of a list, and neither the first nor the last jar will do. Then an empty list, `[]`, which should give 0.',
         'In place of the two comments:\n      assert f([3, 9, 5]) == 9\n      assert f([]) == 0',
       },
