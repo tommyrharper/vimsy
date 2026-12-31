@@ -27,6 +27,7 @@ end
 local function run()
   assert(vim.env.VIMSY_TEST, 'needs a home of its own')
   sleep(300)
+  Sv.S.badges.owl = 1 -- else its card comes first between midnight and five
   send('<CR>', function() return kind() == 'ask' end, 'the title did not ask for a name')
   send('Robin<CR>', function() return kind() == 'say' end, 'Bit did not speak')
   local said, c = top(), W.c

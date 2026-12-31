@@ -7,7 +7,12 @@ local out = { version = require('vimsy.net').version(), titles = Sv.TITLES, zone
 for _, z in ipairs(D.zones) do
   local cs = {}
   for _, c in ipairs(z.challenges) do cs[#cs + 1] = { id = c.id, name = c.name, type = c.type } end
-  out.zones[#out.zones + 1] = { id = z.id, n = z.n, name = z.name, optional = z.optional, island = z.addon and true or nil, challenges = cs }
+  local keys = {}
+  for _, k in ipairs(D.keylist) do
+    if k[4] == z.n then keys[#keys + 1] = { key = k[1], what = k[2] } end
+  end
+  out.zones[#out.zones + 1] = { id = z.id, n = z.n, name = z.name, optional = z.optional, island = z.addon and true or nil,
+    needs = z.needs and z.needs[2], keys = keys[1] and keys, challenges = cs }
   for _, g in ipairs(z.gems or {}) do
     out.gems[#out.gems + 1] = { id = g.id, zone = z.id, cat = g.cat, t = g.t, q = g.q, a = g.a }
   end

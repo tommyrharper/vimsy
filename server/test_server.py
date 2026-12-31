@@ -234,6 +234,10 @@ def central(state: Path) -> None:
                 assert call(base, method, "/admin/api" + path, body, token, headers)[0] == 401, path
     assert call(base, "GET", "/api/v1/view", token=app.key)[0] == 401 and len(app.players) == 1
     everyone = lambda: {p["id"]: p for p in call(base, "GET", "/admin/api", token=app.key)[1]["players"]}
+    assert call(base, "GET", "/admin/api/course")[0] == 401
+    course = call(base, "GET", "/admin/api/course", token=app.key)[1]["zones"]
+    assert [z["id"] for z in course] == [z["id"] for z in content["zones"]] and all(z["about"] and z["gems"] and z["challenges"] for z in course)
+    assert course[0]["about"] == "Moving with h j k l" and [k["key"] for k in course[0]["keys"]][:4] == list("hjkl")
     assert [(p["owner"], p["public"], p["lighthouse"], p["seen"]) for p in everyone().values()] == [(True, True, True, 0)]
     assert names() == []  # who has not played is on no scoreboard
 
