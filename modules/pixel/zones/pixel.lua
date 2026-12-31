@@ -396,6 +396,7 @@ return {
         { '1', '["  ##  ", "######", "  ##  "]' },
         { '2', '["    ##    ", "  ######  ", "##########", "  ######  ", "    ##    "]' },
         { '0', '["##"]' },
+        { '3', '["      ##      ", "  ##########  ", "  ##########  ", "##############", "  ##########  ", "  ##########  ", "      ##      "]' },
       } },
       hints = {
         'It is the frame again with another question. Not *are you on the edge?* but *are you near enough to the middle?*',
@@ -478,7 +479,7 @@ return {
       },
       check = {
         { kind = 'call', fn = 'shade', cases = { { '0', '" "' }, { '255', '"@"' }, { '128', '"+"' }, { '25', '" "' }, { '26', '"."' }, { '200', '"#"' } } },
-        { kind = 'lines', n = 5, say = 'the photo has five rows' },
+        { kind = 'has', want = '++@@    @@++', say = 'the photo is there' },
       },
       hints = {
         'Two steps: turn `v` into a place from 0 to 9, then take the letter at that place.',
@@ -488,7 +489,7 @@ return {
     },
     {
       id = 'pixel.boss', type = 'code', name = 'Hang the Moon', who = 'pixel_umber', gems = { 'pixel.light' },
-      brief = '`z` is how far a dot bulges towards you. The lamp is up, left and in front, so a dot faces it by\n\n  f = z - x - y\n\n`light` gives 1 if `f` is below 0: the dark side. Else `1 + f * 2 // 3`.\n\nOn the ball, `left` is 0 or more. Then `z` is its square root, made whole:\n\n  z = int(left ** 0.5)\n\nAdd its letter of `RAMP`, twice. Off the ball: two spaces.',
+      brief = '`z` is how far a dot bulges towards you. The lamp is up, left and in front, so a dot faces it by\n\n  f = z - x - y\n\n`light` gives 1 if `f` is below 0: the dark side. Else `1 + f * 5 // R`.\n\nOn the ball, `left` is 0 or more. Then `z` is its square root, made whole:\n\n  z = int(left ** 0.5)\n\nAdd its letter of `RAMP`, twice. Off the ball: two spaces.',
       start = {
         'RAMP = " .:-=+*#%@"',
         'R = 7',
@@ -510,7 +511,7 @@ return {
         '    f = z - x - y',
         '    if f < 0:',
         '        return 1',
-        '    return 1 + f * 2 // 3',
+        '    return 1 + f * 5 // R',
         'for y in range(-R, R + 1):',
         '    row = ""',
         '    for x in range(-R, R + 1):',
@@ -525,13 +526,13 @@ return {
         'print(" " * 10 + "." * 22)  # shadow',
       },
       check = {
-        { kind = 'call', fn = 'light', cases = { { '0, 0, 8', '6' }, { '-5, -4, 4', '9' }, { '5, 5, 3', '1' }, { '3, 0, 3', '1' }, { '-8, 0, 0', '6' }, { '2, 1, 7', '3' } } },
-        { kind = 'has', want = { '%%@@%%%%####**++==--..', '++########**++++==----........', '--------::............' }, say = 'a round moon, lit from the left' },
+        { kind = 'call', fn = 'light', cases = { { '0, 0, 8', '6' }, { '-4, -4, 4', '9' }, { '5, 5, 3', '1' }, { '3, 0, 3', '1' }, { '-8, 0, 0', '6' }, { '2, 1, 7', '3' } } },
+        { kind = 'has', want = { '\n    %%@@%%%%%%##****==--..', '\n**########******==----........', '\n    --------::............' }, say = 'a round moon, lit from the left' },
       },
       hints = {
         'First `light`: put `f = z - x - y` in it, then an `if f < 0:` that returns 1, then the other `return`. Run it: no moon yet, but the first test is happy.',
         'In the loop, `if left >= 0:` finds `z`. Then `ink = RAMP[light(x, y, z)]` is the letter, and `ink * 2` goes on the row. The `else:` adds two spaces.',
-        'In `light`:\n      f = z - x - y\n      if f < 0:\n          return 1\n      return 1 + f * 2 // 3\nIn place of the comments in the loop:\n      if left >= 0:\n          z = int(left ** 0.5)\n          ink = RAMP[light(x, y, z)]\n          row += ink * 2\n      else:\n          row += "  "',
+        'In `light`:\n      f = z - x - y\n      if f < 0:\n          return 1\n      return 1 + f * 5 // R\nIn place of the comments in the loop:\n      if left >= 0:\n          z = int(left ** 0.5)\n          ink = RAMP[light(x, y, z)]\n          row += ink * 2\n      else:\n          row += "  "',
       },
     },
   },

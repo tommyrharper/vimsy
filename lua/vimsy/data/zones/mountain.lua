@@ -236,7 +236,7 @@ return {
       start = { 'ledges = 12', '# is ledges more than 10?', '# is ledges equal to 13?', '' },
       check = {
         { kind = 'stdout', want = 'True\nFalse\n', say = 'prints True, then False' },
-        { kind = 'src', has = { '>', '==' }, say = 'asks with > and ==' },
+        { kind = 'again', say = 'asks about any number of ledges', cases = { { set = { ledges = '13' }, want = 'True\nTrue\n' }, { set = { ledges = '10' }, want = 'False\nFalse\n' } } },
       },
       solution = { 'ledges = 12', '# is ledges more than 10?', '# is ledges equal to 13?', 'print(ledges > 10)', 'print(ledges == 13)' },
       hints = {
@@ -275,7 +275,7 @@ return {
       start = { 'snacks = 2', '# when snacks is less than 3,', '# say: Pack more', '' },
       check = {
         { kind = 'stdout', want = 'Pack more\n', say = 'prints Pack more' },
-        { kind = 'src', has = { 'if ' }, say = 'asks with if' },
+        { kind = 'again', say = 'none: Pack more, 3: nothing', cases = { { set = { snacks = '0' }, want = 'Pack more\n' }, { set = { snacks = '3' }, want = '' } } },
       },
       solution = { 'snacks = 2', '# when snacks is less than 3,', '# say: Pack more', 'if snacks < 3:', '    print("Pack more")' },
       hints = {
@@ -314,7 +314,7 @@ return {
       start = { 'wind = 20', '# more than 50? Hold on', '# otherwise: Stroll on', '' },
       check = {
         { kind = 'stdout', want = 'Stroll on\n', say = 'a wind of 20 prints Stroll on' },
-        { kind = 'src', has = { 'else:' }, say = 'has an else' },
+        { kind = 'again', say = 'over 50: Hold on', cases = { { set = { wind = '51' }, want = 'Hold on\n' }, { set = { wind = '50' }, want = 'Stroll on\n' } } },
       },
       solution = { 'wind = 20', '# more than 50? Hold on', '# otherwise: Stroll on', 'if wind > 50:', '    print("Hold on")', 'else:', '    print("Stroll on")' },
       hints = {
@@ -380,11 +380,12 @@ return {
     },
     {
       id = 'mountain.elif', type = 'code', name = 'Three Ways', gems = { 'mountain.elif' },
-      brief = '`elif` is short for *else if*: one more question, asked only when the ones above said no.\n\n  if n > 9:\n      print("big")\n  elif n > 4:\n      print("medium")\n  else:\n      print("small")\n\nPython stops at the first `True`.\n\nWith `temp` below 0 print `icy`, below 15 print `chilly`, else `warm`.',
+      brief = '`elif` is short for *else if*: one more question, asked only when the ones above said no.\n\n  if n > 9:\n      print("big")\n  elif n > 4:\n      print("medium")\n  else:\n      print("small")\n\nPython stops at the first `True`.\n\nUse `elif`: with `temp` below 0 print `icy`, below 15 `chilly`, else `warm`.',
       start = { 'temp = 8', '# below 0: icy', '# below 15: chilly', '# anything warmer: warm', '' },
       check = {
         { kind = 'stdout', want = 'chilly\n', say = 'a temp of 8 prints chilly' },
-        { kind = 'src', has = { 'elif', 'else:' }, say = 'has an elif and an else' },
+        { kind = 'again', say = 'icy and warm as well', cases = { { set = { temp = '-1' }, want = 'icy\n' }, { set = { temp = '0' }, want = 'chilly\n' }, { set = { temp = '15' }, want = 'warm\n' } } },
+        { kind = 'src', has = { 'elif' }, say = 'has an elif' },
       },
       solution = { 'temp = 8', '# below 0: icy', '# below 15: chilly', '# anything warmer: warm',
         'if temp < 0:', '    print("icy")', 'elif temp < 15:', '    print("chilly")', 'else:', '    print("warm")' },
@@ -448,7 +449,7 @@ return {
       start = { 'n = 15', '# loose AND icy: jump', '# loose (every 3rd): hop', '# icy (every 5th): slide', '# any other ledge: step', '' },
       check = {
         { kind = 'stdout', want = 'jump\n', say = 'ledge 15 is loose and icy: jump' },
-        { kind = 'src', has = { 'elif', 'else:', '%' }, say = 'has if, elif, else and %' },
+        { kind = 'again', say = 'the right move on any other ledge', cases = { { set = { n = '30' }, want = 'jump\n' }, { set = { n = '9' }, want = 'hop\n' }, { set = { n = '10' }, want = 'slide\n' }, { set = { n = '7' }, want = 'step\n' } } },
       },
       solution = { 'n = 15', '# loose AND icy: jump', '# loose (every 3rd): hop', '# icy (every 5th): slide', '# any other ledge: step',
         'if n % 3 == 0 and n % 5 == 0:', '    print("jump")', 'elif n % 3 == 0:', '    print("hop")',

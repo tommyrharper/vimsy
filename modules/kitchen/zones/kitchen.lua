@@ -308,9 +308,12 @@ return {
         'print(shelf["eggs"])',
       },
       check = {
-        { kind = 'stdout', want = '6\n', say = '6 eggs left' },
+        { kind = 'has', want = '6', say = '6 eggs left' },
         { kind = 'expr', cases = { { 'shelf["eggs"]', '6' } }, say = 'the shelf agrees' },
-        { kind = 'src', has = { 'with lock:' }, say = 'the spoon is used' },
+        -- While somebody else holds the lock, a cook has to wait.
+        { kind = 'expr', say = 'a cook waits for the spoon', cases = { { '(lambda t: (lock.acquire(), t.start(), t.join(0.4), t.is_alive(), lock.release(), t.join())[3])(threading.Thread(target=bake, daemon=True))', 'True' } } },
+        -- Last, since it swaps the shelf for one that notes whether the lock is held.
+        { kind = 'expr', say = 'the spoon is held until the eggs are written down', cases = { { '(lambda held: (globals().update(shelf=type("S", (dict,), {"__setitem__": lambda s, k, v: held.append(lock.locked())})({"eggs": 12})), bake(), all(held))[2])([])', 'True' } } },
       },
       hints = {
         'Run it first: 9. Both cooks read 12 before either wrote. The new line goes right under `def bake():`.',
@@ -342,7 +345,7 @@ return {
       },
     },
     {
-      id = 'kitchen.order', type = 'trial', name = 'Bread Knife First', who = 'kitchen_olive', keys = { 'h', 'j', 'k', 'l', 'w', 'b', 'e' }, counts = true, need = 'all', gems = { 'kitchen.ordered' },
+      id = 'kitchen.order', type = 'trial', name = 'Bread Knife First', who = 'kitchen_olive', keys = { 'h', 'j', 'k', 'l', 'w', 'b', 'e' }, counts = true, need = 'order', gems = { 'kitchen.ordered' },
       brief = 'Both knives are a `◆`. The *bread* knife is near, the *carving* knife is across the wet floor. Take them in that order, then carve at the `★`. A count saves keys: `4w`, `3b`.',
       map = {
         '######################################',

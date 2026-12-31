@@ -60,6 +60,13 @@ for t in range(0, steps + 1, 5):
     show(grids[t:t + 5], t)
 ]]
 
+local function station(count)
+  return {
+    ('*THE LIVING REEF.* Field station of Dr Fathom. Species counted today: %d.'):format(count),
+    '(Under it, in pencil.) Five small lights in the deep water last night. They crawled. Gone before I found a pen.',
+  }
+end
+
 -- Coral that grows once a challenge is done.
 local function coral(id, g, hl) return { when = id, g = g, hl = hl } end
 
@@ -114,10 +121,7 @@ return {
       things = {
         ['<'] = { exit = 'back', g = '←' },
         ['>'] = { exit = 'life.shelf' },
-        S = { sign = {
-          '*THE LIVING REEF.* Field station of Dr Fathom. Species counted today: 0.',
-          '(Under it, in pencil.) Five small lights in the deep water last night. They crawled. Gone before I found a pen.',
-        } },
+        S = { when = 'life.shell', sign = station(2), off = { when = 'life.crab', sign = station(1), off = { sign = station(0) } } },
         F = { npc = 'life_fathom', talk = {
           { when = { no = 'life.seed' }, start = 'life.seed', say = {
             'Here is my secret. Nobody ever designed a reef. Each creature follows a tiny rule, over and over, and the *whole* turns out beautiful.',
@@ -461,8 +465,8 @@ return {
       },
       check = {
         { kind = 'call', fn = 'near', cases = { { '["###", "#.#", "###"], 1, 1', '8' }, { '["....", ".##.", "....", "...."], 0, 1', '2' } } },
-        { kind = 'call', fn = 'near', cases = { { '["....", ".##.", "....", "...."], 1, 1', '1' }, { '["....", ".#..", "....", "...."], 1, 1', '0' } } },
-        { kind = 'call', fn = 'near', cases = { { '["#...", "....", "....", "...."], 3, 3', '1' }, { '["#..#", "....", "....", "...."], 0, 0', '1' } } },
+        { kind = 'call', fn = 'near', cases = { { '["....", ".##.", "....", "...."], 1, 1', '1' }, { '["....", ".#..", "....", "...."], 1, 1', '0' }, { '["....", ".##.", "....", "...."], 1, 2', '1' } } },
+        { kind = 'call', fn = 'near', cases = { { '["#...", "....", "....", "...."], 3, 3', '1' }, { '["#..#", "....", "....", "...."], 0, 0', '1' }, { '["....#", ".....", "....."], 1, 0', '1' } } },
       },
       hints = {
         'Draw a 3 by 3 square on paper with a cell in the middle. The loops visit all nine. `n` should be how many are `#`, less the middle one.',
@@ -500,7 +504,7 @@ return {
         '    print(f"{n}      {a}          {b}")',
       },
       check = {
-        { kind = 'call', fn = 'rule', cases = { { '".", 3', '"#"' }, { '"#", 2', '"#"' }, { '".", 2', '"."' }, { '"#", 1', '"."' }, { '"#", 4', '"."' } } },
+        { kind = 'call', fn = 'rule', cases = { { '".", 3', '"#"' }, { '"#", 2', '"#"' }, { '".", 2', '"."' }, { '"#", 1', '"."' }, { '"#", 4', '"."' }, { '"#", 3', '"#"' }, { '".", 4', '"."' } } },
       },
       hints = {
         'Two `if`s, one for each comment. When `n` is 3 the old cell does not matter at all.',
@@ -584,7 +588,7 @@ return {
         '    print(line)',
       },
       check = {
-        { kind = 'call', fn = 'escape', cases = { { 'complex(0.5, 0.5)', '4' }, { 'complex(-1, 0)', '20' } } },
+        { kind = 'call', fn = 'escape', cases = { { 'complex(0.5, 0.5)', '4' }, { 'complex(-1, 0)', '20' }, { 'complex(-2, 0)', '20' } } },
       },
       hints = {
         'By hand, with `c = 3`: `z` becomes 0 * 0 + 3, which is 3. Further than 2 already, on step 0. So the answer is 0.',
@@ -734,6 +738,7 @@ return {
       check = {
         { kind = 'has', want = { '><((o>', 'V(o_o)V' }, say = 'three fish and a crab' },
         { kind = 'expr', say = 'a trail of bubbles, and a glider', cases = { { '[tank[t][30 + t % 2] for t in range(6)]', '["O"] * 6' }, { '["".join(tank[r][20:23]) for r in [4, 5, 6]]', '[" # ", "  #", "###"]' } } },
+        { kind = 'has', want = { ' #        O', '  #        O', '###' }, say = 'and they are in the picture' },
       },
       hints = {
         '`put` is one loop over the places in `art`: `for i in range(len(art)):`. Inside it, one square of the tank becomes one letter.',

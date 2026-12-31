@@ -451,7 +451,7 @@ return {
         '    return s == s[::-1]',
       },
       check = {
-        { kind = 'call', fn = 'is_palindrome', cases = { { '"kayak"', 'True' }, { '"goat"', 'False' }, { '"Level"', 'True' }, { '"taco cat"', 'True' }, { '"ab"', 'False' } } },
+        { kind = 'call', fn = 'is_palindrome', cases = { { '"kayak"', 'True' }, { '"goat"', 'False' }, { '"Level"', 'True' }, { '"taco cat"', 'True' }, { '"Never odd or even"', 'True' }, { '"ab"', 'False' }, { '"gong"', 'False' } } },
       },
       hints = {
         'By hand, with `"Taco cat"`. Small letters: `"taco cat"`. No spaces: `"tacocat"`. Backwards: `"tacocat"`. The same! So: tidy, then compare.',
@@ -611,7 +611,7 @@ return {
         '    return []',
       },
       check = {
-        { kind = 'call', fn = 'two_sum', cases = { { '[2, 7, 11, 15], 9', '[0, 1]' }, { '[3, 2, 4], 6', '[1, 2]' }, { '[1, 5, 5], 10', '[1, 2]' }, { '[4, 6], 10', '[0, 1]' }, { '[1, 2], 9', '[]' } } },
+        { kind = 'call', fn = 'two_sum', cases = { { '[2, 7, 11, 15], 9', '[0, 1]' }, { '[3, 2, 4], 6', '[1, 2]' }, { '[1, 5, 5], 10', '[1, 2]' }, { '[4, 6], 10', '[0, 1]' }, { '[1, 2], 9', '[]' }, { '[2, 9, 7], 9', '[0, 2]' } } },
       },
       hints = {
         'By hand: `[2, 7, 11]` and 9. Finger `i` on the 2, finger `j` on the 7: 2 + 7 is 9. Found, at places 0 and 1. If not, `j` moves on. When `j` runs out, `i` moves on.',
@@ -694,7 +694,7 @@ return {
         '    return best',
       },
       check = {
-        { kind = 'call', fn = 'most_common', cases = { { '[3, 5, 3]', '3' }, { '["a", "b", "b"]', '"b"' }, { '[1, 2, 2, 1, 2]', '2' }, { '[7]', '7' } } },
+        { kind = 'call', fn = 'most_common', cases = { { '[3, 5, 3]', '3' }, { '["a", "b", "b"]', '"b"' }, { '[1, 2, 2, 1, 2]', '2' }, { '[7]', '7' }, { '[2, 2, 2, 1, 1]', '2' }, { '["a", "b", "b", "b", "c", "c"]', '"b"' } } },
       },
       hints = {
         'By hand, with `["a", "b", "b"]`. Tally: a is new, 1. b is new, 1. b again: 2. Then the champion: a has 1, b has 2, so b takes the crown.',
@@ -730,7 +730,7 @@ return {
         '    return stack == []',
       },
       check = {
-        { kind = 'call', fn = 'valid', cases = { { '"([])"', 'True' }, { '"()[]"', 'True' }, { '"([)]"', 'False' }, { '")("', 'False' }, { '"(("', 'False' } } },
+        { kind = 'call', fn = 'valid', cases = { { '"([])"', 'True' }, { '"()[]"', 'True' }, { '"([)]"', 'False' }, { '")("', 'False' }, { '"(("', 'False' }, { '"())"', 'False' } } },
       },
       hints = {
         'By hand, with `"([)]"`. See `(`: pile it. See `[`: pile it. See `)`: the top plate is `[`, but the partner of `)` is `(`. Wrong plate: `False`.',
@@ -830,9 +830,8 @@ return {
         'print(merge([1, 4, 6], [2, 3, 9]))',
       },
       check = {
-        { kind = 'call', fn = 'merge', cases = { { '[1, 4], [2]', '[1, 2, 4]' }, { '[2], [1, 3]', '[1, 2, 3]' }, { '[1, 2], [3]', '[1, 2, 3]' }, { '[5, 5], [5]', '[5, 5, 5]' }, { '[], [7]', '[7]' } } },
-        { kind = 'stdout', want = '[1, 2, 3, 4, 6, 9]\n' },
-        { kind = 'src', lacks = { 'sort' }, say = 'merged by hand: no sort' },
+        { kind = 'call', fn = 'merge', cases = { { '[1, 4], [2]', '[1, 2, 4]' }, { '[2], [1, 3]', '[1, 2, 3]' }, { '[1, 2], [3]', '[1, 2, 3]' }, { '[5, 5], [5]', '[5, 5, 5]' }, { '[5, 6, 7], [1]', '[1, 5, 6, 7]' }, { '[1], [5, 6, 7]', '[1, 5, 6, 7]' }, { '[], [7]', '[7]' }, { '[1, 4, 6], [2, 3, 9]', '[1, 2, 3, 4, 6, 9]' } } },
+        { kind = 'src', lacks = { 'sorted(', '.sort(' }, say = 'merged by hand: no sort' },
       },
       hints = {
         'By hand: `[1, 4]` and `[2, 3]`. Fronts: 1 and 2, so 1 steps out. Fronts: 4 and 2, so 2 steps out. Then 4 and 3: 3 steps out. One line is empty, so 4 follows.',

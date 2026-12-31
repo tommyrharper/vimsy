@@ -341,7 +341,7 @@ return {
         'leaf = "noon moth level kayak leaf"', 'wings = []', '# .split() cuts a text into words', 'for word in leaf.split():', '    if is_wing(word):', '        wings.append(word)',
         '# .join() glues a list into one text', 'print(", ".join(wings))' },
       check = {
-        { kind = 'call', fn = 'is_wing', cases = { { '"noon"', 'True' }, { '"moth"', 'False' }, { '"kayak"', 'True' }, { '"leaf"', 'False' } } },
+        { kind = 'call', fn = 'is_wing', cases = { { '"noon"', 'True' }, { '"moth"', 'False' }, { '"kayak"', 'True' }, { '"leaf"', 'False' }, { '"that"', 'False' }, { '"radar"', 'True' }, { '"reader"', 'False' } } },
         { kind = 'stdout', want = 'noon, level, kayak\n' },
       },
       hints = {
@@ -365,14 +365,14 @@ return {
     },
     {
       id = 'forest.nuts', type = 'code', name = 'The Nut Map', reward = { pet = 'cache' }, gems = { 'forest.dict', 'forest.dictset' },
-      brief = 'A *dictionary* is a list you look things up in by *name*, not by number. Each entry is a *key*, a colon, and a *value*:\n\n  age = {"Ada": 36}\n  age["Ada"]      # 36\n  age["Bit"] = 3  # adds it\n\nCurly brackets make it, square brackets look inside.\n\nDo the three jobs in the comments.',
+      brief = 'A *dictionary* is a list you look things up in by *name*, not by number. Each entry is a *key*, a colon, and a *value*:\n\n  age = {"Ada": 36}\n  age["Ada"]      # 36\n  age["Bit"] = 3  # adds it\n\nCurly brackets make it, square brackets look inside.\n\nDo the three jobs in the comments. Print only the oak\'s nuts.',
       start = { 'nuts = {"oak": 12, "elm": 7}', '# 1. print the oak\'s nuts', '# 2. the beech has 9 nuts: add it', '# 3. the elm has 8 now, not 7: mend it', '' },
       solution = { 'nuts = {"oak": 12, "elm": 7}', '# 1. print the oak\'s nuts', 'print(nuts["oak"])', '# 2. the beech has 9 nuts: add it', 'nuts["beech"] = 9',
         '# 3. the elm has 8 now, not 7: mend it', 'nuts["elm"] = 8' },
       check = {
         { kind = 'stdout', want = '12\n' },
         { kind = 'vars', vars = { nuts = '{"oak": 12, "elm": 8, "beech": 9}' } },
-        { kind = 'src', lacks = { 'print(12' }, say = 'the 12 comes out of the dictionary' },
+        { kind = 'again', say = 'the 12 comes out of the dictionary', cases = { { set = { nuts = '{"oak": 13, "elm": 7}' }, want = '13\n' } } },
       },
       hints = {
         'Look a value up by its key, in square brackets: `nuts["oak"]`. Wrap it in `print( )` to show it.',

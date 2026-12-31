@@ -135,7 +135,7 @@ return {
         '   ##         L          L         ##   ',
         '  ##          L    G     L          ##  ',
         '  #           L          L           #  ',
-        '###           LLLL    LLLL           ###',
+        '###           LLLL    LLLL        ######',
         '<  @                              |    >',
         '###       1            2          ######',
         '  #                                  #  ',
@@ -179,9 +179,9 @@ return {
       tip = 'You see one step ahead. It turns out that is enough.',
       map = {
         '##############################################################',
-        '#,,,,,,,%,,,,,,,,,,,,,,,,,,,,,,,,,,%%,,,,,,,,,,,,,,,,,,,,,,,,#',
-        '#,,,*,,,,,,,,,,,^^,,,,,,fog,,,,,,,,,,,,,,,,,,,,,,,fog,,*,,,,,#',
-        '#,,,,,,,,,,,,,,^^^^,,,,,,,,,,,,,,,,,,,E,,,,,,,,,,,,,,,,,,,,,,#',
+        '#,,,,,,,%,,,,,,,,,,,,,,,,,,,,,,,,,,%%,,,,,,,,,,,,,,,,,,,,%,,,#',
+        '#,,,*,,,,,,,,,,,^^,,,,,,fog,,,,,,,,,,,,,,,,,,,,,,,fog,,*,%,,,#',
+        '#,,,,,,,,,,,,,,^^^^,,,,,,,,,,,,,,,,,,,E,,,,,,,,,,,,,,,,,,%,,,#',
         '<,,,,,,,,,1,,,,,,,,,,,,,,,,,fog,,,,,,,,,,,,,,2,,,,,,,,,,,|,,,>',
         '#,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,######',
         '#,,,W,,,,,,,,,,,,,fog,,,,,,^^^,,,,,,,,,,,,,,,,,,,,,,,,,,,%%%%#',
@@ -314,6 +314,7 @@ return {
         { '[[5, 1, "whelk"], [9, 2, "conch"], [3, 8, "cockle"]], 4, 7', '"cockle"' },
         { '[[5, 1, "whelk"], [9, 2, "conch"], [3, 8, "cockle"]], 5, 0', '"whelk"' },
         { '[[1, 1, "winkle"]], 40, 40', '"winkle"' },
+        { '[[4, 4, "whelk"], [6, 4, "conch"]], 5, 4', '"whelk"' },
       } },
       hints = {
         'By hand, for 8 long and 3 ridges. The whelk: 3 + 2 is a gap of 5. The conch: 1 + 1 is 2. The cockle: 5 + 5 is 10. Smallest gap: conch.',
@@ -357,7 +358,7 @@ return {
         { '[1, 0, 0], [-1, 2, 2]', '0' },
         { '[1, 1, 1], [-3, 2, 2]', '1' },
         { '[1, 1, 0], [-3, 2, 2]', '0' },
-        { '[1, 1, 1, 1], [0, -5, 2, 4]', '1' },
+              { '[1, 1, 0], [-1, 2, 2]', '1' }, { '[1, 1, 0], [-2, 2, 2]', '0' },
       } },
       hints = {
         'You need the *place*, since both lists are read at the same place. `for i in range(len(x)):` gives 0, 1, 2.',
@@ -370,9 +371,8 @@ return {
       brief = 'Glim guesses, and `miss` says how wrong it was: 1 is "say yes sooner", -1 is "say no sooner", 0 is "well done".\n\nThen *nudge*: each weight moves by `miss * x[i]`. What was 0 took no part, so it stays.\n\n  x = [1, 0, 1], miss = 1\n  w: [0, 0, 0]\n  becomes [1, 0, 1]\n\n`for x, want in table` takes each pair apart. One pass over them all is an *epoch*.',
       start = {
         'def fire(x, w):',
-        '    total = 0',
-        '    for i in range(len(x)):',
-        '        total += x[i] * w[i]',
+        '    total = x[0] * w[0] + x[1] * w[1]',
+        '    total += x[2] * w[2]',
         '    return int(total > 0)',
         'def learn(table):',
         '    w = [0, 0, 0]',
@@ -381,12 +381,12 @@ return {
         '            miss = want - fire(x, w)',
         '            # nudge every weight',
         '    return w',
+        'print(learn([[[1, 0, 1], 1]]))',
       },
       solution = {
         'def fire(x, w):',
-        '    total = 0',
-        '    for i in range(len(x)):',
-        '        total += x[i] * w[i]',
+        '    total = x[0] * w[0] + x[1] * w[1]',
+        '    total += x[2] * w[2]',
         '    return int(total > 0)',
         'def learn(table):',
         '    w = [0, 0, 0]',
@@ -396,6 +396,7 @@ return {
         '            for i in range(len(w)):',
         '                w[i] += miss * x[i]',
         '    return w',
+        'print(learn([[[1, 0, 1], 1]]))',
       },
       check = {
         { kind = 'expr', say = 'near or calling', cases = { { '(lambda w: [fire([1, a, b], w) for a in (0, 1) for b in (0, 1)])(learn([[[1, 0, 0], 0], [[1, 0, 1], 1], [[1, 1, 0], 1], [[1, 1, 1], 1]]))', '[0, 1, 1, 1]' } } },
@@ -463,8 +464,8 @@ return {
         'print("=" * 20 + "V")',
       },
       check = {
-        { kind = 'call', fn = 'step', cases = { { '0', '10' }, { '10', '15' }, { '40', '30' }, { '20', '20' } } },
-        { kind = 'has', want = { '...............o\n', '...................o\n====================V' }, say = 'the ball rolls to the V' },
+        { kind = 'call', fn = 'step', cases = { { '0', '10' }, { '10', '15' }, { '40', '30' }, { '20', '20' }, { '19', '19.5' } } },
+        { kind = 'has', want = { '...............o\n', '...................o\n', '====================V' }, say = 'the ball rolls to the V' },
       },
       hints = {
         'By hand, at 0: `blur(1)` is 361 and `blur(-1)` is 441. The difference is -80, halved -40. A quarter of that is -10, and 0 minus -10 is 10.',
@@ -569,7 +570,9 @@ return {
         { kind = 'expr', say = 'and two smudges you have not seen', cases = { { '[fire("#...##...###.##.....#...#", w), fire("#.....#.#...#....#.#....#", w)]', '[1, 0]' } } },
         { kind = 'has', want = '.....\n+-.-+\n++.++\n+-.-+\n.....\n', say = 'what it learned, drawn' },
         { kind = 'expr', say = 'it reads the smudge', cases = { { 'fire(FOG, w)', '1' } } },
-        { kind = 'has', want = 'HOME', say = 'the flag in the fog' },
+        { kind = 'again', say = 'HOME for an H, DANGER for an X', cases = {
+    { set = { H = '"#...#.#.#...#...#.#.#...#"', X = '"#...##...#######...##...#"' }, want = '.....\n-+.+-\n--.--\n-+.+-\n.....', has = true },
+    { set = { FOG = 'H' }, want = 'HOME', ends = true }, { set = { FOG = 'X' }, want = 'DANGER', ends = true } } },
       },
       hints = {
         'Learning is the program from the Lamp Room again: a loop over epochs, in it `for flag, want in [[H, 1], [X, 0]]:`, in that `miss = want - fire(flag, w)`, and then a loop over the 25 squares with an `if flag[i] == "#":`.',

@@ -78,12 +78,12 @@ return {
       tip = 'Holes 3, 4 and 5 run from left to right.',
       map = {
         '%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%',
-        '%      ,,     %%%    . . . .   %%%      ,,      ~~~~~~~~~~%%%%%%',
-        '%  three  3    |   . . . . . .  |    five  5     ~~~~~~~~~~~~%%%',
+        '%      ,,     %%%    . . . .   %%%      ,,      %~~~~~~~~~%%%%%%',
+        '%  three  3    |   . . . . . .  |    five  5    %~~~~~~~~~~~~%%%',
         '<              |  . .  K  . . . |               ]..........  %%%',
-        '%         ,,  %%%  . . . . . . %%%        ,,    ~~~~........  >%',
-        '%   M         %%%%   . . . .  %%%%              ~~~~~~~~~~~~~%%%',
-        '%      *      %%%%%          %%%%%     *       ~~~~~~~~~~~~~~~~%',
+        '%         ,,  %%%  . . . . . . %%%        ,,    %~~~........  >%',
+        '%   M         %%%%   . . . .  %%%%              %~~~~~~~~~~~~%%%',
+        '%      *      %%%%%          %%%%%     *       ~%~~~~~~~~~~~~~~%',
         '%%%%%%%%%%%%%%%%%%%%   *   %%%%%%%%%%%%%%%%%%%%%~~~~~~~isle Z~~%',
         '%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%',
       },
@@ -161,14 +161,14 @@ return {
       tip = 'Hole 9 is on the green. The clubhouse door is the nineteenth.',
       map = {
         '%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%',
-        '%    ,,       ~~~~~~~~~~~~~~~        ###################%%',
-        '%  *       ~~~~~~~~~~~~~~~~~~~~      ###THE#NINETEENTH###%',
-        '%       ~~~~~~          ~~~~~~~      ###################%%',
-        '%      ~~~~~~    nine  9   ~~~~~             0         %%%',
+        '%    ,,       ~~~~~~~~~~~~~~~     %  ####################%',
+        '%  *       ~~~~~~~~~~~~~~~~~~~~   %  ###THE#NINETEENTH###%',
+        '%       ~~~~~~          ~~~~~~~   %  ####################%',
+        '%      ~~~~~~    nine  9   ~~~~~  %          0         %%%',
         '<                   Z             |                     %%',
-        '%      ~~~~~     G       ~~~~~~                 K       %%',
-        '%  ,,    ~~~~~~        ~~~~~~~~      ,,             *   %%',
-        '%          ~~~~~~~~~~~~~~~~~~~    *           ,,       %%%',
+        '%      ~~~~~     G       ~~~~~~   %             K       %%',
+        '%  ,,    ~~~~~~        ~~~~~~~~   %  ,,             *   %%',
+        '%          ~~~~~~~~~~~~~~~~~~~    %           ,,       %%%',
         '%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%',
       },
       intro = { say = {
@@ -302,8 +302,7 @@ return {
       check = {
         { kind = 'stdout', want = '-1\n0\n-1\n1\n-1\nround: -2\n' },
         { kind = 'vars', vars = { total = '-2' } },
-        { kind = 'src', has = { 'for ' }, say = 'a loop walks both lists' },
-        { kind = 'src', lacks = { '-2', '- 2' }, say = 'Python does the adding' },
+        { kind = 'again', say = 'works for another card too', cases = { { set = { strokes = '[5, 5, 5, 5, 5]' }, want = '1\n2\n0\n1\n2\nround: 6\n' } } },
       },
       hints = {
         'The first hole by hand: 3 strokes, par 4. 3 minus 4 is -1, one under par. In the loop that is `strokes[i] - pars[i]`.',
@@ -356,6 +355,7 @@ return {
         'Job 1 is hole one again: `ci"`, type `Gopher Links`, `Esc`. Then `2j` puts you on *dune*.',
         'Job 2: `qa`, then `I` `"` `Esc`, then `A` `",` `Esc`, then `j`, then `q`. Now `3@a` does the other three.',
         'Job 3: `j` `0` to the start of the first `print`. `Ctrl-v` `3j` paints four lines. `I`, then `#` and a space, then `Esc`.',
+        'All of it, from the top: `ci"Gopher Links` `Esc` `2j`, then `qa` `I"` `Esc` `A",` `Esc` `j` `q` `3@a`, then `j0` `Ctrl-v` `3j` `I# ` `Esc`.',
       },
     },
     {
@@ -391,7 +391,7 @@ return {
       },
       check = {
         { kind = 'stdout', want = '   Gopher Links\ndune    ooo.....|>\npond    oo......|>\nburrow  oooo....|>\ngreen   oo......|>\n  n_n\n (o.o)   club champion\n' },
-        { kind = 'src', lacks = { 'ooo', '...' }, say = 'the numbers do the drawing' },
+        { kind = 'again', say = 'the numbers do the drawing', cases = { { set = { strokes = '[1, 5, 8, 3]' }, want = '   Gopher Links\ndune    o.......|>\npond    ooooo...|>\nburrow  oooooooo|>\ngreen   ooo.....|>\n  n_n\n (o.o)   club champion\n' } } },
       },
       hints = {
         'Look at `gap`: a space, times how many are missing. The balls are simpler: an `"o"`, times the strokes of this hole, `strokes[i]`.',

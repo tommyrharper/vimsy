@@ -204,7 +204,7 @@ return {
     },
     {
       id = 'arcade.bounce', type = 'code', name = 'One Ball, Two Walls', who = 'arcade_penny', gems = { 'arcade.velocity' },
-      brief = 'A ball needs two numbers: `x`, where it is, and `dx`, its step each frame.\n\n  x = 5\n  dx = -1   # to the left\n  x += dx   # x is now 4\n\nTo turn round, flip the sign: `dx = -dx` makes -1 into 1.\n\nThe places are 0 to `wide - 1`. Would the next step leave them? Turn round first. Then take the step.',
+      brief = 'A ball needs two numbers: `x`, where it is, and `dx`, its step each frame: 1 or -1.\n\n  x = 5\n  dx = -1   # to the left\n  x += dx   # x is now 4\n\nTo turn round, flip the sign: `dx = -dx` makes -1 into 1.\n\nThe places are 0 to `wide - 1`. Would the next step leave them? Turn round first. Then take the step.',
       start = {
         'def trail(x, dx, wide, frames):',
         '    places = []',
@@ -233,6 +233,7 @@ return {
       check = { kind = 'call', fn = 'trail', cases = {
         { '5, 1, 8, 5', '[5, 6, 7, 6, 5]' }, { '2, -1, 8, 5', '[2, 1, 0, 1, 2]' },
         { '1, 1, 3, 8', '[1, 2, 1, 0, 1, 2, 1, 0]' }, { '4, 1, 20, 3', '[4, 5, 6]' },
+        { '0, 1, 8, 3', '[0, 1, 2]' }, { '7, -1, 8, 3', '[7, 6, 5]' },
       } },
       hints = {
         'The next place is `x + dx`. It is outside when it is below 0, or when it is `wide` or more.',
@@ -285,6 +286,7 @@ return {
         { '[4, 6, 2, 1], [5, 6, 3, 2]', 'True' }, { '[4, 6, 2, 1], [5, 1, 3, 2]', 'False' },
         { '[4, 1, 2, 1], [4, 6, 2, 1]', 'False' }, { '[0, 0, 2, 2], [2, 0, 2, 2]', 'False' },
         { '[0, 0, 9, 9], [3, 3, 1, 1]', 'True' }, { '[0, 0, 2, 2], [0, 2, 2, 2]', 'False' },
+        { '[0, 0, 5, 1], [0, 3, 5, 1]', 'False' }, { '[0, 3, 5, 1], [0, 0, 5, 1]', 'False' }, { '[0, 2, 2, 2], [0, 0, 2, 2]', 'False' },
       } },
       hints = {
         'Right now a lorry three streets away squashes the frog, as long as it is in the same column. Up and down does not count yet.',

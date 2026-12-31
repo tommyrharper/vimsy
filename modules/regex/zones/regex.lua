@@ -77,7 +77,7 @@ return {
         '#====  ======  ======  ======  =====#                #',
         '#                                   #    *     B     #',
         '#    1          M                   g                #',
-        '<                          2        #######   ########',
+        '<                          2       ###################',
         '#                                   |                >',
         '#  *       %%%        %%%           ##################',
         '######################################################',
@@ -249,6 +249,7 @@ return {
       check = { kind = 'call', fn = 'fits', cases = {
         { '"w.en", "wren"', 'True' }, { '"w.en", "warren"', 'False' }, { '"w.en", "wen"', 'False' }, { '"owl", "owl"', 'True' },
         { '"o.l", "own"', 'False' }, { '"...", "tit"', 'True' }, { '"g", "gull"', 'False' },
+        { '"gull", "g"', 'False' },
       } },
       hints = {
         'First the lengths: `len(shape)` and `len(word)`. If they differ, `return False` before the loop starts.',
@@ -471,7 +472,8 @@ return {
         'print(read("WREN .. 3"))',
       },
       check = { kind = 'call', fn = 'read', cases = {
-        { '"WREN .. 3"', '["wren", 3]' }, { '"gull:12"', '["gull", 12]' }, { '"fog all day"', 'None' }, { '"  Owl = 2 !"', '["owl", 2]' }, { '"heron1"', '["heron", 1]' },
+        { '"WREN .. 3"', '["wren", 3]' }, { '"gull:12"', '["gull", 12]' }, { '"fog all day"', 'None' }, { '"  Owl = 2 !"', '["owl", 2]' }, { '"heron12"', '["heron", 12]' },
+        { '"wren - 3"', 'None' },
       } },
       hints = {
         'Three pieces in a row: a group for the name, the clutter with a `*`, and a group for the number.',

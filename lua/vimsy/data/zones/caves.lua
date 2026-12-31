@@ -200,7 +200,7 @@ return {
       solution = { 'shout = "Yoohoo"', 'print(shout)', 'print(shout)' },
       check = {
         { kind = 'stdout', want = 'Yoohoo\nYoohoo\n' },
-        { kind = 'src', lacks = { 'print("' }, say = 'prints the variable, not a word in quotes' },
+        { kind = 'again', say = 'prints the variable, not a word in quotes', cases = { { set = { shout = '"Hey"' }, want = 'Hey\nHey\n' } } },
       },
       hints = {
         'The cursor waits on the empty line 2. Press `i` and type `print(shout)`.',
@@ -312,7 +312,8 @@ return {
       solution = { 'shout = "Yoohoo"', 'count = len(shout)', 'print(f"{shout} has {count} letters")' },
       check = {
         { kind = 'stdout', want = 'Yoohoo has 6 letters\n' },
-        { kind = 'src', has = { '{shout}', '{count}' } },
+        { kind = 'src', has = { '} has', '} letters' }, lacks = { '.format(' }, say = 'an f-string with both names in { }' },
+        { kind = 'again', say = 'works for any shout', cases = { { set = { shout = '"Hey"' }, want = 'Hey has 3 letters\n' } } },
       },
       hints = {
         'Start the text with `f"`, and write a variable name in curly brackets wherever its value should appear.',
@@ -354,8 +355,7 @@ return {
         'print(f"Hello, {name}!")', 'print(f"This is night {nights + 1}.")' },
       check = {
         { kind = 'stdout', want = 'Hello, Echo!\nThis is night 100.\n' },
-        { kind = 'src', lacks = { 'Echo' }, say = 'works for any name' },
-        { kind = 'src', lacks = { '100' }, say = 'works for any number' },
+        { kind = 'again', say = 'works for any name and number', cases = { { stdin = 'Ada\n4\n', want = 'Hello, Ada!\nThis is night 5.\n' } } },
       },
       hints = {
         'Line 2 already asks for the name. Ask for the nights the same way, on the empty line:\n  nights = input()',

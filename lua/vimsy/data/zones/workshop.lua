@@ -428,7 +428,8 @@ return {
       },
       check = {
         { kind = 'stdout', want = '3 things to do\n', say = 'tea, walk, build, done: 3 things to do' },
-        { kind = 'src', has = { 'break' }, say = 'leaves the loop with break' },
+        { kind = 'vars', vars = { todo = '["tea", "walk", "build"]' } },
+        { kind = 'again', say = 'stops at done, wherever it is', cases = { { stdin = 'swim\ndone\nsleep\n', want = '1 things to do\n' } } },
       },
       hints = {
         'Above the `print`, start with `while True:`. Inside it, read one line: `thing = input()`.',
@@ -459,7 +460,6 @@ return {
       check = {
         { kind = 'call', fn = 'safe_int', cases = { { '"12"', '12' }, { '"ten"', '0' }, { '""', '0' } }, say = 'safe_int("12") is 12, safe_int("ten") is 0' },
         { kind = 'src', has = { 'try:', 'except' }, say = 'catches the error with try and except' },
-        { kind = 'stdout', want = '12\n', say = 'prints 12' },
       },
       hints = {
         'Put `try:` on a line of its own above `return int(text)`, and push that `return` one step further in with `>>`.',
@@ -494,7 +494,7 @@ return {
     {
       id = 'workshop.app', type = 'code', name = 'A Whole Little App', who = 'ada',
       brief = 'Loop and `try` together make an adding machine. It reads lines until `done`. A number is added to `total`. Anything else gets a polite complaint, and the loop carries on:\n\n  Not a number: ten\n\nThe comments give the four steps.',
-      stdin = '4\n10\nten\n6\ndone\n',
+      stdin = 'four\n10\nten\n-6\ndone\n',
       start = {
         'total = 0',
         '# 1. Loop for ever.',
@@ -518,7 +518,10 @@ return {
         '',
         'print("Total:", total)',
       },
-      check = { kind = 'stdout', want = 'Not a number: ten\nTotal: 20\n', say = '4, 10, ten, 6, done: one complaint, then Total: 20' },
+      check = {
+        { kind = 'stdout', want = 'Not a number: four\nNot a number: ten\nTotal: 4\n', say = 'four, 10, ten, -6, done: two complaints, then Total: 4' },
+        { kind = 'again', say = 'adds up any list', cases = { { stdin = '1\nx\n2\ndone\n', want = 'Not a number: x\nTotal: 3\n' } } },
+      },
       hints = {
         'The top is the loop you wrote before: `while True:`, then `line = input()`, then the `if` with its `break`.',
         'Below the `if`, still inside the loop: `try:` with `total = total + int(line)` under it. Then `except ValueError:` with the `print` from step 4.',

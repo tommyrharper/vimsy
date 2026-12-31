@@ -314,7 +314,7 @@ return {
       },
       check = {
         { kind = 'stdout', want = "[('Halcyon', 'brass bells')]\n" },
-        { kind = 'expr', say = 'found by berth, not by name', cases = { { '"Halcyon" in sql', 'False' } } },
+        { kind = 'expr', say = 'the ships swap berths, and it still finds berth 4', cases = { { [=[(lambda d: (d.executescript("""CREATE TABLE ships (name, berth, cargo); INSERT INTO ships VALUES ('Gull', 8, 'salt'), ('Skua', 7, 'tar'), ('Tern', 6, 'oats'), ('Rook', 4, 'tea'), ('Halcyon', 5, 'brass bells');"""), list(d.execute(sql)))[1])(sqlite3.connect(":memory:"))]=], "[('Rook', 'tea')]" } } },
       },
       hints = {
         'Run it as it is: every ship comes out. `WHERE` keeps only the rows you want. It goes after `FROM ships`, inside the three quotes.',
@@ -357,7 +357,7 @@ return {
       },
       check = {
         { kind = 'stdout', want = '9 Mags\n8 Otis\n7 Puff\n' },
-        { kind = 'expr', say = 'the database does the sorting', cases = { { 'list(db.execute(sql))', "[('Mags', 9), ('Otis', 8), ('Puff', 7)]" } } },
+        { kind = 'expr', say = 'one more visit, and it still shows the last three', cases = { { [=[(lambda d: (d.executescript("""CREATE TABLE visits (bird, bell); INSERT INTO visits VALUES ('Fern', 2), ('Otis', 8), ('Puff', 3), ('Mags', 9), ('Fern', 5), ('Puff', 7), ('Mags', 1), ('Nell', 10);"""), list(d.execute(sql)))[1])(sqlite3.connect(":memory:"))]=], "[('Nell', 10), ('Mags', 9), ('Otis', 8)]", "[(10, 'Nell'), (9, 'Mags'), (8, 'Otis')]" } } },
       },
       hints = {
         'Two lines are missing, and both go after `FROM visits`, inside the three quotes: one that sorts, then one that stops.',
@@ -424,7 +424,7 @@ return {
       },
       check = {
         { kind = 'stdout', want = 'Mags 90\nPuff 33\nOtis 5\n' },
-        { kind = 'expr', say = 'the database does the sums', cases = { { 'list(db.execute(sql))', "[('Mags', 90), ('Puff', 33), ('Otis', 5)]" } } },
+        { kind = 'expr', say = 'more rope, and it still adds up and sorts', cases = { { [=[(lambda d: (d.executescript("""CREATE TABLE rope (bird, metres); INSERT INTO rope VALUES ('Otis', 5), ('Mags', 40), ('Puff', 8), ('Mags', 35), ('Puff', 25), ('Mags', 15), ('Fern', 4), ('Fern', 22), ('Fern', 22), ('Puff', 1), ('Puff', 1);"""), list(d.execute(sql)))[1])(sqlite3.connect(":memory:"))]=], "[('Mags', 90), ('Fern', 48), ('Puff', 35), ('Otis', 5)]", "[(90, 'Mags'), (48, 'Fern'), (35, 'Puff'), (5, 'Otis')]" } } },
       },
       hints = {
         'Three changes: `metres` in the `SELECT` becomes a sum, and two lines join the end: one that makes piles, one that sorts.',
@@ -557,6 +557,8 @@ return {
       },
       check = {
         { kind = 'call', fn = 'may_enter', cases = { { '"Otis"', 'True' }, { '"Wolf"', 'False' }, { [["x' OR '1'='1"]], 'False' }, { [["O'Malley"]], 'False' } } },
+        { kind = 'expr', say = 'a quote in a name is only a letter', cases = { { [=[[db.execute("INSERT INTO crew VALUES ('O''Malley')"), may_enter("O'Malley")][1]]=], 'True' } } },
+  { kind = 'src', has = { '?' }, say = 'the value goes in at a ?' },
       },
       hints = {
         'Two lines change. In the SQL, the quotes, the curly brackets and the name between them make way for one bare `?`. The `f` in front can go as well.',
@@ -686,7 +688,7 @@ return {
     },
     {
       id = 'query.boss', type = 'code', name = 'The Harbour Master\'s Chart', who = 'query_marlow',
-      brief = 'Every clue on this quay, and all you have learned.\n\nWrite the question into `sql`: each bird\'s *name*, and how many clues it has, `COUNT(*)`. Most clues first. You need `JOIN` and `ON`, then `GROUP BY`, then `ORDER BY`.\n\nThen draw it: for each row, the name and one `#` for each clue. Text times a number repeats it:\n\n  "#" * 3    "###"\n\nThe top line is your answer. It should start with a name and five `#`.',
+      brief = 'Every clue on this quay, and all you have learned.\n\nWrite the question into `sql`: the *name* of each bird that left a clue, and how many, `COUNT(*)`. Most clues first. You need `JOIN` and `ON`, then `GROUP BY`, then `ORDER BY`.\n\nThen draw it: for each row, the name and a `#` for each clue:\n\n  print("Rook", "#" * 3)\n  Rook ###\n\nThe top line is your answer. It should start with a name and five `#`.',
       start = {
         'import sqlite3',
         'db = sqlite3.connect(":memory:")',
@@ -723,7 +725,7 @@ return {
       },
       check = {
         { kind = 'stdout', want = 'Mags #####\nOtis ##\nPuff #\n' },
-        { kind = 'expr', say = 'the database does the counting', cases = { { 'list(db.execute(sql))', "[('Mags', 5), ('Otis', 2), ('Puff', 1)]" } } },
+        { kind = 'expr', say = 'other clues, and it still counts and sorts', cases = { { [=[(lambda d: (d.executescript("""CREATE TABLE birds (id, name); CREATE TABLE clues (bird_id, clue); INSERT INTO birds VALUES (1, 'Fern'), (2, 'Otis'), (3, 'Puff'), (4, 'Mags'); INSERT INTO clues VALUES (4, 'a'), (2, 'b'), (4, 'c'), (4, 'd'), (3, 'e'), (4, 'f'), (2, 'g'), (4, 'h'), (2, 'i'), (2, 'j'), (2, 'k'), (2, 'l');"""), list(d.execute(sql)))[1])(sqlite3.connect(":memory:"))]=], "[('Otis', 6), ('Mags', 5), ('Puff', 1)]", "[(6, 'Otis'), (5, 'Mags'), (1, 'Puff')]" } } },
       },
       hints = {
         'Build it up and run it at each step. First the join alone: names and clues side by side. Print every row, and look.',

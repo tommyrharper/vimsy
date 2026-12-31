@@ -108,7 +108,7 @@ return {
         '    words = text.split()',
         '    return len(words[-1])',
       },
-      check = { kind = 'call', fn = 'last_word', cases = { { '"hello world"', '5' }, { '"  fly me to the moon  "', '4' }, { '"a"', '1' }, { '"day by day"', '3' } } },
+      check = { kind = 'call', fn = 'last_word', cases = { { '"hello world"', '5' }, { '"  fly me to the moon  "', '4' }, { '"a"', '1' }, { '"day by day"', '3' }, { '"fly me  "', '2' } } },
       hints = {
         '`"fly me  ".split()` gives `["fly", "me"]`. The last word is `"me"`, and it is 2 letters long.',
         '`words[-1]` is the last word. `len(...)` of a string counts its letters.',
@@ -140,7 +140,7 @@ return {
         '        if tally[s] == 1:',
         '            return s',
       },
-      check = { kind = 'call', fn = 'odd_sock', cases = { { '[2, 2, 1]', '1' }, { '[4, 1, 2, 1, 2]', '4' }, { '[7]', '7' }, { '[0, 3, 3]', '0' } } },
+      check = { kind = 'call', fn = 'odd_sock', cases = { { '[2, 2, 1]', '1' }, { '[4, 1, 2, 1, 2]', '4' }, { '[7]', '7' }, { '[0, 3, 3]', '0' }, { '[4, 1, 4]', '1' } } },
       hints = {
         'For `[4, 1, 4]` the tally ends up as `{4: 2, 1: 1}`. The answer is the key whose value is 1.',
         '`for s in tally:` walks the keys of a dict. `tally[s]` is the count that goes with `s`.',
@@ -229,7 +229,7 @@ return {
         '            guess = guess[:-1]',
         '    return guess',
       },
-      check = { kind = 'call', fn = 'shared', cases = { { '["flower", "flow", "flight"]', '"fl"' }, { '["dog", "car"]', '""' }, { '["sun"]', '"sun"' }, { '["tea", "team", "teapot"]', '"tea"' } } },
+      check = { kind = 'call', fn = 'shared', cases = { { '["flower", "flow", "flight"]', '"fl"' }, { '["dog", "car"]', '""' }, { '["sun"]', '"sun"' }, { '["tea", "team", "teapot"]', '"tea"' }, { '["eel", "keel"]', '""' }, { '["cat", "cut", "cat"]', '"c"' } } },
       hints = {
         'By hand, `["flower", "flow", "flight"]`: the guess starts as `"flower"`. `"flow"` chops it down to `"flow"`. `"flight"` chops it to `"fl"`.',
         'Two lines go in the loop: a `while not ...:` and, under it, the line that gives `guess` a new, shorter value. Every word starts with `""`, so the `while` always ends.',
@@ -303,7 +303,7 @@ return {
         '            votes -= 1',
         '    return champ',
       },
-      check = { kind = 'call', fn = 'majority', cases = { { '[3, 2, 3]', '3' }, { '[2, 2, 1, 1, 1, 2, 2]', '2' }, { '[5]', '5' }, { '[2, 2, 1]', '2' }, { '[6, 7, 6, 6, 7]', '6' } } },
+      check = { kind = 'call', fn = 'majority', cases = { { '[3, 2, 3]', '3' }, { '[2, 2, 1, 1, 1, 2, 2]', '2' }, { '[5]', '5' }, { '[2, 2, 1]', '2' }, { '[6, 7, 6, 6, 7]', '6' }, { '[1, 2, 2]', '2' }, { '[2, 2, 2, 1, 3]', '2' } } },
       hints = {
         'By hand, `[1, 2, 2]`: 1 takes the crown with 1 vote. The 2 knocks it down to no votes. So the next 2 takes the crown, and keeps it.',
         'An `if` and an `else`, lined up with `if votes == 0:` and after it. One adds a vote, the other takes one away.',

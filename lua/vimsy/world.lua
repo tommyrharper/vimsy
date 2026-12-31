@@ -273,18 +273,25 @@ function W.refresh()
   require('vimsy').hud()
 end
 
+-- The shards still to be had, in reading order.
+local function shards()
+  local left = {}
+  for _, row in ipairs(W.cells) do
+    for _, c in ipairs(row) do
+      if c.kind == 'shard' then left[#left + 1] = c end
+    end
+  end
+  return left
+end
+
 -- The line under the map: what to do next, the way out for who is stuck, or how a trial is going.
 function W.status()
   if not (W.bar and not W.bar.gone) then return end
   local segs
   if W.trial then
     segs = { { 'keys ', 'VimsyDim' }, { tostring(W.used), 'VimsyGold' }, { '  par ', 'VimsyDim' }, { tostring(W.trial.par or 0), 'VimsyGold' } }
-    if W.trial.need == 'all' then
-      local left = 0
-      for _, row in ipairs(W.cells) do
-        for _, c in ipairs(row) do left = left + (c.kind == 'shard' and 1 or 0) end
-      end
-      vim.list_extend(segs, { { '  ◆ ', 'VimsyCyan' }, { left .. ' left', 'VimsyDim' } })
+    if W.trial.need then
+      vim.list_extend(segs, { { '  ◆ ', 'VimsyCyan' }, { #shards() .. ' left', 'VimsyDim' } })
     end
   else
     segs = U.segs(U.rich(W.tries > 1 and W.out() or require('vimsy').goal() or 'Explore!', 200, 'VimsyText')[1])
@@ -391,6 +398,10 @@ local function arrive(cell)
   local k = cell.kind
   if k == 'shard' then
     if W.trial then
+      if W.trial.need == 'order' and shards()[1].id ~= cell.id then
+        ui.toast('The other ◆ first!', 'VimsyCyan')
+        return false
+      end
       W.taken[cell.id] = true
     else
       S.flags[cell.id] = true
@@ -421,16 +432,9 @@ local function arrive(cell)
     return true
   elseif k == 'goal' then
     if W.trial then
-      local need = W.trial.need
-      if need == 'all' then
-        for _, row in ipairs(W.cells) do
-          for _, c in ipairs(row) do
-            if c.kind == 'shard' then
-              ui.toast('Collect every ◆ first!', 'VimsyCyan')
-              return true
-            end
-          end
-        end
+      if W.trial.need and #shards() > 0 then
+        ui.toast('Collect every ◆ first!', 'VimsyCyan')
+        return true
       end
       require('vimsy.play').trial_done()
     end
@@ -585,7 +589,7 @@ function W.solve(o)
     end
   end
   local pattern, forward = fn.getreg('/'), vim.v.searchforward
-  local all = not o.to and W.trial and W.trial.need == 'all'
+  local all = not o.to and W.trial and W.trial.need
   local bitof, nbits = {}, 0
   if all then
     for r, row in ipairs(W.cells) do
@@ -611,7 +615,7 @@ function W.solve(o)
   end
   local function take(r, c, mask)
     local b = bitof[r * 1000 + c]
-    if b and math.floor(mask / b) % 2 == 0 then return mask + b end
+    if b and math.floor(mask / b) % 2 == 0 and (all ~= 'order' or mask == b - 1) then return mask + b end
     return mask
   end
   local home = { W.r, W.c }

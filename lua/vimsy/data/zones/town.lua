@@ -56,7 +56,7 @@ return {
         '<@                         c ___    d           ______]____>',
         '^^^^    ,,                   ___ ,,           ,,      ######',
         '______________________________________________________#░##░#',
-        '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|~2~~~~~~~~~~~######',
+        '^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^|^2^^^^^^^^^^^######',
         '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~!~~ferry~~=*$~######',
         '~~~~~~~~v=skiff~~~~~~~~~~~~~~~~~~~~~~~~~!~~~~~~~~~~~~~######',
         '~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*====+====*~~~~~~~~######',
@@ -400,11 +400,12 @@ return {
     },
     {
       id = 'town.till', type = 'code', name = 'The Till', who = 'bit', gems = { 'town.after' },
-      brief = 'A program does not stop after an `if`. Lines 4 spaces in belong to the `if`. A line back at the left edge runs *every time*.\n\n  if tea < 1:\n      print("Brew")\n  print("Sip")\n\nAfter the indented line press Enter, then Backspace to step back out.\n\nSay `Big spender` when `fish` is more than 10. Say `Thank you` every time.',
+      brief = 'A program does not stop after an `if`. Lines 4 spaces in belong to the `if`. A line back at the left edge runs *every time*.\n\n  if tea < 1:\n      print("Brew")\n  print("Sip")\n\nAfter the indented line press Enter, then Backspace to step back out.\n\nSay `Big spender` when `fish` is more than 10. Say `Thank you` every time, without an `else`.',
       start = { 'fish = 8', '# over 10 fish makes a big spender', '# and everyone gets a thank you', '' },
       check = {
         { kind = 'stdout', want = 'Thank you\n', say = '8 fish: only Thank you' },
-        { kind = 'src', has = { 'if ', 'Big spender' }, lacks = { 'else' }, say = 'an if for the big spenders, and no else' },
+        { kind = 'again', say = 'more than 10 fish: Big spender first', cases = { { set = { fish = '11' }, want = 'Big spender\nThank you\n' }, { set = { fish = '10' }, want = 'Thank you\n' } } },
+        { kind = 'src', lacks = { 'else' }, say = 'no else: everyone gets a thank you' },
       },
       solution = { 'fish = 8', '# over 10 fish makes a big spender', '# and everyone gets a thank you', 'if fish > 10:',
         '    print("Big spender")', 'print("Thank you")' },
@@ -528,7 +529,7 @@ return {
       start = { 'name = input()', '# somebody has been at this. Mend it.', 'if name == "gull":', '    print("Come in, gull")' },
       check = {
         { kind = 'stdout', want = 'Welcome, root\n', say = 'root is let in' },
-        { kind = 'src', has = { 'else:', 'Only root may pass' }, say = 'everybody else is turned away' },
+        { kind = 'again', say = 'everybody else is turned away', cases = { { stdin = 'gull\n', want = 'Only root may pass\n' }, { stdin = 'Ada\n', want = 'Only root may pass\n' } } },
       },
       solution = { 'name = input()', '# somebody has been at this. Mend it.', 'if name == "root":', '    print("Welcome, root")', 'else:',
         '    print("Only root may pass")' },
