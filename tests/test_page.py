@@ -355,6 +355,27 @@ def keeper(s: Screens, app: S.App, url: str) -> None:
     page.locator(".after").get_by_role("button", name="Sure?").click()
     expect(page.locator(".none")).to_be_visible()
     assert saved(lambda: all(p["invited"] for p in app.players.values()))
+
+    # what the game teaches, at an address of its own
+    page.get_by_role("button", name="Curriculum").click()
+    assert page.url.endswith("/admin#curriculum")
+    page.reload()
+    zones = app.content["zones"]
+    expect(page.locator("#course .zone")).to_have_count(sum(not z.get("island") for z in zones))
+    expect(page.locator("#isles .zone")).to_have_count(sum(bool(z.get("island")) for z in zones))
+    expect(page.locator("#players")).to_be_hidden()
+    s.fits(page, "curriculum")
+    river = page.locator(".zone", has_text="Word River")
+    river.locator("summary").click()
+    expect(river.locator(".tasks li")).to_have_count(len(zones[1]["challenges"]))
+    expect(river).to_contain_text("start of the next word")
+    news(page)
+    expect(river.locator(".tasks")).to_be_visible()
+    page.evaluate("document.querySelectorAll('.zone').forEach(z => (z.open = true))")
+    s.fits(page, "curriculum-open")
+    page.get_by_role("button", name="Players", exact=True).click()
+    expect(page.locator("#players")).to_be_visible()
+    expect(page.locator("#course")).to_be_hidden()
     page.context.close()
 
     page = s.open(url + "/admin")

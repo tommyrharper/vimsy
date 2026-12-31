@@ -469,6 +469,15 @@ class App:
             out["players"].append(row)
         return out
 
+    def course(self) -> dict:
+        """What the game teaches, zone by zone. The line on each is the front page's (test_server.py checks it is there)."""
+        front = (HERE / "pages/index.html").read_text()
+        about = {name: said.strip(" .") for name, said in re.findall(r"<div><b>([^<]+)</b><p>([^<]+)", front)}
+        gems: dict[str, list] = {}
+        for g in self.content["gems"]:
+            gems.setdefault(g["zone"], []).append({"cat": g["cat"], "t": g["t"]})
+        return {"zones": [{**z, "about": about.get(z["name"], ""), "gems": gems.get(z["id"], [])} for z in self.content["zones"]]}
+
     def invite(self, body: dict) -> dict:
         label = text(body.get("name"), 24)
         if not label:
@@ -743,6 +752,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.page("/admin")
             case "GET", ["api"]:
                 return 200, app.everyone(self.url())
+            case "GET", ["api", "course"]:
+                return 200, app.course()
             case "POST", ["api"] if isinstance(self.sent.get("joining"), bool):
                 app.shut.unlink(missing_ok=True) if self.sent["joining"] else app.shut.touch()
                 return 200, {"ok": True}

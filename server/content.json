@@ -4869,6 +4869,36 @@
     }
    ],
    "id": "cove",
+   "keys": [
+    {
+     "key": "h",
+     "what": "left"
+    },
+    {
+     "key": "j",
+     "what": "down"
+    },
+    {
+     "key": "k",
+     "what": "up"
+    },
+    {
+     "key": "l",
+     "what": "right"
+    },
+    {
+     "key": "5",
+     "what": "a number first repeats the next key: 5l"
+    },
+    {
+     "key": ":w",
+     "what": "save (write) the file"
+    },
+    {
+     "key": ":q",
+     "what": "quit"
+    }
+   ],
    "n": 1,
    "name": "Pebble Cove"
   },
@@ -4936,6 +4966,32 @@
     }
    ],
    "id": "river",
+   "keys": [
+    {
+     "key": "w",
+     "what": "start of the next word"
+    },
+    {
+     "key": "b",
+     "what": "back to the start of a word"
+    },
+    {
+     "key": "e",
+     "what": "end of a word"
+    },
+    {
+     "key": "i",
+     "what": "insert before the cursor"
+    },
+    {
+     "key": "Esc",
+     "what": "back to Normal mode"
+    },
+    {
+     "key": "x",
+     "what": "delete one letter"
+    }
+   ],
    "n": 2,
    "name": "Word River"
   },
@@ -5003,6 +5059,60 @@
     }
    ],
    "id": "caves",
+   "keys": [
+    {
+     "key": "0",
+     "what": "very start of the line"
+    },
+    {
+     "key": "^",
+     "what": "first letter of the line"
+    },
+    {
+     "key": "$",
+     "what": "end of the line"
+    },
+    {
+     "key": "f",
+     "what": "find a letter on this line: fx"
+    },
+    {
+     "key": "F",
+     "what": "find a letter backwards"
+    },
+    {
+     "key": "t",
+     "what": "till just before a letter"
+    },
+    {
+     "key": "T",
+     "what": "till just after a letter, backwards"
+    },
+    {
+     "key": ";",
+     "what": "repeat the last find"
+    },
+    {
+     "key": ",",
+     "what": "repeat the last find the other way"
+    },
+    {
+     "key": "a",
+     "what": "append after the cursor"
+    },
+    {
+     "key": "I",
+     "what": "insert at the start of the line"
+    },
+    {
+     "key": "A",
+     "what": "append at the end of the line"
+    },
+    {
+     "key": "r",
+     "what": "replace one letter: rx"
+    }
+   ],
    "n": 3,
    "name": "Echo Caves"
   },
@@ -5085,6 +5195,60 @@
     }
    ],
    "id": "mountain",
+   "keys": [
+    {
+     "key": "gg",
+     "what": "first line"
+    },
+    {
+     "key": "G",
+     "what": "last line (5G: line 5)"
+    },
+    {
+     "key": "{",
+     "what": "up one paragraph"
+    },
+    {
+     "key": "}",
+     "what": "down one paragraph"
+    },
+    {
+     "key": "o",
+     "what": "open a new line below"
+    },
+    {
+     "key": "O",
+     "what": "open a new line above"
+    },
+    {
+     "key": "dd",
+     "what": "delete a line"
+    },
+    {
+     "key": "u",
+     "what": "undo"
+    },
+    {
+     "key": "Ctrl-r",
+     "what": "redo"
+    },
+    {
+     "key": "yy",
+     "what": "copy (yank) a line"
+    },
+    {
+     "key": "p",
+     "what": "paste after"
+    },
+    {
+     "key": "P",
+     "what": "paste before"
+    },
+    {
+     "key": ":5",
+     "what": "go to line 5"
+    }
+   ],
    "n": 4,
    "name": "Stack Mountain"
   },
@@ -5172,6 +5336,40 @@
     }
    ],
    "id": "town",
+   "keys": [
+    {
+     "key": "dw",
+     "what": "delete a word"
+    },
+    {
+     "key": "D",
+     "what": "delete to the end of the line"
+    },
+    {
+     "key": "cw",
+     "what": "change a word"
+    },
+    {
+     "key": "cc",
+     "what": "change a whole line"
+    },
+    {
+     "key": "C",
+     "what": "change to the end of the line"
+    },
+    {
+     "key": ".",
+     "what": "repeat the last change"
+    },
+    {
+     "key": ":wq",
+     "what": "save and quit"
+    },
+    {
+     "key": ":q!",
+     "what": "quit and throw away changes"
+    }
+   ],
    "n": 5,
    "name": "Terminal Town"
   },
@@ -5244,6 +5442,12 @@
     }
    ],
    "id": "grove",
+   "keys": [
+    {
+     "key": "q",
+     "what": "record a macro: qa ... q, play it with @a"
+    }
+   ],
    "n": 6,
    "name": "Git Grove"
   },
@@ -5311,6 +5515,52 @@
     }
    ],
    "id": "lagoon",
+   "keys": [
+    {
+     "key": "/",
+     "what": "search forwards: /word then Enter"
+    },
+    {
+     "key": "?",
+     "what": "search backwards"
+    },
+    {
+     "key": "n",
+     "what": "next search match"
+    },
+    {
+     "key": "N",
+     "what": "previous search match"
+    },
+    {
+     "key": "*",
+     "what": "search for the word under the cursor"
+    },
+    {
+     "key": "#",
+     "what": "search backwards for the word under the cursor"
+    },
+    {
+     "key": "J",
+     "what": "join the next line onto this one"
+    },
+    {
+     "key": ">>",
+     "what": "indent a line"
+    },
+    {
+     "key": "<<",
+     "what": "un-indent a line"
+    },
+    {
+     "key": "v",
+     "what": "select letters"
+    },
+    {
+     "key": "V",
+     "what": "select whole lines"
+    }
+   ],
    "n": 7,
    "name": "Loop Lagoon"
   },
@@ -5378,6 +5628,56 @@
     }
    ],
    "id": "forest",
+   "keys": [
+    {
+     "key": "W",
+     "what": "next WORD (only spaces split them)"
+    },
+    {
+     "key": "B",
+     "what": "back one WORD"
+    },
+    {
+     "key": "E",
+     "what": "end of a WORD"
+    },
+    {
+     "key": "ge",
+     "what": "back to the end of the last word"
+    },
+    {
+     "key": "g_",
+     "what": "last letter of the line"
+    },
+    {
+     "key": "%",
+     "what": "the matching bracket"
+    },
+    {
+     "key": "ciw",
+     "what": "change the word you are in"
+    },
+    {
+     "key": "ci\"",
+     "what": "change what is inside the quotes"
+    },
+    {
+     "key": "~",
+     "what": "switch between capital and small"
+    },
+    {
+     "key": "yw",
+     "what": "copy a word"
+    },
+    {
+     "key": ":s",
+     "what": "swap text: :s/old/new/"
+    },
+    {
+     "key": ":%s",
+     "what": "swap text on every line: :%s/old/new/g"
+    }
+   ],
    "n": 8,
    "name": "Function Forest"
   },
@@ -5445,6 +5745,36 @@
     }
    ],
    "id": "bog",
+   "keys": [
+    {
+     "key": "H",
+     "what": "top of the screen"
+    },
+    {
+     "key": "M",
+     "what": "middle of the screen"
+    },
+    {
+     "key": "L",
+     "what": "bottom of the screen"
+    },
+    {
+     "key": "Ctrl-v",
+     "what": "select a block"
+    },
+    {
+     "key": "Ctrl-d",
+     "what": "half a screen down"
+    },
+    {
+     "key": "Ctrl-u",
+     "what": "half a screen up"
+    },
+    {
+     "key": "zz",
+     "what": "put the line in the middle of the screen"
+    }
+   ],
    "n": 9,
    "name": "Bit Bog"
   },
@@ -5507,6 +5837,16 @@
     }
    ],
    "id": "harbor",
+   "keys": [
+    {
+     "key": ":e",
+     "what": "open a file: :e name"
+    },
+    {
+     "key": ":help",
+     "what": "the built-in manual"
+    }
+   ],
    "n": 10,
    "name": "Network Harbour"
   },
@@ -5850,7 +6190,8 @@
    "id": "golf",
    "island": true,
    "n": 107,
-   "name": "Vim Golf Links"
+   "name": "Vim Golf Links",
+   "needs": "Opens in Loop Lagoon"
   },
   {
    "challenges": [
@@ -5908,7 +6249,8 @@
    "id": "bugs",
    "island": true,
    "n": 104,
-   "name": "Bug Jungle"
+   "name": "Bug Jungle",
+   "needs": "Opens after Function Forest"
   },
   {
    "challenges": [
@@ -5986,7 +6328,8 @@
    "id": "crates",
    "island": true,
    "n": 106,
-   "name": "Crate Harbour"
+   "name": "Crate Harbour",
+   "needs": "Opens after Function Forest"
   },
   {
    "challenges": [
@@ -6044,7 +6387,8 @@
    "id": "pixel",
    "island": true,
    "n": 114,
-   "name": "Pixel Peninsula"
+   "name": "Pixel Peninsula",
+   "needs": "Opens after Function Forest"
   },
   {
    "challenges": [
@@ -6117,7 +6461,8 @@
    "id": "query",
    "island": true,
    "n": 115,
-   "name": "Query Quay"
+   "name": "Query Quay",
+   "needs": "Opens after Function Forest"
   },
   {
    "challenges": [
@@ -6190,7 +6535,8 @@
    "id": "regex",
    "island": true,
    "n": 116,
-   "name": "Regex Ridge"
+   "name": "Regex Ridge",
+   "needs": "Opens after Function Forest"
   },
   {
    "challenges": [
@@ -6253,7 +6599,8 @@
    "id": "bottle",
    "island": true,
    "n": 103,
-   "name": "Bottle Post Bay"
+   "name": "Bottle Post Bay",
+   "needs": "Opens in the Bit Bog"
   },
   {
    "challenges": [
@@ -6321,7 +6668,8 @@
    "id": "cipher",
    "island": true,
    "n": 105,
-   "name": "Cipher Cay"
+   "name": "Cipher Cay",
+   "needs": "Opens in the Bit Bog"
   },
   {
    "challenges": [
@@ -6374,7 +6722,8 @@
    "id": "kitchen",
    "island": true,
    "n": 109,
-   "name": "Kitchen Island"
+   "name": "Kitchen Island",
+   "needs": "Opens in the Bit Bog"
   },
   {
    "challenges": [
@@ -6437,7 +6786,8 @@
    "id": "logic",
    "island": true,
    "n": 111,
-   "name": "Clockwork Isle"
+   "name": "Clockwork Isle",
+   "needs": "Opens in the Bit Bog"
   },
   {
    "challenges": [
@@ -6500,7 +6850,8 @@
    "id": "arcade",
    "island": true,
    "n": 101,
-   "name": "Arcade Pier"
+   "name": "Arcade Pier",
+   "needs": "Opens in the Algorithm Peaks"
   },
   {
    "challenges": [
@@ -6568,7 +6919,8 @@
    "id": "babel",
    "island": true,
    "n": 102,
-   "name": "Babel Rock"
+   "name": "Babel Rock",
+   "needs": "Opens in the Algorithm Peaks"
   },
   {
    "challenges": [
@@ -6626,7 +6978,8 @@
    "id": "kata",
    "island": true,
    "n": 108,
-   "name": "Kata Atoll"
+   "name": "Kata Atoll",
+   "needs": "Opens in the Algorithm Peaks"
   },
   {
    "challenges": [
@@ -6704,7 +7057,8 @@
    "id": "life",
    "island": true,
    "n": 110,
-   "name": "The Living Reef"
+   "name": "The Living Reef",
+   "needs": "Opens in the Algorithm Peaks"
   },
   {
    "challenges": [
@@ -6772,7 +7126,8 @@
    "id": "mirror",
    "island": true,
    "n": 112,
-   "name": "Mirror Maze"
+   "name": "Mirror Maze",
+   "needs": "Opens in the Algorithm Peaks"
   },
   {
    "challenges": [
@@ -6830,7 +7185,8 @@
    "id": "neuron",
    "island": true,
    "n": 113,
-   "name": "Brainwave Bay"
+   "name": "Brainwave Bay",
+   "needs": "Opens in the Algorithm Peaks"
   }
  ]
 }

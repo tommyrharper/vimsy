@@ -40,6 +40,7 @@ Both listen on this machine only (`127.0.0.1`). For players elsewhere, put a web
 - *Lighthouse*: who may log in to your machine. Nobody gets in without it.
 - *Scoreboard*: who the whole world sees. Players you added see each other anyway.
 - *New visitors*: whether anyone may join from the public game: 5000 in all, 1000 an hour. When it is full, who has not played for 90 days makes room.
+- *Curriculum*: every zone with its keys, ideas and challenges, straight from the game.
 
 ## Settings
 
