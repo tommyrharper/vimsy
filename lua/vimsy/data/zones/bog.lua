@@ -325,7 +325,7 @@ return {
     },
     {
       id = 'bog.doubles', type = 'code', name = 'Double, Double', who = 'turing', gems = { 'bog.power' },
-      brief = 'Each log is *double* the one before: 1, 2, 4, 8... Those are the *powers of two*.\n\n`**` means "to the power of":\n\n  3 ** 2    # 3 * 3\n  10 ** 3   # 10 * 10 * 10\n\nMake the loop print the worth of all eight logs, from 1 up to 128.',
+      brief = 'Each log is *double* the one before: 1, 2, 4, 8... Those are the *powers of two*.\n\n`**` means "to the power of":\n\n  3 ** 2    # 3 * 3\n  10 ** 3   # 10 * 10 * 10\n\nUse `**` to make the loop print the worth of all eight logs, from 1 up to 128.',
       start = {
         '# the worth of each log,',
         '# smallest first: 1 2 4 ...',
@@ -338,7 +338,7 @@ return {
       },
       check = {
         { kind = 'stdout', want = '1\n2\n4\n8\n16\n32\n64\n128\n' },
-        { kind = 'src', has = { '**' }, say = 'uses ** to do the doubling' },
+        { kind = 'src', has = { '**' }, lacks = { '**7' }, say = 'uses ** in the loop to do the doubling' },
       },
       hints = {
         'The loop is right already: `i` counts 0, 1, 2... up to 7. Only the `print` line needs to change.',
@@ -360,7 +360,7 @@ return {
     },
     {
       id = 'bog.tally', type = 'code', name = 'The Last Entry', who = 'turing', gems = { 'bog.bin' },
-      brief = 'Python reads lamps too:\n\n  bin(5)         # "0b101"\n  int("101", 2)  # 5\n\n`bin` turns a number into bits. The `0b` in front only says "this is binary".\n\n`int` with a `2` goes the other way: it reads bits back into a number.\n\nByte\'s last entry is `11111111`. Print the number it stands for. Then print 42 in bits.',
+      brief = 'Python reads lamps too:\n\n  bin(5)         # "0b101"\n  int("101", 2)  # 5\n\n`bin` turns a number into bits. The `0b` in front only says "this is binary".\n\n`int` with a `2` goes the other way: it reads bits back into a number.\n\nByte\'s last entry is `11111111`. Print the number it stands for. Then print 42 in bits, with `bin`.',
       start = {
         'entry = "11111111"',
         '# 1. print entry as a number',
@@ -433,8 +433,7 @@ return {
       },
       check = {
         { kind = 'stdout', want = 'CRON\n' },
-        { kind = 'src', has = { 'ord(', 'chr(' } },
-        { kind = 'src', lacks = { 'CRON' }, say = 'works the name out from the note' },
+        { kind = 'again', say = 'reads any note', cases = { { set = { note = '"GNNS"' }, want = 'HOOT\n' } } },
       },
       hints = {
         '`ord(c)` is the number of the letter `c`. One step on is `ord(c) + 1`.',

@@ -268,7 +268,7 @@ return {
       },
       check = {
         { kind = 'call', fn = 'NOT', cases = { { '0', '1' }, { '1', '0' } } },
-        { kind = 'src', lacks = { 'not a', '1 - a', '1-a', 'a == 1:', 'a == 0', 'if a:' }, say = 'made from a NAND, nothing else' },
+        { kind = 'calls', fn = 'NAND', run = '[NOT(0), NOT(1)]', least = 2, say = 'made from a NAND, nothing else' },
       },
       hints = {
         'In the NAND table, `0 0` gives 1 and `1 1` gives 0. That is a NOT already, if both wires carry the same bit.',
@@ -339,7 +339,8 @@ return {
       check = {
         { kind = 'call', fn = 'AND', cases = { { '0, 0', '0' }, { '0, 1', '0' }, { '1, 0', '0' }, { '1, 1', '1' } } },
         { kind = 'call', fn = 'OR', cases = { { '0, 0', '0' }, { '0, 1', '1' }, { '1, 0', '1' }, { '1, 1', '1' } } },
-        { kind = 'src', lacks = { 'return a ', 'return b ', '        return 1', 'a == 1 or', '== 0', 'max(', 'min(' }, say = 'made from our own gates' },
+        { kind = 'calls', fn = 'NAND', run = 'AND(1, 0)', least = 2, say = 'AND is made from our own gates' },
+        { kind = 'calls', fn = 'NAND', run = 'OR(1, 0)', least = 3, say = 'OR is made from our own gates' },
       },
       hints = {
         'AND: put the NAND inside a NOT. OR: "not both off" is a NAND, fed with "a is off" and "b is off".',
@@ -393,7 +394,10 @@ return {
       check = {
         { kind = 'call', fn = 'XOR', cases = { { '0, 0', '0' }, { '0, 1', '1' }, { '1, 0', '1' }, { '1, 1', '0' } } },
         { kind = 'call', fn = 'half', cases = { { '0, 0', '[0, 0]' }, { '0, 1', '[0, 1]' }, { '1, 0', '[0, 1]' }, { '1, 1', '[1, 0]' } } },
-        { kind = 'src', lacks = { 'a != b', 'a ^ b', 'a + b', 'if a', '%' }, say = 'the gates do the adding' },
+        { kind = 'calls', fn = 'NAND', run = 'XOR(1, 0)', least = 3, say = 'XOR is made from our own gates' },
+        { kind = 'calls', fn = 'NAND', run = 'half(1, 0)', least = 4, say = 'the gates do the adding' },
+  -- A NAND stuck at 1 lights both lamps, if both hang on it.
+  { kind = 'expr', say = 'carry and sum both come from gates', cases = { { '(lambda real: (globals().update(NAND=lambda a, b: 1), half(0, 0), globals().update(NAND=real))[1])(NAND)', '[1, 1]' } } },
       },
       hints = {
         'XOR: two answers, `OR(a, b)` and `NAND(a, b)`, and both must be 1. The gate for "both" is AND.',
@@ -457,9 +461,10 @@ return {
         'print(add("11111111", "00000001"))',
       },
       check = {
-        { kind = 'call', fn = 'add', cases = { { '"00000011", "00000110"', '"00001001"' }, { '"01100100", "00011011"', '"01111111"' }, { '"00000000", "00000000"', '"00000000"' }, { '"10101010", "01100110"', '"00010000"' } } },
+        { kind = 'call', fn = 'add', cases = { { '"00000011", "00000110"', '"00001001"' }, { '"01100100", "00011011"', '"01111111"' }, { '"00000000", "00000000"', '"00000000"' }, { '"10101010", "01100110"', '"00010000"' }, { '"11111111", "00000001"', '"00000000"' } } },
         { kind = 'has', want = '00000000', say = 'prints 255 + 1' },
-        { kind = 'src', lacks = { 'bin(', 'format(', '08b', ', 2)', 'x + y' }, say = 'the gates do the adding' },
+        { kind = 'src', has = { '11111111', '00000001' }, say = 'asks add for 255 + 1' },
+        { kind = 'calls', fn = 'NAND', run = 'add("10101010", "01100110")', least = 40, say = 'the gates do the adding' },
       },
       hints = {
         'In the loop: `x = int(a[i])`, the same for `y` and `b`, then `r = full(x, y, c)`. Now `r[0]` is the carry and `r[1]` the sum.',

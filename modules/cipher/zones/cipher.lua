@@ -336,7 +336,7 @@ return {
       },
       check = {
         { kind = 'stdout', want = '17 THE FLOOR KNOWS A USEFUL WORD\n' },
-        { kind = 'src', lacks = { 'FLOOR', '17' }, say = 'the computer finds the key' },
+        { kind = 'again', say = 'finds the key of any note', cases = { { set = { note = '"ROOK SAW THE MAP"' }, want = '0 ROOK SAW THE MAP\n' }, { set = { note = '"SGD EKNNQ JMNVR Z TRDETK VNQC"' }, want = '25 THE FLOOR KNOWS A USEFUL WORD\n' } } },
       },
       hints = {
         '`for key in range(26):` tries the keys 0 to 25. First print them all, and look down the list!',
@@ -640,7 +640,7 @@ return {
       },
       check = {
         { kind = 'stdout', want = table.concat(MAP, '\n') .. '\n' },
-        { kind = 'src', lacks = { 'DIG', 'HUT' }, say = 'read from the note itself' },
+        { kind = 'again', say = 'reads any note', cases = { { set = { note = '["s-IAL-ZEIW-s"]' }, want = '~ WET PAWS ~\n' } } },
       },
       hints = {
         'Outer coat: `c = chr(ord(c) ^ 13)`. Run it: the ~ of the sea and the dots appear, and only the letters are still wrong.',

@@ -252,7 +252,7 @@ return {
     },
     {
       id = 'bugs.suspect', type = 'code', name = 'Question the Suspect', who = 'bugs_moss', gems = { 'bugs.print', 'bugs.textorder' },
-      brief = '`brightest` should pick the jar with the most fireflies. It picks *9*, though there is a *30*. No error, just wrong.\n\nDo not stare. Print the suspect:\n\n  x = ["5"]\n  print(x)     # [\'5\']\n\nPrinted in a list, text shows its quotes.\n\n1. Print `jars` inside the function, first thing, and run\n2. Now you know. Mend it',
+      brief = '`brightest` should pick the jar with the most fireflies. It picks *9*, though there is a *30*. No error, just wrong.\n\nDo not stare. Print the suspect:\n\n  x = ["5"]\n  print(x)     # [\'5\']\n\nPrinted in a list, text shows its quotes.\n\n1. Print `jars` inside the function, first thing, and run\n2. Now you know. Leave the print in, and mend it',
       start = {
         'def brightest(jars):',
         '    # print the suspect here',
@@ -278,7 +278,7 @@ return {
       },
       check = {
         { kind = 'has', want = "['9', '30', '12']", say = 'the suspect is printed' },
-        { kind = 'expr', cases = { { 'int(brightest(["9", "30", "12"]))', '30' }, { 'int(brightest(["8", "100"]))', '100' }, { 'int(brightest(["7"]))', '7' } } },
+        { kind = 'expr', cases = { { 'int(brightest(["9", "30", "12"]))', '30' }, { 'int(brightest(["8", "100"]))', '100' }, { 'int(brightest(["12", "30", "9"]))', '30' }, { 'int(brightest(["7"]))', '7' } } },
       },
       hints = {
         'In place of the comment: `print(jars)`. Run it with `:w`. See the quotes round every number?',
@@ -390,8 +390,8 @@ return {
         '    return "passed"',
       },
       check = { kind = 'expr', say = 'four caught, the good one passed', cases = {
-        { 'trap(lambda jars: jars[0])', '"caught"' },
-        { 'trap(lambda jars: jars[len(jars) - 1])', '"caught"' },
+        { 'trap(lambda jars: jars[0] if jars else 0)', '"caught"' },
+        { 'trap(lambda jars: jars[-1] if jars else 0)', '"caught"' },
         { 'trap(lambda jars: sum(jars))', '"caught"' },
         { 'trap(lambda jars: max(jars))', '"caught"' },
         { 'trap(lambda jars: max(jars, default=0))', '"passed"' },
@@ -521,9 +521,9 @@ done
         { kind = 'expr', cases = { { 'len(tree(3))', '3' } } },
         { kind = 'call', fn = 'tree', cases = { { '1', '["^"]' } } },
         -- Dots, because the output box squeezes runs of spaces.
-        { kind = 'expr', say = 'three branches, each one wider', cases = { { '"/".join(tree(3)).replace(" ", ".")', '"..^/.^o^/^o^o^"' } } },
+        { kind = 'expr', say = 'three branches, each one wider', cases = { { '"/".join(row.rstrip() for row in tree(3)).replace(" ", ".")', '"..^/.^o^/^o^o^"' } } },
         { kind = 'expr', say = 'plant() leaves the old tree alone', cases = { { 'plant(old := ["^"])', '["^", "|"]' }, { 'old', '["^"]' } } },
-        { kind = 'stdout', want = '     ^\n    ^o^\n   ^o^o^\n  ^o^o^o^\n ^o^o^o^o^\n^o^o^o^o^o^\n     |\n', say = 'the Firefly Tree is lit' },
+        { kind = 'has', want = { '\n^o^o^o^o^o^', '\n     |' }, say = 'the Firefly Tree is lit' },
       },
       hints = {
         'You have met all three. The rows: a lantern short, like the rope. The gap: it grows, and it should shrink. The trunk: `new = old`, like the pool. (In the last lines of the output, a dot stands for a space.)',

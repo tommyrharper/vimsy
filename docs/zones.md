@@ -153,10 +153,14 @@ A real Python file, run on `:w`. The cursor starts on the last line of `start`: 
 - `{ kind = 'stdout', want = 'hello\n' }`: prints exactly this.
 - `{ kind = 'has', want = 'text' }` or a list: the output contains it.
 - `{ kind = 'lines', n = 3 }`: prints this many lines.
-- `{ kind = 'src', has = {'for '}, lacks = {'print(6)'} }`: the code itself, without its comments, contains or avoids these. Test what the code *does* where you can: a right answer may be written in many ways.
+- `{ kind = 'src', has = {'for '}, lacks = {'print(6)'} }`: the code itself, without its comments and docstrings, contains or avoids these. Spaces do not count, and `'for '` is the whole word. Prefer `again`, `calls`, `call` and `expr`, which test what the code *does*: a right answer may be written in many ways.
 - `{ kind = 'vars', vars = { x = '5' } }`: variables have these values (Python expressions).
 - `{ kind = 'call', fn = 'double', cases = { { '2', '4' }, { '"ab"', '"abab"' } } }`: `double(2) == 4`. Arguments and results are Python expressions. A case may list several results, each of them right.
 - `{ kind = 'expr', cases = { { 'len(names)', '3' } } }`: any expression. Give a long one a `say`.
+- `{ kind = 'again', cases = { { set = { fish = '11' }, stdin = 'Ada\n', want = 'Big spender\n' } } }`: runs the whole program once more, with the first `fish = ...` changed to another value, or with other typing, and it prints exactly this (in a case, `ends = true`: ends with this, `has = true`: contains it). The way to refuse a typed-out answer.
+- `{ kind = 'calls', fn = 'NAND', run = '[NOT(0), NOT(1)]', least = 2, say = '...' }`: running this expression calls `NAND` at least twice.
+
+The cases should tell the right answer from the likely slips: the last item left out, `<=` for `<`, the first one that fits instead of the best one. What `input('...')` asks is not counted as printed.
 
 Python 3.8 and later, standard library only. No `match`, no `list[int]` hints, no `|` in types.
 

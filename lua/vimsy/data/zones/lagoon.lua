@@ -223,8 +223,7 @@ return {
       check = {
         { kind = 'stdout', want = 'Ada\n4\n' },
         { kind = 'vars', vars = { guests = '["Ada", "Bit", "Grep", "Loop"]' } },
-        { kind = 'src', has = { '[0]' }, say = 'the first guest comes from guests[0]' },
-        { kind = 'src', has = { 'len(' }, say = 'len does the counting' },
+        { kind = 'again', say = 'works for other guests too', cases = { { set = { guests = '["Eve", "Turing"]' }, want = 'Eve\n3\n' } } },
       },
       hints = {
         'The first guest sits at number 0: `print(guests[0])`.',
@@ -286,7 +285,7 @@ return {
         { kind = 'stdout', want = '27\n' },
         { kind = 'vars', vars = { total = '27' } },
         { kind = 'src', has = { 'for ' }, say = 'the loop is still there' },
-        { kind = 'src', lacks = { '27' }, say = 'Python does the adding' },
+        { kind = 'again', say = 'adds up any week', cases = { { set = { caught = '[1, 2, 3]' }, want = '6\n' } } },
       },
       hints = {
         'The loop already visits every number: `flies` is 4, then 7, then 2... Instead of printing each one, add it to `total`.',
@@ -369,7 +368,7 @@ return {
       check = {
         { kind = 'stdout', want = '4 flies tonight\n' },
         { kind = 'vars', vars = { flies = '4' } },
-        { kind = 'src', has = { 'for ' }, say = 'a loop walks through the pond' },
+        { kind = 'again', say = 'counts any pond', cases = { { set = { pond = '["flytrap", "toad", "mayfly"]' }, want = '2 flies tonight\n' } } },
       },
       hints = {
         'Under the comment, start the loop: `for bug in pond:` visits every name, one by one. `bug` is just a name you choose.',

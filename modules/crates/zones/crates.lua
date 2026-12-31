@@ -404,8 +404,8 @@ return {
         '    return None',
       },
       check = {
-        { kind = 'expr', cases = { { '[put("tea", 7), put("eat", 9), find("tea")][2]', '7' }, { 'find("eat")', '9' } }, say = 'finds tea and eat' },
-        { kind = 'expr', cases = { { 'find("rum")', 'None' } }, say = 'None for what is not there' },
+        { kind = 'expr', cases = { { '[shelves.clear(), shelves.extend([[], [], [], []]), put("tea", 7), put("eat", 9), find("tea")][-1]', '7' }, { 'find("eat")', '9' } }, say = 'finds tea and eat' },
+        { kind = 'expr', cases = { { 'find("ate")', 'None' }, { 'find("rum")', 'None' } }, say = 'None for what is not there' },
         { kind = 'expr', cases = { { '[shelves[(shelf("gin") + 1) % 4].append(["gin", 5]), find("gin")][1]', 'None' } }, say = 'looks on one shelf only' },
       },
       hints = {
@@ -663,6 +663,7 @@ return {
           { '[[9, "a"], [4, "b"]], {"a": 1, "b": 3}', '"[b][b][b][a]"' },
           { '[[1, "rum"]], {"tea": 4}', '""' },
           { '[], {"tea": 4}', '""' },
+          { '[[1, "a"], [3, "b"], [2, "c"]], {"a": 1, "b": 1, "c": 1}', '"[a][c][b]"' },
         } },
         { kind = 'has', want = '[ice][ice][fig][tea][tea]', say = 'the ship is loaded' },
       },

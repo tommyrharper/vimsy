@@ -396,6 +396,7 @@ return {
         { '1', '["  ##  ", "######", "  ##  "]' },
         { '2', '["    ##    ", "  ######  ", "##########", "  ######  ", "    ##    "]' },
         { '0', '["##"]' },
+        { '3', '["      ##      ", "  ##########  ", "  ##########  ", "##############", "  ##########  ", "  ##########  ", "      ##      "]' },
       } },
       hints = {
         'It is the frame again with another question. Not *are you on the edge?* but *are you near enough to the middle?*',
@@ -478,7 +479,7 @@ return {
       },
       check = {
         { kind = 'call', fn = 'shade', cases = { { '0', '" "' }, { '255', '"@"' }, { '128', '"+"' }, { '25', '" "' }, { '26', '"."' }, { '200', '"#"' } } },
-        { kind = 'lines', n = 5, say = 'the photo has five rows' },
+        { kind = 'has', want = '++@@    @@++', say = 'the photo is there' },
       },
       hints = {
         'Two steps: turn `v` into a place from 0 to 9, then take the letter at that place.',
@@ -526,7 +527,7 @@ return {
       },
       check = {
         { kind = 'call', fn = 'light', cases = { { '0, 0, 8', '6' }, { '-4, -4, 4', '9' }, { '5, 5, 3', '1' }, { '3, 0, 3', '1' }, { '-8, 0, 0', '6' }, { '2, 1, 7', '3' } } },
-        { kind = 'has', want = { '%%@@%%%%%%##****==--..', '**########******==----........', '--------::............' }, say = 'a round moon, lit from the left' },
+        { kind = 'has', want = { '\n    %%@@%%%%%%##****==--..', '\n**########******==----........', '\n    --------::............' }, say = 'a round moon, lit from the left' },
       },
       hints = {
         'First `light`: put `f = z - x - y` in it, then an `if f < 0:` that returns 1, then the other `return`. Run it: no moon yet, but the first test is happy.',

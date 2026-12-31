@@ -353,10 +353,7 @@ printf 'oak: 12 acorns\nelm: 99 shiny buttons\nash: 3 walnuts\n' > map.txt
       start = { 'colour = input()', '# red means: not in the basket yet', '# green means: ready to snap', '# any other word: all is saved', '' },
       check = {
         { kind = 'stdout', want = 'git add\n', say = 'red: git add' },
-        { kind = 'src', has = { 'elif' }, say = 'a second question for green: elif' },
-        { kind = 'src', has = { 'git commit' }, say = 'green: git commit' },
-        { kind = 'src', has = { 'else:' }, say = 'and an else for every other word' },
-        { kind = 'src', has = { 'nothing to commit' }, say = 'anything else: nothing to commit' },
+        { kind = 'again', say = 'green and every other word too', cases = { { stdin = 'green\n', want = 'git commit\n' }, { stdin = 'blue\n', want = 'nothing to commit\n' } } },
       },
       solution = { 'colour = input()', '# red means: not in the basket yet', '# green means: ready to snap', '# any other word: all is saved',
         'if colour == "red":', '    print("git add")', 'elif colour == "green":', '    print("git commit")', 'else:', '    print("nothing to commit")' },
@@ -434,7 +431,7 @@ git add plan.txt && git commit -q -m "Plan the nest"
       start = { 'old = input()', 'new = input()', '# the same? print the line as it is', '# changed? print it twice: - then +', '' },
       check = {
         { kind = 'stdout', want = '- elm: 7 hazelnuts\n+ elm: 99 shiny buttons\n', say = 'the magpie\'s line: - old, then + new' },
-        { kind = 'src', has = { 'if ' }, say = 'asks whether the two lines are the same' },
+        { kind = 'again', say = 'the same line twice: printed once, as it is', cases = { { stdin = 'oak: 3 nuts\noak: 3 nuts\n', want = 'oak: 3 nuts\n' } } },
       },
       solution = { 'old = input()', 'new = input()', '# the same? print the line as it is', '# changed? print it twice: - then +',
         'if old == new:', '    print(old)', 'else:', '    print("- " + old)', '    print("+ " + new)' },

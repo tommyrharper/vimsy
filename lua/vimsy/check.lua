@@ -197,13 +197,13 @@ function M.run()
     return ok and r or { error = { msg = 'runner broke: ' .. (res.stderr or '') } }
   end
 
-  local KINDS = { stdout = true, has = true, lines = true, src = true, vars = true, expr = true, call = true }
+  local KINDS = { stdout = true, has = true, lines = true, src = true, vars = true, expr = true, call = true, again = true, calls = true }
   local function check_code(where, ch)
     for _, f in ipairs({ 'brief', 'check', 'solution', 'hints' }) do
       if not ch[f] then return err(where, 'code without ' .. f) end
     end
     for _, c in ipairs(ch.check.kind and { ch.check } or ch.check) do
-      if not KINDS[c.kind or ''] then err(where, 'a check needs kind = stdout, has, lines, src, vars, expr or call') end
+      if not KINDS[c.kind or ''] then err(where, 'a check needs kind = stdout, has, lines, src, vars, expr, call, again or calls') end
     end
     local r = run_code(ch, ch.solution)
     if not r.ok then err(where, 'the solution does not pass: ' .. vim.inspect(r.error or r.tests):gsub('%s+', ' ')) end

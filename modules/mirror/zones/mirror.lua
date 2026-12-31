@@ -298,9 +298,8 @@ return {
         'print(mirror(3))',
       },
       check = {
-        { kind = 'has', want = '[[[gecko]]]', say = 'three mirrors deep' },
-        { kind = 'call', fn = 'mirror', cases = { { '0', '"gecko"' }, { '1', '"[gecko]"' }, { '5', '"[[[[[gecko]]]]]"' } } },
-        { kind = 'src', lacks = { '* n', '*n', 'n *', 'n*' }, say = 'asks a smaller mirror, no "[" * n' },
+              { kind = 'call', fn = 'mirror', cases = { { '0', '"gecko"' }, { '1', '"[gecko]"' }, { '5', '"[[[[[gecko]]]]]"' } } },
+        { kind = 'calls', fn = 'mirror', run = 'mirror(3)', least = 2, say = 'asks a smaller mirror' },
       },
       hints = {
         'Pretend that `mirror(n - 1)` already works, and hands you a finished text such as `[gecko]`. What do you put in front of it, and what behind?',
@@ -479,7 +478,7 @@ return {
       },
       check = {
         { kind = 'has', want = '10946', say = 'row 20 has 10946 scales' },
-        { kind = 'expr', cases = { { 'len(asked) < 100', 'True' } }, say = 'in fewer than 100 questions' },
+        { kind = 'expr', cases = { { '(asked.clear(), row(20), len(asked) < 100)[2]', 'True' } }, say = 'in fewer than 100 questions' },
         { kind = 'call', fn = 'row', cases = { { '5', '8' }, { '90', '4660046610375530309' } } },
       },
       hints = {
@@ -555,7 +554,8 @@ return {
         'print("".join(maze))',
       },
       check = {
-        { kind = 'stdout', want = lines(WET), say = 'water everywhere, and one dry room' },
+        { kind = 'has', want = lines(WET), say = 'water everywhere, and one dry room' },
+        { kind = 'again', say = 'floods another maze too', cases = { { stdin = '#####\n#   #\n### #\n#   #\n#####\n', want = '#####\n#~~~#\n###~#\n#~~~#\n#####\n', ends = true } } },
       },
       hints = {
         'First `maze[spot] = "~"`. It must come before the pouring, or two dry cells would pour into each other for ever.',

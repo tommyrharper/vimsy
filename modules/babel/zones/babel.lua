@@ -322,7 +322,7 @@ return {
         '',
         'print(plates("3 4 + 2 *".split()))',
       },
-      check = { kind = 'call', fn = 'plates', cases = { { '"3 4 + 2 *".split()', '14' }, { '"2 3 4 * +".split()', '14' }, { '"5".split()', '5' }, { '"1 2 3 4 + + +".split()', '10' }, { '"10 10 * 5 5 * +".split()', '125' } } },
+      check = { kind = 'call', fn = 'plates', cases = { { '"3 4 + 2 *".split()', '14' }, { '"2 3 4 * +".split()', '14' }, { '"5".split()', '5' }, { '"1 2 3 4 + + +".split()', '10' }, { '"10 10 * 5 5 * +".split()', '125' }, { '"2 3 4 + *".split()', '14' } } },
       hints = {
         '`stack.pop()` takes the top plate off *and* hands it to you: `b = stack.pop()`. Do it twice and you hold both numbers.',
         'An `elif t == "+":` under the `if`. In it: pop `b`, pop `a`, append `a + b`. Then the same again for `"*"`.',
@@ -482,7 +482,7 @@ return {
         '',
         'print(check(2, "dwon 2"))',
       },
-      check = { kind = 'call', fn = 'check', cases = { { '2, "dwon 2"', '"line 2: dwon? Did you mean down?"' }, { '1, "up 3"', '"ok"' }, { '4, "ip 1"', '"line 4: ip?"' }, { '3, "raepet 2 up 1"', '"line 3: raepet? Did you mean repeat?"' } } },
+      check = { kind = 'call', fn = 'check', cases = { { '2, "dwon 2"', '"line 2: dwon? Did you mean down?"' }, { '1, "up 3"', '"ok"' }, { '4, "ip 1"', '"line 4: ip?"' }, { '3, "raepet 2 up 1"', '"line 3: raepet? Did you mean repeat?"' }, { '5, "own 2"', '"line 5: own?"' }, { '6, "rope 2"', '"line 6: rope? Did you mean repeat?"' } } },
       hints = {
         'An f-string makes the first half. In place of `"ERR"`: `f"line {nr}: {word}?"`.',
         'Then a loop over the known words: `for k in KNOWN:`. `k[0]` is the first letter of `k`. Is it the same as `word[0]`? Then `say +=` the guess, which starts with a space.',

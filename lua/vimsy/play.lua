@@ -491,12 +491,14 @@ function P.code(ch, cur)
       if r.error.tip then add(r.error.tip, 'VimsyGold', '   ') end
     end
     for _, t in ipairs(r.tests or {}) do
-      L[#L + 1] = { { t.ok and ' ✓ ' or ' ✗ ', t.ok and 'VimsyGood' or 'VimsyBad' }, { t.say, t.ok and 'VimsyGood' or 'VimsyText' } }
+      -- As it is, not as markup: a star or a space too many may be the very mistake.
+      local function raw(text, hl)
+        for i = 0, fn.strchars(text) - 1, w - 3 do L[#L + 1] = { { '   ' .. fn.strcharpart(text, i, w - 3), hl or 'VimsyDim' } } end
+      end
+      local top = #L + 1
+      raw(t.say, t.ok and 'VimsyGood' or 'VimsyText')
+      L[top] = { { t.ok and ' ✓ ' or ' ✗ ', t.ok and 'VimsyGood' or 'VimsyBad' }, { L[top][1][1]:sub(4), L[top][1][2] } }
       if not t.ok and t.want then
-        -- As it is, not as markup: a star or a space too many may be the very mistake.
-        local function raw(text)
-          for i = 0, fn.strchars(text) - 1, w - 3 do L[#L + 1] = { { '   ' .. fn.strcharpart(text, i, w - 3), 'VimsyDim' } } end
-        end
         raw('wanted: ' .. t.want)
         raw('got:    ' .. (t.got or ''))
         if t.printed then raw('printed: ' .. t.printed:gsub('\n', ' / ')) end
