@@ -10,6 +10,7 @@ import io
 import json
 import os
 import re
+import select
 import socket
 import sqlite3
 import stat
@@ -188,7 +189,8 @@ def greedy(server, base: str) -> None:
         s.sendall(b"POST / HTTP/1.1\r\nContent-Length: 99\r\n\r\n")
         for _ in range(4):
             s.sendall(b"{")
-            time.sleep(0.1)
+            if select.select([s], [], [], 0.1)[0]:  # answered: more would break the pipe
+                break
         assert status(s) == b"408"
     deep = lambda n: b'{"a": ["]]", "\\"]", ' + b"[" * n + b"]" * n + b"]}"
     assert call(base, "POST", "/none", deep(S.DEEP - 2))[0] == 404  # read, and there is nothing at that address
